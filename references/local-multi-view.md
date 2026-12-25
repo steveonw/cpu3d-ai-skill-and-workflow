@@ -1,0 +1,23 @@
+# Local multi-view refinement (artistic production)
+
+Keep the four-method engine unchanged. Use local picture guidance when whole-object references leave an important part ambiguous; do not acquire a fixed number of pictures for every piece.
+
+## 1. Choose target modules
+- Identify features whose shape, fit, depth or occlusion is consequential: face and brow/nose/jaw, fingers and palm, boots/feet, straps/pouches, mechanical housings and ports, animal anatomy or contacting scene objects.
+- Use at least one inspected whole-object reference for overall scale, identity, silhouette, pose and assembly. More full views help complex designs, but do not replace close-ups.
+- Prefer two or three distinct local views per difficult part: front + side as geometric axes, third opposite profile/oblique/rear/underside as appropriate. Reuse one reference for mirrored/repeated parts only when symmetry is actually intended. A close view from an inconsistent generated image is a design suggestion, not a calibrated reconstruction. Preserve all accepted reference bytes and anchor derived references to the original rather than chaining altered designs. If close-ups conflict, retain primary identity and proportions, select compatible features or describe artistic inference; do not force agreement.
+- If the image tool is unavailable, use supplied images or request only essential missing references using the image plan; after obtaining the primary image infer unsupported optional details rather than stalling.
+
+## 2. Rebuild shape, not only appearance
+- Establish the module's local coordinate frame and existing attachment points in the whole-model frame. Map reference landmarks, outline samples and cross-section widths/depths onto those same anchors; preserve believable contact, offsets and neighboring clearances. Account for view/scale mismatches and perspective. Do not treat nominal pixels as metric camera data.
+- For a face, constrain the forward depth at forehead/brow/eyes/nose/lips/chin from profile landmarks while using frontal widths; prefer a continuous transition rather than protruding spheres or inflated face-wide sections. For a hand, match relative finger lengths/spacing, local thickness and joint bends; check where cuff and fingers attach. For boots and pouches, fit front width and side depth/height, conform closure bands and buckles around actual geometry; inspect sole and attachment.
+- Select existing parts, cross-section lofts, FastCut and bounded SDF carving as needed. Picture lofting means using image-derived sections/landmarks to drive those methods. Reserve greater density for local curvature and relief at the required delivery scale; do not indiscriminately increase whole-model mesh count. Keep surface color/texture separate from geometric constraints: seams may be paint, but silhouette, separation, recesses, thickness and contact need geometry.
+- Preserve named unaffected modules, originals, material data, transform conventions and the last valid export; modify only what matters. Maintain connectedness where intended; tiny islands, open shells or intersections require disclosure if they affect usability. No claim of watertightness, rigging or metric precision.
+
+## 3. Inspect and repair once
+- Reopen the actual GLB, check indices, finite geometry and output validity; inspect front/rear/profiles and ±45° whole-object views for a complex design.
+- Move the free camera to the target part. Use direct, left -45° and right +45° obliques relative to local front, and extra side/underside/outward view when needed. Inspect actual shots. If paint conceals geometry, use clay or a temporary neutral-color copy; use matching camera and lighting before/after. For impossible/occluded views, show what is visible and state the limitation; never invent inspections.
+- In one bounded repair pass fix meaningful geometry defects identified by the camera, preserve the rest and rerender the same views. Keep the better valid artistic version; no endless corrections or arbitrary scoring gate. Unresolved problems must be stated.
+- Report what improved and what did not; use actual measured model-to-design-target ratios only if useful and clearly label them as approximate fit to the input references, not calibrated accuracy or independent validation. Compare cost (triangles, elapsed time, resolution/workers) honestly when measured; note higher complexity or regressions.
+
+The original Studio CPU rasterizer remains the default hero/turntable; the optional free-camera inspector or a compatible renderer of the actual export is a diagnostic aid. The explicit evidence-led reconstruction workflow and its gates remain separate.

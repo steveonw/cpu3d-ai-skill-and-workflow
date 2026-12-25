@@ -1,0 +1,64 @@
+# CPU3D Hybrid — A Short Project History
+
+*December 2026*
+
+## From an experiment to a tool
+
+CPU3D began with a question: could a general-purpose AI create and render useful, editable 3D models on an ordinary CPU, without relying on a dedicated 3D-generation neural network or GPU?
+
+The project drew on alparn's original JavaScript CPU renderer (https://alparn.github.io/cpu3d/) and developed a Python implementation with a native C acceleration path, reproducible tests and a growing collection of rendering tools.
+
+Development took place across three extended OpenAI ChatGPT sessions. The first two ran until their conversation context windows were exhausted. Repository documentation, test results and Markdown/PDF handoffs carried the work into subsequent sessions rather than starting again.
+
+The project creator, steveonw, directed the research, proposed experiments, evaluated visual results and decided which approaches to retain; AI assistants wrote and tested the code.
+
+## A collaborative research process
+
+The project also used OpenRouter to gather independent perspectives from five model families:
+
+- Google Gemini Pro
+- Anthropic Claude Fable
+- xAI Grok
+- OpenAI GPT Astra
+- Meta Muse Wonder
+
+The documented December 15 review supplied ideas about rasterization, clipping, scene identity, incremental rendering and workload profiling. These ideas were treated as hypotheses to test, not automatically accepted as facts.
+
+Claude also provided separate bug-fixing help, independent technical review and a second opinion on the skill. Comparing different assistants helped reveal weaknesses that a single conversation could overlook.
+
+Early reconstruction experiments used a synthetic mug and an original character, Kai, to test silhouette carving, calibrated cameras, depth, color projection and localized refinement. The Reference-to-3D Studio skill provided another approach to compare against. Later experiments explored protected geometry, evidence consistency and reversible edits.
+
+## The turning point: CPU3D Hybrid v1.0
+
+The H.9 and H.10 experiments demonstrated a fundamental limitation: generated reference images can disagree even when a proposed model looks convincing.
+
+Rather than repeatedly pursuing perfect reconstruction gates for every artistic model, the project creator proposed building recognizable parts first and treating difficult details as separately carved components, such as a facial mask, recessed vent or garment insert.
+
+On December 19, 2026, this approach became the stable CPU3D Hybrid v1.0 workflow.
+
+Models are assembled from named, editable parts, selectively carved where useful, exported as real geometry and inspected with the clean original Studio CPU rasterizer. Strict evidence-led reconstruction remains available separately.
+
+Tests progressed to human characters, an open bar with a bartender, a detailed starship, forest environments with animals, vehicles and continuous camera flythroughs.
+
+In a later exploratory run, a 60-second forest camera tour was rendered at 720p in approximately 95 seconds using six CPU workers.
+
+The result is a reusable, human-directed, AI-assisted production workflow rather than a fully autonomous neural 3D generator.
+
+## Since v1.0
+
+- **December 20, 2026 — free cameras.** At steveonw's request, Claude added `scripts/stable/inspect_views.py` and `references/camera-and-environment.md` in a separate session: perspective cameras placed anywhere, part close-ups, building plan and room views, outdoor/studio/dim lighting with shadows, and a per-part visibility report, all rendered with the CPU3D Python engine. The original orbit preview is unchanged.
+- **December 20, 2026 — first neighborhood test.** In the Claude session, a suburban cul-de-sac of six colonial houses was built from three user-supplied images (layout plan, house turnaround, overall look), following the image-first workflow; the user's review led to side-entry garages for the two middle houses.
+
+- **December 25, 2026 — Hybrid v1.1.** FastCut local profile experiments, fox cross-section lofts, and a complex dragon combining all four methods demonstrated a practical integrated construction approach. The creator approved the four-method workflow as the new production baseline. Original SDF carving, the Studio CPU raster and evidence-led research remain unchanged.
+
+## Acknowledgments
+
+Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter and Claude reviewers for helping challenge assumptions, diagnose bugs and refine the approach.
+
+This project demonstrates what can be achieved through sustained collaboration between a human creative director and multiple AI systems.
+
+## Project repositories
+
+- CPU3D Python Renderer: https://github.com/steveonw/cpu3d-phyon
+- Text and Reference to 3D Model: https://github.com/steveonw/text-and-jpeg-reffence-to-3d-model
+- Original JavaScript CPU3D (alparn): https://alparn.github.io/cpu3d/

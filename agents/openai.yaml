@@ -1,0 +1,14 @@
+interface:
+  display_name: CPU3D Hybrid v1.2
+  short_description: Editable 3D assets with targeted multi-view refinement
+  default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model with
+    visual references, targeted part refinement and a clean preview and turntable.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
