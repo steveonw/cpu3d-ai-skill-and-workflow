@@ -1,8 +1,8 @@
 interface:
-  display_name: CPU3D Hybrid v1.3
-  short_description: Parts-first 3D with master references and UV finishing
+  display_name: CPU3D Hybrid v1.4
+  short_description: Parts-first 3D, three-point orientation and hybrid UV
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
-    a master reference, sculpt hard parts, finish surfaces, and inspect the camera
+    a master reference, orient difficult modules, finish local UVs, and inspect camera
     views.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
