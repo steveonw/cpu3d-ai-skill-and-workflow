@@ -51,6 +51,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 
 - **December 25, 2026 — Hybrid v1.1.** FastCut local profile experiments, fox cross-section lofts, and a complex dragon combining all four methods demonstrated a practical integrated construction approach. The creator approved the four-method workflow as the new production baseline. Original SDF carving, the Studio CPU raster and evidence-led research remain unchanged.
 
+- **December 26, 2026 — Hybrid v1.7.** Accepted two optional face workflows: retain a reference-guided sculpt with grafted eyelids and separate eyes/ears/brows, or reshape Claude’s continuous donor face with fixed indices and UVs. Adopted Claude’s tested optional face-kit, embedded UV material exporter and per-pixel preview while leaving the original CPU raster and four construction methods unchanged. Retained the bounded camera inspection and repair workflow; the original face remains the fallback.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter and Claude reviewers for helping challenge assumptions, diagnose bugs and refine the approach.
