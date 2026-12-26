@@ -1,9 +1,7 @@
 interface:
-  display_name: CPU3D Hybrid v1.5
-  short_description: Four-method 3D, refined anatomy and supported drape
-  default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
-    a master reference, orient and refine anatomy, finish local UVs, drape garments
-    where needed, and inspect camera views.
+  display_name: "CPU3D Hybrid v1.6"
+  short_description: "Four-method 3D, anatomy, drape and styled hair"
+  default_prompt: "Use $cpu3d-prompt-to-model-lab to build an editable 3D model from a master reference, refine anatomy, hair and garments as needed, and inspect the actual export."
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

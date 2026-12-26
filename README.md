@@ -1,12 +1,12 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.5 — stable artistic production (2026-12-25)**
+**CPU3D Hybrid v1.6 — stable artistic production (2026-12-26)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [v1.5 handoff and results](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [v1.6 handoff and results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
 
-## What's new in v1.5
+## What's new in v1.6
 
 The four existing construction methods remain unchanged:
 
@@ -17,9 +17,11 @@ The four existing construction methods remain unchanged:
 | FastCut | Planar profiles, holes, recesses and repeated relief details |
 | Local SDF carving | Difficult genuinely three-dimensional forms and recesses |
 
-v1.5 retains the v1.4 locked master, local construction-pose references, three-point orientation, local hybrid UV and camera-guided repair. It locks three character-specific patterns: **integrated face relief and feathered local texture; Hand E shaped palms and independently blended finger roots with wrist-relative posing; shoulder-supported geometric cape/garment draping.** These are optional when the subject warrants them, not new modeling engines or extra gates. The original face geometry and 82/84 mesh buffers were preserved during Elara's targeted revision; revised cape had zero below-envelope samples out of 27,578. The generalized helper replay also had zero below-envelope samples. This is a sampled static garment diagnostic, not continuous collision or dynamic cloth certification. See the [v1.5 handoff](docs/CPU3D_HYBRID_V1_5.md) for controls, timing caveats and limits.
+v1.6 retains the locked master, construction-pose references, three-point orientation, local hybrid UV, v1.5 integrated face, Hand E and supported cape/garment drape. It adds **Claude's optional broad hair-lock, recessed filling and three-strand braid helper**, plus reference-panel scale checks and attachments based on the actual finished support surface. A first consequential repair may be followed by a second **only if a specific important problem remains**; stop after two at most, or sooner. These are modeling/finishing patterns, not additional geometry engines or acceptance gates.
 
-The four geometry methods, original Studio CPU rasterizer, vertex-color parts exporter, and separate evidence-led route remain unchanged. Fine texture judgment may use a separately labeled compatible per-pixel UV renderer. The [v1.4 benchmark](docs/CPU3D_HYBRID_V1_4.md) remains historical, not new v1.5 speed evidence.
+In the Sera hair fixture, visible underlying cap/filling decreased from 45.9% (plain authored control) to 28.8% (helper), 21.4% (first repair) and 21.6% (second repair), across eight matched actual-export cameras. Hair step times were 1.93/3.98/4.74/4.59 s, one run each; the helper costs more than the simpler control and the second repair was marginal. See the [v1.6 handoff](docs/CPU3D_HYBRID_V1_6.md) for the diagnostic definition, limits and validation. The [v1.5 anatomy/drape](docs/CPU3D_HYBRID_V1_5.md) and [v1.4 orientation/UV](docs/CPU3D_HYBRID_V1_4.md) experiments remain historical.
+
+The four geometry methods, original Studio CPU rasterizer, vertex-color parts exporter, and separate evidence-led route remain unchanged. Fine texture judgment may use a separately labeled compatible per-pixel UV renderer. Static overlapping hair parts do not imply dynamic hair simulation or printability.
 
 ## Give this repository to an AI
 
@@ -31,7 +33,7 @@ Clone the repository or use GitHub's **Code → Download ZIP** option. The root 
 git clone https://github.com/steveonw/cpu3d-ai-skill-and-workflow.git
 cd cpu3d-ai-skill-and-workflow
 python -m pip install -r requirements.txt
-# Only if using local SDF carving, supported drape or the complete four-method smoke:
+# Only if using local SDF carving, supported drape, hair filling or the complete four-method smoke:
 python -m pip install vtk
 # Check optional orientation and chart utilities:
 python scripts/stable/orientation.py
@@ -39,6 +41,7 @@ python scripts/stable/uv_local.py
 # Optional character checks:
 python scripts/stable/character_refine.py
 python scripts/stable/garment_drape.py
+python scripts/stable/hair_locks.py
 # Check the basic construction, local carve, actual export and preview:
 python scripts/stable/smoke.py --out /tmp/cpu3d-basic-smoke
 # Full four-method smoke (requires VTK and system GEOS >= 3.10):
@@ -47,12 +50,12 @@ python scripts/stable/smoke_four_methods.py --out /tmp/cpu3d-four-method-smoke
 python scripts/stable/preview.py model.glb --out preview --frames 72
 ```
 
-Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is needed for MP4. The complete smoke and supported drape also need VTK; layered FastCut needs the system GEOS C library (Linux shared library `libgeos_c.so.1`, GEOS 3.10+ with constrained Delaunay triangulation). Use parts/local SDF if layered FastCut is unsuitable. The utilities have been exercised in a Linux environment; native prerequisites vary by host. The original raster is a deterministic static triangle preview, not full PBR/path tracing. The separate CPU3D Python engine is optional for free-camera inspection; see the [camera guide](references/camera-and-environment.md).
+Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is needed for MP4. The complete smoke, supported drape and hair filling also need VTK; layered FastCut needs the system GEOS C library (Linux shared library `libgeos_c.so.1`, GEOS 3.10+ with constrained Delaunay triangulation). Use parts/local SDF if layered FastCut is unsuitable. The utilities have been exercised in a Linux environment; native prerequisites vary by host. The original raster is a deterministic static triangle preview, not full PBR/path tracing. The separate CPU3D Python engine is optional for free-camera inspection; see the [camera guide](references/camera-and-environment.md).
 
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py and garment_drape.py.
+- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py (Claude contribution).
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.
