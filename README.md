@@ -1,12 +1,12 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.7 — stable artistic production (2026-12-26)**
+**CPU3D Hybrid v1.8 — stable artistic production (2026-12-26)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
 
-## What's new in v1.7
+## What's new in v1.8
 
 The four existing construction methods remain unchanged:
 
@@ -17,7 +17,9 @@ The four existing construction methods remain unchanged:
 | FastCut | Planar profiles, holes, recesses and repeated relief details |
 | Local SDF carving | Difficult genuinely three-dimensional forms and recesses |
 
-v1.7 keeps the master-led four-method workflow, continuous sculpted face, Hand E, supported drape, optional hair locks and braids, and two-repair maximum. It adds **feature-level face hybrids and embedded UV pictures**. Hybrid A retains the original sculpted nose, lips and planes with actual grafted donor eyelids, separate eyes, ears and optionally textured brows; Hybrid B fits a reusable donor mesh to the sculpt with the donor face indices and UVs unchanged. Select by purpose; retain a better original. Neither is mandatory or a rigging claim.
+v1.8 adds optional **shared multi-view rings** to the existing loft method: match registered front/profile stations and use obliques to constrain rounded curvature. Prefer softened curvature over exact silhouette matching, keep local sculpt and UVs, and inspect actual exported views. In a private character test the selected oblique contour error fell from 7.82 px to 2.48 px (softened); a text-prompt fox torso test fell from 13.68 px to 6.30 px. These measure agreement with input artwork, not real-world accuracy. See [v1.8 handoff](docs/CPU3D_HYBRID_V1_8.md).
+
+v1.7 introduced and v1.8 retains the master-led four-method workflow, continuous sculpted face, Hand E, supported drape, optional hair locks and braids, and two-repair maximum. Retain **feature-level face hybrids and embedded UV pictures**. Hybrid A retains the original sculpted nose, lips and planes with actual grafted donor eyelids, separate eyes, ears and optionally textured brows; Hybrid B fits a reusable donor mesh to the sculpt with the donor face indices and UVs unchanged. Select by purpose; retain a better original. Neither is mandatory or a rigging claim.
 
 Optional Claude-contributed `face_kit.py`, `textured.py`, `preview_uv.py` and `raster_uv.cpp` support reusable donor geometry, mixed textured/vertex-colored GLBs and per-pixel base-color texture inspection. The original parts exporter and Studio rasterizer remain the default and are unchanged. Skin pigment is aligned to actual geometry, separately modeled features are not double-painted, and color and clay are checked at matched cameras.
 
@@ -38,6 +40,8 @@ python -m pip install vtk
 # Check optional orientation and chart utilities:
 python scripts/stable/orientation.py
 python scripts/stable/uv_local.py
+# Optional registered ring fitting check:
+python scripts/stable/ring_fit.py
 # Optional character checks:
 python scripts/stable/character_refine.py
 python scripts/stable/garment_drape.py
@@ -59,7 +63,7 @@ Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is n
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions).
+- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input).
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.

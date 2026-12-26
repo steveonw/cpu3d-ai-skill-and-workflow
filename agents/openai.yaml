@@ -1,6 +1,6 @@
 interface:
-  display_name: CPU3D Hybrid v1.7
-  short_description: Four-method 3D, hybrid faces, textures and camera checks
+  display_name: CPU3D Hybrid v1.8
+  short_description: Four-method 3D, registered rings, textures and camera checks
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
     a master reference, refine anatomy, embedded textures, hair and garments as needed,
     and inspect the actual export.
