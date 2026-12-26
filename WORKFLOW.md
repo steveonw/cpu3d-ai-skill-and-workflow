@@ -1,32 +1,32 @@
-# CPU3D Hybrid v1.2 workflow
+# CPU3D Hybrid v1.3 workflow
 
-The CPU construction engine and original Studio CPU rasterizer remain frozen. This is an AI operating procedure layered on the existing tools.
+The four-method CPU geometry engine and original Studio CPU rasterizer remain frozen. v1.3 is the AI operating procedure: master references, parts first, local sculpting, UV/material finishing, and actual camera inspection.
 
 ```mermaid
 flowchart TD
-    A[Prompt and accepted visual anchor] --> B[Named module plan and proportions]
-    B --> C[Simple parts and continuous forms]
-    B --> D[Flag difficult modules]
-    D --> E[Two or three targeted views where useful]
-    E --> F[Fit geometry to local landmarks and sections]
-    C --> G[Assemble editable named GLB]
-    F --> G
-    G --> H[Render actual export and inspect both 45-degree views]
-    H --> I{Material defect found?}
-    I -->|Yes| J[One targeted repair; preserve other modules]
-    J --> K[Repeat matched camera checks]
-    I -->|No| L[Deliver model and previews]
-    K --> L
+    A[Prompt or supplied art: lock master reference] --> B[Named parts plan, scale and attachments]
+    B --> C[Build primary parts and cross-section lofts]
+    C --> D[FastCut planar details as useful]
+    D --> E{Difficult local shape?}
+    E -->|Yes| F[Master-derived construction-pose references]
+    F --> G[Local loft, sculpt or bounded SDF carve]
+    E -->|No| H[Assemble named geometry]
+    G --> H
+    H --> I[UV and material finishing]
+    I --> J[Inspect actual GLB, clay and both 45-degree views]
+    J --> K{Consequential defect?}
+    K -->|Yes| L[Bounded targeted repair and refresh affected UVs]
+    L --> M[Recheck matched cameras]
+    K -->|No| N[Deliver model, previews and limitations]
+    M --> N
 ```
 
-1. **Design anchor**: obtain and inspect at least one consistent reference before artistic construction. Generated images are design hypotheses, not calibrated measurements.
-2. **Parts plan**: identify shared scale, pose, interfaces, attachment points, negative spaces, and difficult regions. Assign readable module names.
-3. **Construct**: use parts first, lofts for continuity, FastCut for suitable profiles and original SDF for difficult 3D shape. Picture lofting supplies reference-derived sections to existing tools, not a fifth engine. Use local reference silhouettes/profile depth and matching landmarks; apply color separately. Preserve the accepted source.
-4. **Assemble**: export named meshes as GLB; retain authoring files if useful. Avoid unnecessary global mesh density.
-5. **Inspect**: use standard CPU Studio hero/turntable. For complex parts, inspect actual-export front, both ±45°, profiles and further views as appropriate, including interactions and interfaces. Use neutral geometry to separate paint from shape. Report occlusion or inspection limitations.
-6. **Repair**: make one bounded correction pass to the affected modules, recheck the same cameras, and preserve original/last valid versions. Do not chase arbitrary numerical gates. If calibrated evidence is explicitly required, use the separate historical lab and preserve its existing gates.
-7. **Deliver**: actual model, hero, turntable if useful, reference assumptions, camera observations and unresolved limitations. Label comparisons as design-target agreement unless independent metric evidence exists.
+1. **Design anchor**: obtain at least one inspected master; attach it to each derived reference. Preserve accepted bytes.
+2. **Parts plan**: identify shared scale, pose, interfaces, negative spaces and difficult modules. Build primary masses with parts first; use lofts for continuity and FastCut for suitable planar/relief details.
+3. **Local sculpt**: for consequential ambiguity, request multiple useful master-derived views. Two or three are a starting point, not a maximum. Neutral construction poses (face hair back, hand flat with fingers spread; palm/back/side) expose shape; use matching landmarks and side depth; pose or fit the part back to the master. Use bounded local SDF where simpler methods do not suffice.
+4. **Compose and finish**: retain named editable geometry, then map UVs or procedural materials to fitted surfaces. Real geometry carries silhouette, thickness, separation and physical relief; texture carries color and fine detail. UV is a surface capability, not a fifth geometry engine. The stock parts exporter remains vertex-color based; use a suitable textured GLB exporter when needed.
+5. **Inspect actual export**: keep original CPU Studio hero/turntable; inspect close front, left/right 45-degree, profiles and rear as useful. Use clay to reveal shape and a separately labeled compatible per-pixel UV renderer to inspect fine texture if necessary.
+6. **Repair**: bounded local correction, additional useful master-derived references only when needed, refresh affected UV charts and recheck the same camera. Keep previous valid exports; no endless acquisition or perfection gates. The separate evidence-led route retains its historical gates.
+7. **Deliver**: editable GLB, hero, useful turntable, assumptions, actual checks, known limitations. Generated references are not calibrated measurements.
 
-**Example requests:** a human head and hands might need close profiles and palm views; a boot needs width and toe/heel depth; a mechanical vent needs opening and recess geometry; a chair leg normally needs no additional picture. For a scene, one whole-scene image may anchor layout and additional targeted images resolve important actors or interactions.
-
-Read [SKILL.md](SKILL.md) for the exact agent instructions and [local multi-view](references/local-multi-view.md) for practical details. No specialized 3D neural model is required; the assistant authors design-specific geometry using the utilities. A successful visual preview is not a topology, printability, rigging or measured-accuracy certificate.
+See [SKILL.md](SKILL.md), [image plan](references/image-plan.md), [local multi-view](references/local-multi-view.md), [UV/material finishing](references/uv-material-finishing.md), and [v1.3 evidence and handoff](docs/CPU3D_HYBRID_V1_3.md). The assistant authors actual geometry; no single-command neural reconstruction, generic automatic UV unwrapping, rigging, printability or accuracy certification is implied.

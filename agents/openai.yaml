@@ -1,8 +1,9 @@
 interface:
-  display_name: CPU3D Hybrid v1.2
-  short_description: Editable 3D assets with targeted multi-view refinement
-  default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model with
-    visual references, targeted part refinement and a clean preview and turntable.
+  display_name: CPU3D Hybrid v1.3
+  short_description: Parts-first 3D with master references and UV finishing
+  default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
+    a master reference, sculpt hard parts, finish surfaces, and inspect the camera
+    views.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

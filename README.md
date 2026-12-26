@@ -1,12 +1,12 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.2 — stable artistic production (2026-12-25)**
+**CPU3D Hybrid v1.3 — stable artistic production (2026-12-25)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [v1.3 handoff and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
 
-## What's new in v1.2
+## What's new in v1.3
 
 The four existing construction methods remain unchanged:
 
@@ -17,7 +17,7 @@ The four existing construction methods remain unchanged:
 | FastCut | Planar profiles, holes, recesses and repeated relief details |
 | Local SDF carving | Difficult genuinely three-dimensional forms and recesses |
 
-The new behavior is **adaptive local reference guidance**, not a new modeling engine. Start with one inspected whole-object picture; use additional consistent whole views when useful, and two or three local close-ups for difficult parts. Fit actual geometry with local silhouettes and landmarks. Inspect the exported model with the camera at front, side, rear, left 45° and right 45° as appropriate, use neutral/clay previews when color hides the shape, and perform one focused repair pass. Preserve the prior valid model and unaffected named components.
+The new behavior is **locked master references, adaptive construction-pose references, parts-first local sculpting, UV/material finishing, and actual camera inspection**. Build primary parts first; obtain enough local master-derived views for ambiguous shapes, including neutral spread-finger palm/back/side hand images and hair-back face profiles and both 45° views. Fit or pose the locally sculpted geometry, then finish surface color and fine detail with UV or procedural materials. UV is a fifth production capability, not a fifth geometry engine. Inspect the actual export from matched angles and in clay when needed; make one bounded repair and preserve the last valid model. The stable parts exporter and original Studio CPU preview remain unchanged; fine texture judgment can use a separately labeled compatible per-pixel UV renderer.
 
 ## Give this repository to an AI
 
