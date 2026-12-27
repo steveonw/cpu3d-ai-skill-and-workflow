@@ -1,4 +1,6 @@
-# Checking a model with cameras: inspect_views.py and the CPU3D engine
+# Checking a model with cameras: single-load Studio and optional CPU3D engine
+
+For ordinary multi-angle and focused orthographic checks without the separate engine, use `multi_camera.py` (one GLB load and original Studio rasterizer). See [hard-surface and inspection](hard-surface-and-inspection.md) for exact camera/overlay usage. Use `inspect_views.py` for perspective, interior/free cameras and visibility diagnostics.
 
 `preview.py` orbits the whole model for the standard hero/side/rear/turntable. It cannot move the camera to a spot,
 zoom on one part, stand inside a room or look underneath. `scripts/stable/inspect_views.py` can: it renders the
@@ -9,7 +11,7 @@ Framer how much of each named part is actually visible and what blocks it. Use i
 
     python -m pip install https://github.com/steveonw/cpu3d-phyon/archive/8964d6c64120c3ebf0af1abe59921fd68b05f81b.zip   # optional; needs a C compiler
 
-Prefer an already available compatible installation. If environment access or installation is unavailable, skip inspection and use the original preview. Alternatively use a checkout: `git clone https://github.com/steveonw/cpu3d-phyon`, then `python build_native.py` inside it, and pass
+Prefer an already available compatible installation. If environment access or installation is unavailable, use multi_camera.py for orthographic close-ups and the original preview for orbit; disclose unavailable perspective/interior checks. Alternatively use a checkout: `git clone https://github.com/steveonw/cpu3d-phyon`, then `python build_native.py` inside it, and pass
 `--engine PATH` or set `CPU3D_ENGINE=PATH`. Without a compiled backend it runs slower in NumPy. If no engine is found the
 tool runs the kit's orbit preview into `OUT/fallback/`, writes `report.json` with `skipped`, and exits 3: say so in the handoff.
 

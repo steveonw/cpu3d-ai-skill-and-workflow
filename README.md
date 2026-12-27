@@ -1,12 +1,21 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.8 — stable artistic production (2026-12-26)**
+**CPU3D Hybrid v1.9 — stable artistic production (2026-12-26)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
 
-## What's new in v1.8
+## What's new in v1.9
+
+- **DeepSeek-inspired hard-surface templates:** optional parametric wheels, lathe sockets, rings, profile plates and angular hull lofts. Build reusable local geometry and place it in named parts. Choose the simplest real geometric method; retain local SDF for difficult 3D cavities.
+- **Reference-matched camera inspection:** compare the rough model against the locked artwork before detailing when useful, using manually specified orthographic camera, optional silhouette and landmarks. This is artistic fit, not calibrated reconstruction or a mandatory numeric gate.
+- **Single-load multi-camera inspection:** open the exported GLB and construct the original Studio CPU renderer once for multiple signed views, zoom and clay; keep the separate optional CPU3D engine for perspective and interiors.
+- **Task router:** concise shared workflow with detailed character, creature, hard-surface and scene guidance on demand. All v1.8 methods, rings, anatomy, hair, UV, original preview and bounded two-repair policy are retained.
+
+In a private expedition truck implementation control, seven interleaved warm builds took median 0.398 s (baseline) and 0.334 s (combined), with 101,382 versus 78,834 triangles. Five matched camera outputs took median 2.177 s with repeated loads/compiles and 0.569 s with one load/compile. The two rotational sockets were 23.5× faster to construct with a lathe than an SDF carve in that test. These are scoped CPU execution benchmarks after authoring, not AI end-to-end speedups; camera savings are setup reuse rather than a new rasterizer. See [v1.9 handoff](docs/CPU3D_HYBRID_V1_9.md).
+
+## Retained v1.8 and earlier methods
 
 The four existing construction methods remain unchanged:
 
@@ -54,6 +63,12 @@ python scripts/stable/preview_uv.py --selftest
 python scripts/stable/smoke.py --out /tmp/cpu3d-basic-smoke
 # Full four-method smoke (requires VTK and system GEOS >= 3.10):
 python scripts/stable/smoke_four_methods.py --out /tmp/cpu3d-four-method-smoke
+# Optional hard-surface and camera overlay smoke (VTK and system GEOS required):
+python scripts/stable/smoke_hard_surface.py --out /tmp/cpu3d-hard-surface-smoke
+# Single-load actual-export inspection:
+python scripts/stable/multi_camera.py model.glb --out inspect
+# Optional master-reference overlay using project-specific camera JSON:
+python scripts/stable/reference_fit.py model.glb master.png camera.json --out fit
 # Preview an actual model:
 python scripts/stable/preview.py model.glb --out preview --frames 72
 ```
@@ -63,7 +78,7 @@ Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is n
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input).
+- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py.
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.
@@ -78,4 +93,4 @@ The skill and companion snapshot are listed in `SHA256SUMS`; use `sha256sum -c S
 | [text-and-jpeg-reffence-to-3d-model](https://github.com/steveonw/text-and-jpeg-reffence-to-3d-model) | Reference-to-model tools, construction research, results and historical H/NS studies |
 | [cpu3d-phyon](https://github.com/steveonw/cpu3d-phyon) | CPU engine, free-camera rendering and renderer research |
 
-The skill identifies when to use each method, how to work from references, and how to check and repair a visual model. It does not certify real-world dimensions, rigging, watertightness, printability or measured reconstruction. See [history and credits](references/history.md) for the project story. Created and directed by steveonw with ChatGPT and independent AI reviewers including Claude; credit to alparn for the original JavaScript CPU3D engine. See [LICENSE](LICENSE) and [upstream notice](LICENSE-cpu3d).
+The skill identifies when to use each method, how to work from references, and how to check and repair a visual model. It does not certify real-world dimensions, rigging, watertightness, printability or measured reconstruction. See [history and credits](references/history.md) for the project story. Created and directed by steveonw with ChatGPT and independent AI reviewers including Claude and DeepSeek; credit to alparn for the original JavaScript CPU3D engine. See [LICENSE](LICENSE) and [upstream notice](LICENSE-cpu3d).

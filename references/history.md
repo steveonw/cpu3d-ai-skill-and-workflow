@@ -55,9 +55,11 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 
 - **December 26, 2026 — Hybrid v1.8.** steveonw proposed connecting corresponding grid lines across reference views into shared cross-section rings. The optional registered ring fit refines existing loft curvature, with softened fitting favored over exact angular matching. A character and text-prompt fox exercise supported the workflow; the four constructors, renderer, face/texture options and bounded camera repairs remain unchanged.
 
+- **December 26, 2026 — Hybrid v1.9.** DeepSeek independently used v1.8 through an OpenRouter/Hugging Face environment, contributed wheel/lathe/ring/profile helpers and reported camera, geometry and documentation friction. A subsequent private ChatGPT-controlled expedition vehicle experiment demonstrated optional measured art-fit, template reuse, rotational sockets and one-load camera inspection. The creator approved the optional helpers and task router; all four original methods, character features and Studio raster remain unchanged. In that authored-code test the warm median build decreased from 0.398 to 0.334 s, triangles from 101,382 to 78,834, five-view camera setup/render from 2.177 to 0.569 s. These are scoped experiments, not end-to-end AI speed or independent reconstruction accuracy.
+
 ## Acknowledgments
 
-Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter and Claude reviewers for helping challenge assumptions, diagnose bugs and refine the approach.
+Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.
 
 This project demonstrates what can be achieved through sustained collaboration between a human creative director and multiple AI systems.
 

@@ -1,6 +1,8 @@
 # Four-method construction
 Use per-module geometry choice, not a new global modeling pass. Always begin with an inspected visual anchor for artistic builds. Start with parts, loft continuous forms, use profile cuts where appropriate, and use full local SDF when shape truly requires it. Deliver a named real mesh, inspect the actual export, make one useful correction and stop. No new evidence thresholds.
 
+Optional reusable hard-surface geometry adapters in [hard-surface and inspection](hard-surface-and-inspection.md) wrap the existing parts, loft and FastCut APIs. Prefer a simple genuine rotational lathe for axisymmetric sockets; retain SDF for genuinely 3D recesses.
+
 ## Parts and lofts
 Import the helpers from scripts/stable (add that directory to sys.path). Use parts.reset(), parts.grp(name), parts.add(p,f,color). Preserve the author-coordinate convention Z-up, -Y forward. The exporter handles Y-up once. Color is 0–255 sRGB.
 
