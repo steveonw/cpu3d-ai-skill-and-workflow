@@ -1,10 +1,17 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.9.1 — stable artistic production (2026-12-26)**
+**CPU3D Hybrid v1.9.2 — stable artistic production (2026-12-26)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [Photo check](references/photo-check.md) · [v1.9.2 changes](docs/CPU3D_HYBRID_V1_9_2.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+
+## What's new in v1.9.2
+
+- **Three required checks for photo builds**, all in one new command, `photo_check.py`: real size, photo match and lettering. It answers OK or FIX and names the part that is off.
+- **Easier photo matching:** pick points by part name. The camera locks itself once size and match are right.
+- **Lettering is read twice**, from close-ups of the photo and the model side by side.
+- Everything else from v1.9.1 is kept. See the [v1.9.2 notes](docs/CPU3D_HYBRID_V1_9_2.md).
 
 ## What's new in v1.9.1
 
@@ -79,6 +86,10 @@ python scripts/stable/smoke_hard_surface.py --out /tmp/cpu3d-hard-surface-smoke
 python scripts/stable/multi_camera.py model.glb --out inspect
 # Optional master-reference overlay using project-specific camera JSON:
 python scripts/stable/reference_fit.py model.glb master.png camera.json --out fit
+# Required for photo builds: size, photo match and lettering (test, then use):
+python scripts/stable/smoke_photo_check.py --out /tmp/cpu3d-photo-check
+python scripts/stable/photo_check.py --start photo.png --out check
+python scripts/stable/photo_check.py model.glb photo.png check/plan.json --out check
 # Preview an actual model:
 python scripts/stable/preview.py model.glb --out preview --frames 72
 ```
@@ -88,7 +99,7 @@ Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is n
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: original parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py.
+- `scripts/stable/`: original parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py, and v1.9.2 photo_check.py and smoke_photo_check.py.
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.

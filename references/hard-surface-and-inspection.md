@@ -1,4 +1,4 @@
-# Hard-surface assembly and efficient camera inspection (v1.9.1)
+# Hard-surface assembly and efficient camera inspection (v1.9.2)
 
 Use when building vehicles, machinery, buildings, repeated functional hardware or any asset with useful fixed-camera reference comparisons. Keep the four original methods and Studio rasterizer. These optional helpers are adapted from DeepSeek's independent v1.8 Jeep build and the subsequent expedition-truck experiment, not a new neural model or general CSG system.
 
@@ -52,6 +52,8 @@ Default: front, both front ±45°, both profiles ±90°, rear, rear obliques and
 
 ## Reference-matched overlay (optional)
 
+**To match a photo, use the [photo check](photo-check.md) instead.** It is required for that job, picks points by part name and locks the camera for you. This section is for flat drawings and manual camera control.
+
 `reference_fit.py` draws the actual export over the master. **Pick the camera that fits the picture:**
 
 | Master | Setting |
@@ -61,24 +63,20 @@ Default: front, both front ±45°, both profiles ±90°, rear, rear obliques and
 
 Do not use the orthographic camera on a photo. In one test the same well-matched vehicle overlapped its photo by 94% with the perspective camera and at best about 84% with the orthographic one. Chasing that gap would spoil correct proportions.
 
-### Photos: perspective
+### Perspective, by hand
 
-1. Pick 6 to 12 clear points visible in both picture and model: wheel hubs, windshield corners, bumper ends, lamp centers. Spread them out over at least two sides and different depths. Four is the minimum. Use the correct side: +X is the subject's own left.
-2. Write each model point in **exported glTF coordinates** and each picture point in **crop-local pixels**. The example shows two of the six or more you need.
+Use this only when you need your own camera settings; the photo check does the same with less typing. Give 6 to 12 `landmarks` spread over two sides and different depths, each model point in **exported glTF coordinates** and each picture point in **crop-local pixels**. The example shows two of the six or more you need.
 
         {
           "projection": "perspective",
           "estimate_mask": true,
           "landmarks": [
-            {"name": "front left hub", "model_glTF": [0.72, 0.37, 1.00], "reference_px": [508, 566]},
-            {"name": "rear left hub",  "model_glTF": [0.72, 0.37, -1.03], "reference_px": [807, 463]}
+            {"name": "front left hub", "model_glTF": [0.90, 0.50, 1.60], "reference_px": [610, 520]},
+            {"name": "rear left hub",  "model_glTF": [0.90, 0.50, -1.60], "reference_px": [940, 430]}
           ]
         }
 
-3. Run it on the rough model, then read `overlay.png` and the largest landmark errors in `report.json`. Errors above roughly 0.4% of the picture width (4 px at 1080), or a few points far worse than the rest, usually mean a misplaced point, swapped sides or wrong proportions. A high overlap alone does not prove the shape is right.
-4. **Then lock the camera.** Pass the written `camera_solved.json` as the config for every later export. Update `model_glTF` in it if a landmark part moved. Do not solve again after each repair: a new camera can hide the error. In the same test a vehicle stretched 10% too long still overlapped 93.5% when solved again, but fell to 87.7% with the camera locked.
-
-One photo cannot fully separate size, depth and lens. Use a known real dimension, such as the wheelbase, when you have one. Optional inputs: `yaw` (rough starting direction), `focal_px` (if known), landmark `weight`, `principal_px` (optical center, if the photo was cropped before you got it), and `"solve": true` to force a new solve. Lens distortion is not modeled. If the picture has transparency, `estimate_mask` uses it as the outline.
+Then reuse the written `camera_solved.json` for later exports instead of solving again, because a new camera can hide a shape error. Optional: `yaw` (rough starting direction), `focal_px`, landmark `weight`, `principal_px` (if the photo was cropped earlier), and `"solve": true` to force a new solve. If the picture has transparency, `estimate_mask` uses it as the outline.
 
 ### Flat drawings: orthographic
 

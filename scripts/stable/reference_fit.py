@@ -43,9 +43,10 @@ class Perspective:
         return dict(projection='perspective',yaw=self.yaw,pitch=self.pitch,roll=self.roll,focal_px=self.focal,distance=self.distance,
                     offset=self.offset.tolist(),center_glTF=self.center.tolist(),principal_px=self.principal.tolist())
 
-def solve_camera(model_points,pixels,size,center,extent,principal=None,focal_px=None,yaw=None,weights=None):
+def solve_camera(model_points,pixels,size,center,extent,principal=None,focal_px=None,yaw=None,weights=None,tolerance=4.):
     """Find a photo camera from matched points: >=4 not in one plane, 6-12 well spread ones recommended.
     Tries many starting directions. Mild preferences keep roll near level and the lens ordinary when points are few.
+    tolerance: pixels of error treated as ordinary; raise it for a rough model so a few good points do not decide everything.
     Returns (Perspective, error in pixels per landmark). The model is not changed.
     """
     P=np.asarray(model_points,float);U=np.asarray(pixels,float);n=len(P)
@@ -65,7 +66,7 @@ def solve_camera(model_points,pixels,size,center,extent,principal=None,focal_px=
     def residual(v):
         f,y,p,r,o,D=unpack(v);q=(P-c)@_view(y,p,r).T;d=np.maximum(D-q[:,2],.02*D)
         e=((pp+f*(q[:,:2]+o)/d[:,None]-U)*w[:,None]).ravel()
-        return np.r_[e,v[3]*60/8,(0 if focal_px else (v[0]-np.log(1.3))/.7)]
+        return np.r_[e,v[3]*60/8*(tolerance/4)**2,(0 if focal_px else (v[0]-np.log(1.3))/.7*(tolerance/4)**2)]
     span=np.linalg.norm(np.ptp(U,axis=0));best=None
     yaws=np.arange(-180,180,30) if yaw is None else float(yaw)+np.array([-20.,0,20.])
     for y in yaws:
@@ -74,9 +75,9 @@ def solve_camera(model_points,pixels,size,center,extent,principal=None,focal_px=
                 R=_view(y,p,0);q=(P-c)@R.T;px=np.linalg.norm(np.ptp(q[:,:2],axis=0));scale=span/max(px,1e-9)
                 o=(U.mean(0)-pp)/scale-q[:,:2].mean(0)
                 v=np.r_[np.log(f0),y/60,p/60,0,o/ext,np.log(L/scale/ext)]
-                r=least_squares(residual,v,loss='soft_l1',f_scale=4.,max_nfev=60)
+                r=least_squares(residual,v,loss='soft_l1',f_scale=tolerance,max_nfev=60)
                 if best is None or r.cost<best.cost:best=r
-    best=least_squares(residual,best.x,loss='soft_l1',f_scale=4.,max_nfev=500)
+    best=least_squares(residual,best.x,loss='soft_l1',f_scale=tolerance,max_nfev=500)
     f,y,p,r,o,D=unpack(best.x);y=(y+180)%360-180
     view=Perspective(c,pp,y,p,r,f,D,o)
     return view,np.linalg.norm(view.project(P)[:,:2]-U,axis=1)
