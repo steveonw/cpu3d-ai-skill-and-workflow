@@ -5,10 +5,10 @@ from scipy.interpolate import PchipInterpolator
 pi=math.pi
 sin,cos=math.sin,math.cos
 rng=np.random.default_rng(1408)
-GROUPS=collections.OrderedDict();counts=collections.Counter();group=None;part_count=0
+GROUPS=collections.OrderedDict();counts=collections.Counter();group=None;part_count=0;CATS=collections.defaultdict(list)  # category of every piece, in order; finish.py uses it
 def reset():
  global group,part_count
- GROUPS.clear();counts.clear();group=None;part_count=0
+ GROUPS.clear();counts.clear();CATS.clear();group=None;part_count=0
 def grp(name):
  global group
  group=name;GROUPS.setdefault(name,[])
@@ -30,7 +30,7 @@ def add(p,f,c,cat='part',flat=False):
   N=np.zeros_like(p)
   for i in range(3):np.add.at(N,f[:,i],fn)
   N=unit(N)
- GROUPS[group].append((p,f,N,np.clip(C,0,255)));counts[cat]+=1;part_count+=1
+ GROUPS[group].append((p,f,N,np.clip(C,0,255)));counts[cat]+=1;CATS[group].append(cat);part_count+=1
 def lathe_rows(rows,N=16):
  p=[];f=[]
  for v in rows:p.extend(v)
@@ -112,7 +112,7 @@ def export(path, glossy_modules=()):
   mi=len(meshes);mi_mat=1 if name in glossy_modules else 0
   meshes.append({'name':name,'primitives':[{'attributes':{'POSITION':ai,'NORMAL':ni,'COLOR_0':ci},'indices':fi,'material':mi_mat,'mode':4}]});nodes.append({'name':name,'mesh':mi})
   totals['vertices']+=len(p);totals['triangles']+=len(f);details.append({'name':name,'parts':len(items),'triangles':len(f)})
- blob=b''.join(chunks);doc={'asset':{'version':'2.0','generator':'CPU3D Hybrid v1.9.2'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':meshes,'materials':[{'name':'Matte vertex colors','pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':.8},'doubleSided':True},{'name':'Glossy vertex colors','pbrMetallicRoughness':{'metallicFactor':.08,'roughnessFactor':.3},'doubleSided':True}],'accessors':aa,'bufferViews':vv,'buffers':[{'byteLength':len(blob)}]}
+ blob=b''.join(chunks);doc={'asset':{'version':'2.0','generator':'CPU3D Hybrid v1.9.4'},'scene':0,'scenes':[{'nodes':list(range(len(nodes)))}],'nodes':nodes,'meshes':meshes,'materials':[{'name':'Matte vertex colors','pbrMetallicRoughness':{'metallicFactor':0,'roughnessFactor':.8},'doubleSided':True},{'name':'Glossy vertex colors','pbrMetallicRoughness':{'metallicFactor':.08,'roughnessFactor':.3},'doubleSided':True}],'accessors':aa,'bufferViews':vv,'buffers':[{'byteLength':len(blob)}]}
  j=json.dumps(doc,separators=(',',':')).encode();j+=b' '*((-len(j))%4)
  with open(path,'wb') as h:h.write(struct.pack('<4sII',b'glTF',2,28+len(j)+len(blob))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(blob),b'BIN\0')+blob)
  return dict(parts=part_count,modules=len(nodes),**totals,categories=dict(counts),groups=details)

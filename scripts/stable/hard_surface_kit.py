@@ -116,13 +116,71 @@ def section_loft_geo(stations):
         rings.append([[-l,y,z0],[-h,y,z0+b],[-h,y,z1],[-h+b,y,z2],[h-b,y,z2],[h,y,z1],[h,y,z0+b],[l,y,z0]])
     return _orient(*closed_strip(np.asarray(rings)))
 
-def add_box(center,size,color,cat='box',rot=None):
-    """Crisp-edged box in the current parts group. Flat shading is already on."""
-    parts.add(*box_geo(center,size,rot),color,cat,True)
+def _inset(loop,d):
+    """Move a closed outline inward by d (counter-clockwise loops shrink, clockwise holes grow). Refuses if it would fold over."""
+    q=np.asarray(loop,float);q=q[np.linalg.norm(q-np.roll(q,1,0),axis=1)>1e-9];a=q-np.roll(q,1,0);b=np.roll(q,-1,0)-q;a/=np.linalg.norm(a,axis=1,keepdims=True);b/=np.linalg.norm(b,axis=1,keepdims=True)
+    na,nb=np.c_[-a[:,1],a[:,0]],np.c_[-b[:,1],b[:,0]];m=na+nb;k=np.maximum((m*na).sum(1),.35);out=q+m*(d/k)[:,None];e0,e1=np.roll(q,-1,0)-q,np.roll(out,-1,0)-out
+    if ((e0*e1).sum(1)<=0).any():raise ValueError(f'Rounded edge {d:g} is too large for this outline')
+    return q,out
 
-def add_prism(outer,low,high,color,plane='xz',cuts=(),cat='panel'):
-    """Crisp-edged panel, plate, grille or tabletop in the current parts group."""
-    parts.add(*prism_geo(outer,low,high,plane,cuts),color,cat,True)
+def rounded_box_geo(center,size,bevel,rot=None):
+    """Box with small beveled edges and corners, 44 triangles. Add it with smooth shading: the big faces stay flat and only the edges catch the light."""
+    c=_finite(center,(3,));s=_finite(size,(3,))/2;b=float(bevel)
+    if (s<=0).any():raise ValueError("Positive box size required")
+    if not 0<b<s.min():raise ValueError(f"bevel must be more than 0 and less than half the thinnest side ({s.min():g})")
+    p=[];idx={}
+    for sx in(-1,1):
+        for sy in(-1,1):
+            for sz in(-1,1):
+                g=np.array([sx,sy,sz])
+                for k in range(3):v=g*(s-b);v[k]=g[k]*s[k];idx[sx,sy,sz,k]=len(p);p.append(v)
+    f=[]
+    def face(q):f.extend([(q[0],q[i],q[i+1]) for i in range(1,len(q)-1)])
+    for k in range(3):
+        i,j=[(1,2),(2,0),(0,1)][k]
+        for sg in(-1,1):
+            q=[]
+            for u,v in((-1,-1),(1,-1),(1,1),(-1,1)):g=[0,0,0];g[k]=sg;g[i]=u;g[j]=v;q.append(idx[(*g,k)])
+            face(q)
+        for u in(-1,1):
+            for v in(-1,1):                                # the bevel strip along axis k
+                g=[0,0,0];g[i]=u;g[j]=v;g[k]=-1;a=tuple(g);g[k]=1;d=tuple(g);face([idx[(*a,i)],idx[(*d,i)],idx[(*d,j)],idx[(*a,j)]])
+    for sx in(-1,1):
+        for sy in(-1,1):
+            for sz in(-1,1):f.append([idx[sx,sy,sz,k] for k in range(3)])
+    p=np.array(p);f=np.array(f,np.int32);t=p[f];out=(np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])*t.mean(1)).sum(1)<0;f[out]=f[out][:,::-1]
+    return p@_rotation(rot).T+c,f
+
+def rounded_prism_geo(outer,low,high,bevel,plane='xz',cuts=()):
+    """Plate, tabletop or panel with beveled front and back edges, around the outline and every through-hole. No GEOS needed."""
+    from lettering import _cap,_area
+    b=float(bevel)
+    if not np.isfinite([low,high,b]).all() or high<=low or plane not in ('xz','yz','xy'):raise ValueError("Invalid prism plane/depth")
+    if not 0<b<(high-low)/2:raise ValueError(f"bevel must be more than 0 and less than half the thickness ({(high-low)/2:g})")
+    holes=[]
+    for shapes,level in cuts:
+        if level is not None:raise ValueError("Rounded edges work with through-holes only (floor None). Use bevel=0 for recesses.")
+        holes+=list(shapes)
+    def turned(q,sign):q=np.asarray(q,float);return q if _area(q)*sign>0 else q[::-1]
+    loops=[_inset(turned(outer,1),b)]+[_inset(turned(h,-1),b) for h in holes];inner,T=_cap(loops[0][1],[i for _,i in loops[1:]]);N=len(inner);wide=np.concatenate([o for o,_ in loops])
+    ring=[(inner,low),(wide,low+b),(wide,high-b),(inner,high)];p=np.concatenate([np.c_[q[:,0],np.full(N,h),q[:,1]] for q,h in ring]);f=[T,T[:,::-1]+3*N];k=0
+    for o,_ in loops:
+        i=np.arange(len(o))+k;j=np.roll(i,-1);k+=len(o)
+        for r in range(3):f+=[np.c_[j+r*N,i+r*N,i+(r+1)*N],np.c_[j+r*N,i+(r+1)*N,j+(r+1)*N]]
+    f=np.concatenate(f)
+    if plane=='yz':p=p[:,[1,0,2]]
+    if plane=='xy':p=p[:,[0,2,1]]
+    return _orient(p,f)
+
+def add_box(center,size,color,cat='box',rot=None,bevel=0.):
+    """Crisp-edged box in the current parts group. bevel: small rounded edge, for example .005 on a table leg or .02 on a crate."""
+    if bevel:parts.add(*rounded_box_geo(center,size,bevel,rot),color,cat,False)
+    else:parts.add(*box_geo(center,size,rot),color,cat,True)
+
+def add_prism(outer,low,high,color,plane='xz',cuts=(),cat='panel',bevel=0.):
+    """Crisp-edged panel, plate, grille or tabletop in the current parts group. bevel: small rounded edge all round, also in through-holes."""
+    if bevel:parts.add(*rounded_prism_geo(outer,low,high,bevel,plane,cuts),color,cat,False)
+    else:parts.add(*prism_geo(outer,low,high,plane,cuts),color,cat,True)
 
 def add_hull(stations,color,cat='loft'):
     """Crisp-edged angular hull in the current parts group."""

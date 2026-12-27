@@ -153,7 +153,7 @@ def run(model,photo,plan_path,out,final=False):
     if not ok:t+='. In the picture: '+'; '.join(where(i) for i in np.argsort(-err)[:4] if err[i]>MEAN_LIMIT*L)
     lines.append(('PHOTO','OK' if ok else 'FIX',t))
     if ok and s_state!='FIX' and not saved:
-        lock.write_text(json.dumps(view.record()|dict(key=key),indent=2)+'\n');lines.append(('NOTE','OK','camera is now locked for later runs'))
+        lock.write_text(json.dumps(view.record()|dict(key=key),indent=2)+'\n');lines.append(('NOTE','OK','camera is now locked for later runs; place the markings with lettering.py from_photo'))
     elif saved is None:lines.append(('NOTE','--','camera not locked yet; SIZE and PHOTO must both be OK'))
     # 3. lettering
     shots=Shots(model);rows=[];todo=[];unsure=[];wrong=[];marks=plan.get('markings',[])

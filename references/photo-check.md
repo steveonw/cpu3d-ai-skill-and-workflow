@@ -1,4 +1,4 @@
-# Photo check: size, photo match, lettering (v1.9.2)
+# Photo check: size, photo match, lettering (v1.9.3)
 
 One tool, one plan file, three plain answers. Use it for every job that must match a perspective photo or picture of an object, vehicle, building or piece of furniture. It is optional and diagnostic for humans; use the flat reference overlay route for genuinely orthographic drawings.
 
@@ -30,7 +30,7 @@ One tool, one plan file, three plain answers. Use it for every job that must mat
 - **real_size**, in the model's units: use known figures for the real thing. One is enough; two are better. If the subject is invented, leave them empty and say so in `size_unknown_reason`. `leave_out_of_size` drops parts the published figure does not count, such as mirrors.
 - **points**, 6 to 12: places you can see clearly in the photo that sit on a named part. The example shows only three. Spread them over at least two sides and near and far. Good ones: wheel hubs, windshield corners, bumper ends, table corners, chair feet. Give each wheel its own part name.
 - **at** picks the real corner or face of that part: any of `left right top bottom front back`, combined as needed. Left and right are the **subject's own** sides (+X is its own left). Leave it out for the middle of the part. A part name can be shortened if it still matches only one part.
-- **markings**: every letter, number and symbol group in the photo, with a tight box around it. Zoom in first. Use `?` for a hidden or unreadable character and set `sure` to false if you are guessing. If there are none, set `no_markings` to true.
+- **markings**: every letter, number and symbol group in the photo, with a tight box around it. Zoom in first. Use `?` for a hidden or unreadable character and set `sure` to false if you are guessing. A character that another part cuts into is not sure: compare it with the same character elsewhere on the subject first. An odd-looking letter may be a symbol. If there are none, set `no_markings` to true.
 
 ## Read the answers
 
@@ -48,6 +48,10 @@ Then open `check/sheet.png`: photo, model through the same camera, outline overl
 - Outline overlap is shown when the photo has a transparent or plain background. It is only a hint: a model with wrong proportions can still score high.
 - `history.json` keeps every run. `report.json` has the numbers.
 - The exit code is 1 while anything says FIX, and 2 if the plan itself has a mistake.
+
+## Place the markings
+
+Once the camera is locked, `lettering.from_photo()` turns each marking box into real letters of the right size in the right place. See [lettering](lettering.md).
 
 ## Limits
 
