@@ -1,11 +1,12 @@
 """FastCut 2.5D local geometry; original SDF carving is independent.
 Coordinates in author Z-up, plane (x,z), thickness along y.
-Layered profiles require system GEOS C API with constrained Delaunay triangulation (GEOS >= 3.10). Row shells do not require GEOS.
+Layered profiles require the GEOS C API with constrained Delaunay triangulation (GEOS >= 3.10), from the system or from the Python package shapely. Row shells do not require GEOS.
 """
 import ctypes as ct
 import numpy as np
 from collections import defaultdict
 import math
+from portable import geos as find_geos,NoGeos
 
 def row_shell(z, widths, field, nx):
     """Closed shell sampled directly from two single-valued surfaces over a row profile."""
@@ -30,7 +31,7 @@ def row_shell(z, widths, field, nx):
 class GEOS:
     """Minimal owned-object wrapper for system GEOS C API; each operation returns an owned geometry."""
     def __init__(self):
-        self.g=g=ct.CDLL('libgeos_c.so.1')
+        self.g=g=find_geos()
         P=ct.c_void_p; I=ct.c_int; D=ct.c_double; U=ct.c_uint
         def sig(name,ret,*args):
             f=getattr(g,name);f.restype=ret;f.argtypes=args;return f

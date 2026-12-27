@@ -1,5 +1,5 @@
-"""Original Studio camera basis and C++ raster wrapper."""
-import ctypes as ct, tempfile, subprocess
+"""Original Studio camera basis and C++ raster wrapper. Without a compiler it draws with soft_raster.py."""
+import ctypes as ct
 from pathlib import Path
 import numpy as np
 
@@ -14,11 +14,9 @@ def basis(yaw,pitch=0):
 
 class Raster:
     def __init__(self):
-        src=Path(__file__).resolve().with_name('raster.cpp')
-        with tempfile.TemporaryDirectory() as tmp:
-            lib=Path(tmp)/'raster.so'
-            subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC',str(src),'-o',str(lib)],check=True)
-            self.draw=ct.CDLL(str(lib)).draw
+        from portable import compile_cpp
+        lib=compile_cpp(Path(__file__).resolve().with_name('raster.cpp'));self.draw=lib and lib.draw
+        if self.draw:
             ptr=ct.c_void_p
             self.draw.argtypes=[ct.c_int,ct.c_int,ptr,ptr,ct.c_int,ptr,ptr,ptr]
             self.draw.restype=None
@@ -30,6 +28,11 @@ class Raster:
             raise ValueError("Invalid mesh indices")
         if not np.isfinite(q).all() or np.abs(q).max()>1e8:
             raise ValueError('Invalid projected coordinates. Check scale and units.')
+        if not self.draw:
+            from soft_raster import draw
+            colors=None if colors is None else np.ascontiguousarray(colors,np.float32)
+            if colors is not None and colors.shape!=q.shape: raise ValueError('Vertex colors do not match geometry')
+            return draw(q,faces,shape,colors)
         z=np.full(shape,-np.inf,np.float32)
         colorptr=imageptr=None
         if colors is not None:

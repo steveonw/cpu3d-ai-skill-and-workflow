@@ -1,12 +1,22 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.9.4 — stable artistic production (2026-12-27)**
+**CPU3D Hybrid v1.9.6 — stable artistic production (2026-12-27)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
 **Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Finishing](references/finishing.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [Photo check](references/photo-check.md) · [Lettering](references/lettering.md) · [v1.9.3 changes](docs/CPU3D_HYBRID_V1_9_3.md) · [v1.9.2 changes](docs/CPU3D_HYBRID_V1_9_2.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
 
-## What's new in v1.9.4
+## What's new in v1.9.6
+
+- **Optional skin join:** overlapping closed body parts can become one continuous surface, without Blender. Exact source part buffers are backed up to a separate NPZ; invalid input/output cannot replace the original. See [skin join](references/skin-join.md) and the [v1.9.6 notes](docs/CPU3D_HYBRID_V1_9_6.md).
+
+## Added in v1.9.5
+
+- **Portable basic workflow:** Python, NumPy, SciPy and Pillow suffice for parts, lofts and preview. No mandatory Blender, compiler or GPU. VTK is needed for carving/joining; advanced FastCut needs GEOS (system or Shapely).
+- `python scripts/stable/portable.py` shows what a machine has and what is used instead of anything missing.
+- See the [v1.9.5 notes](docs/CPU3D_HYBRID_V1_9_5.md).
+
+## Added in v1.9.4
 
 - **Materials:** mark parts as glass, metal, rubber, wood, cloth and more. Glass is see-through in Blender and game engines.
 - **Rounded edges:** `bevel=` on boxes and panels.
@@ -74,10 +84,10 @@ Clone the repository or use GitHub's **Code → Download ZIP** option. The root 
 git clone https://github.com/steveonw/cpu3d-ai-skill-and-workflow.git
 cd cpu3d-ai-skill-and-workflow
 python -m pip install -r requirements.txt
-# VTK is needed only for local SDF carving, supported drape, hair filling and the full smokes.
-# If it has no build for your system: python -m pip install numpy scipy Pillow
-# System GEOS for layered FastCut, on Debian or Ubuntu:
-sudo apt-get install libgeos-dev
+# Smallest install, enough to build, look at and check models: python -m pip install numpy scipy Pillow
+# Extra: shapely for recesses with FastCut (brings GEOS along), vtk for local SDF carving, supported drape and hair filling.
+# See what this machine has, and what is used instead of anything missing:
+python scripts/stable/portable.py
 # Check optional orientation and chart utilities:
 python scripts/stable/orientation.py
 python scripts/stable/uv_local.py
@@ -93,9 +103,9 @@ python scripts/stable/textured.py /tmp/texture-fixture.glb
 python scripts/stable/preview_uv.py --selftest
 # Check the basic construction, local carve, actual export and preview:
 python scripts/stable/smoke.py --out /tmp/cpu3d-basic-smoke
-# Full four-method smoke (requires VTK and system GEOS >= 3.10):
+# Full four-method smoke (requires VTK and GEOS >= 3.10, system or Shapely):
 python scripts/stable/smoke_four_methods.py --out /tmp/cpu3d-four-method-smoke
-# Optional hard-surface and camera overlay smoke (VTK and system GEOS required):
+# Optional hard-surface and camera overlay smoke (VTK and GEOS required):
 python scripts/stable/smoke_hard_surface.py --out /tmp/cpu3d-hard-surface-smoke
 # Single-load actual-export inspection:
 python scripts/stable/multi_camera.py model.glb --out inspect
@@ -108,17 +118,18 @@ python scripts/stable/photo_check.py model.glb photo.png check/plan.json --out c
 # Lettering self-test:
 python scripts/stable/smoke_lettering.py --out /tmp/cpu3d-lettering
 python scripts/stable/smoke_finish.py --out /tmp/cpu3d-finish
+python scripts/stable/smoke_skin_join.py --out /tmp/cpu3d-skin
 python scripts/stable/finish.py model.glb --out look
 # Preview an actual model:
 python scripts/stable/preview.py model.glb --out preview --frames 72
 ```
 
-Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow (10.1+ for the built-in scalable lettering font, or supply a supported TrueType font); FFmpeg is needed for MP4. The complete smoke, supported drape and hair filling also need VTK; layered FastCut needs the system GEOS C library (Linux shared library `libgeos_c.so.1`, GEOS 3.10+ with constrained Delaunay triangulation). Use parts/local SDF if layered FastCut is unsuitable. The utilities have been exercised in a Linux environment; native prerequisites vary by host. The original raster is a deterministic static triangle preview, not full PBR/path tracing. The separate CPU3D Python engine is optional for free-camera inspection; see the [camera guide](references/camera-and-environment.md).
+Use Python 3.10+, NumPy, SciPy and Pillow (10.1+ for the built-in scalable lettering font, or supply a supported TrueType font). Everything else is optional: a C++17 compiler makes pictures faster, GEOS 3.10+ (from the system or `pip install shapely`) adds FastCut recesses, VTK adds local SDF carving, supported drape, hair filling and the complete smoke, and FFmpeg gives MP4 instead of a GIF. Use parts/local SDF if layered FastCut is unsuitable. The utilities have been exercised in a Linux environment; native prerequisites vary by host. The original raster is a deterministic static triangle preview, not full PBR/path tracing. The separate CPU3D Python engine is optional for free-camera inspection; see the [camera guide](references/camera-and-environment.md).
 
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: original parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py, and v1.9.2 photo_check.py and smoke_photo_check.py, v1.9.3 lettering.py and smoke_lettering.py, and v1.9.4 finish.py and smoke_finish.py.
+- `scripts/stable/`: original parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py, and v1.9.2 photo_check.py and smoke_photo_check.py, v1.9.3 lettering.py and smoke_lettering.py, v1.9.4 finish.py and smoke_finish.py, v1.9.5 portable.py and soft_raster.py, and v1.9.6 skin_join.py and smoke_skin_join.py.
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.

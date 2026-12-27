@@ -4,7 +4,7 @@ preview.py and raster.cpp stay the default and are unchanged; label pictures fro
 """
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import argparse,ctypes as ct,io,json,subprocess,tempfile,time
+import argparse,ctypes as ct,io,json,time
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -44,12 +44,17 @@ def load(path):
 
 class RasterUV:
     def __init__(s,images=()):
-        with tempfile.TemporaryDirectory() as d:
-            lib=Path(d)/'raster_uv.so';subprocess.run(['c++','-O3','-std=c++17','-shared','-fPIC',str(Path(__file__).resolve().with_name('raster_uv.cpp')),'-o',str(lib)],check=True);s.lib=ct.CDLL(str(lib))
+        from portable import compile_cpp
+        s.lib=compile_cpp(Path(__file__).resolve().with_name('raster_uv.cpp'))
+        if s.lib is None:
+            from soft_raster import Textures
+            s.soft=Textures(images);return
         P,I=ct.c_void_p,ct.c_int;s.lib.texture_add.argtypes=[P,I,I,I,I];s.lib.draw_uv.argtypes=[I,I,P,P,I]+[P]*6;s.lib.texture_add.restype=s.lib.draw_uv.restype=None;s.lib.textures_clear()
         for im,a,b in images:s.lib.texture_add(im.ctypes.data,im.shape[1],im.shape[0],a,b)
     def __call__(s,q,f,shape,tint,uv,tex,light,back=230.):
-        a=[np.ascontiguousarray(v,t) for v,t in ((q,'f4'),(f,'u4'),(tint,'f4'),(uv,'f4'),(tex,'i4'),(light,'f4'))];z=np.full(shape,-np.inf,'f4');im=np.full((*shape,3),back,'f4')
+        a=[np.ascontiguousarray(v,t) for v,t in ((q,'f4'),(f,'u4'),(tint,'f4'),(uv,'f4'),(tex,'i4'),(light,'f4'))]
+        if s.lib is None:return s.soft.draw(*a[:2],shape,*a[2:],back)
+        z=np.full(shape,-np.inf,'f4');im=np.full((*shape,3),back,'f4')
         s.lib.draw_uv(shape[1],shape[0],a[0].ctypes.data,a[1].ctypes.data,len(a[1]),z.ctypes.data,*[v.ctypes.data for v in a[2:]],im.ctypes.data);return im
 
 
@@ -91,12 +96,10 @@ def main():
     for i,y in enumerate((0,45,-45,90,-90,180)):
         for j,m in enumerate((a.mode,'clay')):sheet.paste(D(y,m,w,h,6),(w*(i%3),h*(i//3+2*j)))
     sheet.save(a.out/'views.png')
+    orbit=None
     if a.frames:
-        ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{a.width}x{a.height}','-framerate',f'{a.frames}/8','-i','-','-c:v','libx264','-threads','2','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',str(a.out/'turntable.mp4')],stdin=subprocess.PIPE)
-        try:
-            for i in range(a.frames):ff.stdin.write(D(a.yaw+360*i/a.frames).tobytes())
-        finally:ff.stdin.close()
-        if ff.wait():raise RuntimeError('Video encoding failed')
+        from portable import video
+        orbit=video(a.out/'turntable.mp4',(D(a.yaw+360*i/a.frames) for i in range(a.frames)),(a.width,a.height),a.frames/8)
     if sha(a.source)!=before:raise RuntimeError('Input changed during preview')
-    r=dict(source_sha256=before,renderer='per-pixel preview (preview_uv.py)',source_unchanged=True,vertices=len(s.p),triangles=len(s.f),modules=len(s.names),textures=s.textures,mode=a.mode,frames=a.frames,seconds=round(time.monotonic()-t0,3),limitations='Base color textures only; straight camera; no PBR, transparency, shadows or animation.');(a.out/'audit.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
+    r=dict(source_sha256=before,renderer='per-pixel C++ preview' if s.r.lib else 'per-pixel NumPy fallback',orbit_file=orbit.name if orbit else None,source_unchanged=True,vertices=len(s.p),triangles=len(s.f),modules=len(s.names),textures=s.textures,mode=a.mode,frames=a.frames,seconds=round(time.monotonic()-t0,3),limitations='Base color textures only; straight camera; no PBR, transparency, shadows or animation.');(a.out/'audit.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps(r))
 if __name__=='__main__':main()

@@ -1,7 +1,7 @@
 """Static GLB preview with the unchanged Studio C++ rasterizer (no geometry edits)."""
 import os
 os.environ.setdefault('OPENBLAS_NUM_THREADS','1')
-import argparse, json, struct, io, hashlib, subprocess, time
+import argparse, json, struct, io, hashlib, time
 from pathlib import Path
 import numpy as np
 from PIL import Image
@@ -123,15 +123,11 @@ def main():
         return Image.fromarray(r(q,f,(a.height,a.width),rgb))
     for name,yaw,mode in [('hero',a.yaw,a.mode),('side',a.yaw+90,a.mode),('rear',a.yaw+180,a.mode),('clay',a.yaw,'clay')]:
         render(yaw,mode).save(a.out/(name+'.png'))
+    orbit=None
     if a.frames:
-        output=a.out/'turntable.mp4'
-        cmd=['ffmpeg','-v','error','-y','-f','rawvideo','-pixel_format','rgb24','-video_size',f'{a.width}x{a.height}','-framerate',f'{a.frames}/8','-i','-','-c:v','libx264','-threads','2','-crf','19','-pix_fmt','yuv420p','-movflags','+faststart',str(output)]
-        ff=subprocess.Popen(cmd,stdin=subprocess.PIPE)
-        try:
-            for i in range(a.frames):ff.stdin.write(render(a.yaw+360*i/a.frames,a.mode).tobytes())
-        finally:ff.stdin.close()
-        if ff.wait()!=0 or not output.stat().st_size:raise RuntimeError("Video encoding failed")
+        from portable import video
+        orbit=video(a.out/'turntable.mp4',(render(a.yaw+360*i/a.frames,a.mode) for i in range(a.frames)),(a.width,a.height),a.frames/8)
     if sha(a.source)!=original:raise RuntimeError("Input changed during preview")
-    report=dict(source_sha256=original,raster_sha256=sha(Path(__file__).with_name('raster.cpp')),source_unchanged=True,vertices=len(p),triangles=len(f),modules=len(modules),mode=a.mode,frames=a.frames,seconds=round(time.monotonic()-start,3),limitations='Static base color and vertex normals; vertex-sampled textures; no PBR, transparency, shadows, animation or certified accuracy.')
+    report=dict(source_sha256=original,renderer="Original Studio C++" if r.draw else "NumPy fallback (Studio rules)",orbit_file=orbit.name if orbit else None,raster_sha256=sha(Path(__file__).with_name('raster.cpp')),source_unchanged=True,vertices=len(p),triangles=len(f),modules=len(modules),mode=a.mode,frames=a.frames,seconds=round(time.monotonic()-start,3),limitations='Static base color and vertex normals; vertex-sampled textures; no PBR, transparency, shadows, animation or certified accuracy.')
     (a.out/'audit.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
 if __name__=='__main__':main()

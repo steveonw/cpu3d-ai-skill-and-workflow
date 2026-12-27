@@ -108,7 +108,7 @@ def main():
     if sha(args.source)!=cam.source_sha256:raise RuntimeError('Input GLB changed during inspection')
     report=cam.stats()|dict(source_sha256=cam.source_sha256,source_unchanged=True,load_seconds=cam.load_seconds,
         elapsed_seconds=time.perf_counter()-t,camera_center_glTF=center.tolist(),pixels_per_unit=scale,resolution=size,views=records,
-        renderer='Original Studio CPU rasterizer, orthographic; base colors / vertex normals; vertex-sampled textures; no PBR, shadows, transparency or interior perspective')
+        renderer=('Original Studio C++' if cam.r.draw else 'NumPy fallback (Studio rules)')+', orthographic; base colors / vertex normals; vertex-sampled textures; no PBR, shadows, transparency or interior perspective')
     (args.out/'report.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 
 if __name__=='__main__':main()

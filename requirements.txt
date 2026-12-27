@@ -1,4 +1,5 @@
 numpy
 scipy
-Pillow
+Pillow>=10.1
+shapely
 vtk

@@ -60,6 +60,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 - **December 26, 2026 — Hybrid v1.9.2.** In a photo-only rerun on v1.9.1, DeepSeek skipped the optional photo overlay and never compared its known real size with the model. Claude turned size, photo match and lettering into one required command, photo_check.py. ChatGPT independently ran the smoke test and a two-repair human character diagnostic; the user approved the patch. Human use remains optional and landmark error is not anatomical or measured accuracy.
 - **December 27, 2026 — Hybrid v1.9.3.** On v1.9.2 DeepSeek matched the photo's shape well (91.9% outline overlap) but used at least a third of its time drawing letters by hand and ran out of time. Following ChatGPT's scope and test advice, Claude wrote lettering.py as a small helper and tested it on that vehicle, a barrel and a storefront.
 - **December 27, 2026 — Hybrid v1.9.4.** steveonw picked three items from a wishlist and left the rest out as bloat: real materials with see-through glass, an option for rounded edges, and a check for parts that float. Claude wrote and tested them.
+- **December 27, 2026 — Hybrid v1.9.5.** steveonw asked that the skill never depend on Blender or on one kind of machine. Claude removed the need for a C++ compiler, a system GEOS library and ffmpeg, and tested it on an empty machine.
+- **December 27, 2026 — Hybrid v1.9.6.** GPT Sol built a circulatory system model with the skill and needed Blender for one step, joining the skin. Claude added a join tool, so that step stays inside the skill.
 
 ## Acknowledgments
 

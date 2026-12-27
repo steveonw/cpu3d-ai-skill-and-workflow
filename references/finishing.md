@@ -15,7 +15,7 @@ Replace `parts.export(path)` with `finish.export`. Colors and shapes stay as the
 - A key is a part name, a piece of one (`'Seat'` covers `Seat left`), or a wildcard. Later lines win. A key that matches nothing is refused, with the list of parts.
 - Done for you: parts with the word *glass* in their name become see-through, and tires from `hard_surface_kit` wheels become rubber.
 - `metal` and `chrome` are for bare metal. A painted car body is `paint`.
-- Metal looks dark in Blender or a game until the scene has something to reflect, so add an environment there.
+- In a game engine or 3D viewer, metal looks dark until the scene has something to reflect.
 - Make glass a thin closed panel in its own part, and build what is behind it.
 
 The usual previews draw glass solid. For see-through pictures: `finish.py model.glb --out look`. These are simple pictures, not realistic renders.

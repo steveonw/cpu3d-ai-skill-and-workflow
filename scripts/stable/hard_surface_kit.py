@@ -96,10 +96,34 @@ def rounded_rect(cx,cy,width,height,radius,arc_segments=4):
             out.append((cx+sx*(w/2-r)+r*np.cos(a),cy+sy*(h/2-r)+r*np.sin(a)))
     return out
 
+def _plate_cap(loops):
+    """Triangles of an outline with separate holes. Refuses holes that touch each other or the edge."""
+    from lettering import _cap,_area
+    bad='Holes must lie inside the outline and not touch each other or its edge'
+    try:p,t=_cap(loops[0],loops[1:])
+    except RuntimeError:raise ValueError(bad) from None
+    d=p[t];area=np.abs(np.cross(np.c_[d[:,1]-d[:,0],np.zeros(len(d))],np.c_[d[:,2]-d[:,0],np.zeros(len(d))])[:,2]).sum()/2;want=abs(_area(loops[0]))-sum(abs(_area(h)) for h in loops[1:])
+    if abs(area-want)>1e-6*abs(_area(loops[0])):raise ValueError(bad)
+    return p,t
+
+def _turned(q,sign):
+    from lettering import _area
+    q=np.asarray(q,float);return q if _area(q)*sign>0 else q[::-1]
+
+def _plain_plate(outer,holes,low,high):
+    """Flat plate with through-holes, for machines without GEOS."""
+    loops=[_turned(outer,1)]+[_turned(h,-1) for h in holes];q,t=_plate_cap(loops);N=len(q);p=np.concatenate([np.c_[q[:,0],np.full(N,h),q[:,1]] for h in (low,high)]);f=[t,t[:,::-1]+N];k=0
+    for o in loops:i=np.arange(len(o))+k;j=np.roll(i,-1);k+=len(o);f+=[np.c_[j,i,i+N],np.c_[j,i+N,j+N]]
+    return p,np.concatenate(f)
+
 def prism_geo(outer,low,high,plane='xz',cuts=()):
     """FastCut via local plane (x,z), (y,z), or (x,y); depth along remaining axis."""
     if not np.isfinite([low,high]).all() or high<=low or plane not in ('xz','yz','xy'):raise ValueError("Invalid prism plane/depth")
-    p,f=fastcut.layered_profiles(outer,list(cuts),low,high)
+    cuts=list(cuts);simple=all(level is None for _,level in cuts)
+    try:p,f=fastcut.layered_profiles(outer,cuts,low,high)
+    except fastcut.NoGeos:
+        if not simple:raise
+        p,f=_plain_plate(outer,[h for shapes,_ in cuts for h in shapes],low,high)
     if plane=='yz':p=p[:,[1,0,2]]
     if plane=='xy':p=p[:,[0,2,1]]
     return _orient(p,f)
@@ -153,7 +177,6 @@ def rounded_box_geo(center,size,bevel,rot=None):
 
 def rounded_prism_geo(outer,low,high,bevel,plane='xz',cuts=()):
     """Plate, tabletop or panel with beveled front and back edges, around the outline and every through-hole. No GEOS needed."""
-    from lettering import _cap,_area
     b=float(bevel)
     if not np.isfinite([low,high,b]).all() or high<=low or plane not in ('xz','yz','xy'):raise ValueError("Invalid prism plane/depth")
     if not 0<b<(high-low)/2:raise ValueError(f"bevel must be more than 0 and less than half the thickness ({(high-low)/2:g})")
@@ -161,8 +184,7 @@ def rounded_prism_geo(outer,low,high,bevel,plane='xz',cuts=()):
     for shapes,level in cuts:
         if level is not None:raise ValueError("Rounded edges work with through-holes only (floor None). Use bevel=0 for recesses.")
         holes+=list(shapes)
-    def turned(q,sign):q=np.asarray(q,float);return q if _area(q)*sign>0 else q[::-1]
-    loops=[_inset(turned(outer,1),b)]+[_inset(turned(h,-1),b) for h in holes];inner,T=_cap(loops[0][1],[i for _,i in loops[1:]]);N=len(inner);wide=np.concatenate([o for o,_ in loops])
+    loops=[_inset(_turned(outer,1),b)]+[_inset(_turned(h,-1),b) for h in holes];inner,T=_plate_cap([i for _,i in loops]);N=len(inner);wide=np.concatenate([o for o,_ in loops])
     ring=[(inner,low),(wide,low+b),(wide,high-b),(inner,high)];p=np.concatenate([np.c_[q[:,0],np.full(N,h),q[:,1]] for q,h in ring]);f=[T,T[:,::-1]+3*N];k=0
     for o,_ in loops:
         i=np.arange(len(o))+k;j=np.roll(i,-1);k+=len(o)
