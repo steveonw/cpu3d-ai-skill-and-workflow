@@ -1,5 +1,5 @@
 interface:
-  display_name: "CPU3D Hybrid v1.9"
+  display_name: "CPU3D Hybrid v1.9.1"
   short_description: "Four-method 3D, reusable parts and fast camera inspection"
   default_prompt: "Use $cpu3d-prompt-to-model-lab to build an editable 3D model from a master reference, choose suitable construction templates, refine geometry and materials, and inspect the actual export."
   icon_small: assets/icon.svg

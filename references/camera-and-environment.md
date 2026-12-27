@@ -39,7 +39,7 @@ Then open `inspect/sheet.png` (every view, labelled) and read `inspect/report.js
     --part "Front door@front"                an exact name wins over partial matches
     --cam door 9.7 1.6 2.2  9.7 1.1 -3.2  70  name, eye x y z, look-at x y z, vertical field of view
 
-Sides: `front` (+Z in the exported glTF; when using the Z-up parts.py builder, author front along -Y), `back`, `left` (-X), `right` (+X), `hero` (front-right,
+Sides: `front` (+Z in the exported glTF; when using the Z-up parts.py builder, author front along -Y), `back`, `left` (-X) and `right` (+X), which are the **viewer's** sides facing the front (+X is the subject's own left), `hero` (front-right,
 above), `above`, `below`. Coordinates are the exported model's units, Y up. An explicit @SIDE retains that viewing direction; a request without @SIDE may search for a clearer view.
 
 Camera rules (engine): eye and target must differ; `up` defaults to +Y and must not be parallel to the view (the tool

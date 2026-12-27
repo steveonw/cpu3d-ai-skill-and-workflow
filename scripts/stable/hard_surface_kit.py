@@ -1,6 +1,6 @@
 """Optional hard-surface templates over the original four methods.
 Adapted from DeepSeek's independent vehicle helpers and the v1.9 truck test.
-Z-up author space, -Y forward. Geometry is local and reusable, not a fifth engine.
+Z-up author space, -Y forward, so +X is the subject's own left (driver's left). Geometry is local and reusable, not a fifth engine.
 """
 import math
 import numpy as np
@@ -115,6 +115,18 @@ def section_loft_geo(stations):
         if not 0<l<=h or not 0<b<min(h,z1-z0) or z2<=z1:raise ValueError("Invalid beveled section")
         rings.append([[-l,y,z0],[-h,y,z0+b],[-h,y,z1],[-h+b,y,z2],[h-b,y,z2],[h,y,z1],[h,y,z0+b],[l,y,z0]])
     return _orient(*closed_strip(np.asarray(rings)))
+
+def add_box(center,size,color,cat='box',rot=None):
+    """Crisp-edged box in the current parts group. Flat shading is already on."""
+    parts.add(*box_geo(center,size,rot),color,cat,True)
+
+def add_prism(outer,low,high,color,plane='xz',cuts=(),cat='panel'):
+    """Crisp-edged panel, plate, grille or tabletop in the current parts group."""
+    parts.add(*prism_geo(outer,low,high,plane,cuts),color,cat,True)
+
+def add_hull(stations,color,cat='loft'):
+    """Crisp-edged angular hull in the current parts group."""
+    parts.add(*section_loft_geo(stations),color,cat,True)
 
 def padded_grid(stock_bounds,step,border_voxels=3):
     """Conservative padding of known stock bounds; still rely on original carve boundary check."""

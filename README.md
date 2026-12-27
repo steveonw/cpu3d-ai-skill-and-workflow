@@ -1,15 +1,23 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.9 — stable artistic production (2026-12-26)**
+**CPU3D Hybrid v1.9.1 — stable artistic production (2026-12-26)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
-**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+**Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+
+## What's new in v1.9.1
+
+- **Photo matching now works on photos:** `reference_fit.py` has a perspective camera solved from 6 to 12 matched points. Solve it once, then lock it for later exports.
+- **Crisp edges by default:** `add_box`, `add_prism` and `add_hull` in the hard-surface kit.
+- **Clear sides:** +X is the subject's own left. Earlier guides called it "right" in places.
+- **Markings check:** copy lettering exactly at the start and compare it with the original picture before handoff.
+- **Setup:** VTK is now in `requirements.txt`, and exports carry the current version label. See the [v1.9.1 notes](docs/CPU3D_HYBRID_V1_9_1.md).
 
 ## What's new in v1.9
 
 - **DeepSeek-inspired hard-surface templates:** optional parametric wheels, lathe sockets, rings, profile plates and angular hull lofts. Build reusable local geometry and place it in named parts. Choose the simplest real geometric method; retain local SDF for difficult 3D cavities.
-- **Reference-matched camera inspection:** compare the rough model against the locked artwork before detailing when useful, using manually specified orthographic camera, optional silhouette and landmarks. This is artistic fit, not calibrated reconstruction or a mandatory numeric gate.
+- **Reference-matched camera inspection:** compare the rough model against the locked artwork before detailing when useful, using a camera, optional silhouette and landmarks. This is artistic fit, not calibrated reconstruction or a mandatory numeric gate.
 - **Single-load multi-camera inspection:** open the exported GLB and construct the original Studio CPU renderer once for multiple signed views, zoom and clay; keep the separate optional CPU3D engine for perspective and interiors.
 - **Task router:** concise shared workflow with detailed character, creature, hard-surface and scene guidance on demand. All v1.8 methods, rings, anatomy, hair, UV, original preview and bounded two-repair policy are retained.
 
@@ -44,8 +52,10 @@ Clone the repository or use GitHub's **Code → Download ZIP** option. The root 
 git clone https://github.com/steveonw/cpu3d-ai-skill-and-workflow.git
 cd cpu3d-ai-skill-and-workflow
 python -m pip install -r requirements.txt
-# Only if using local SDF carving, supported drape, hair filling or the complete four-method smoke:
-python -m pip install vtk
+# VTK is needed only for local SDF carving, supported drape, hair filling and the full smokes.
+# If it has no build for your system: python -m pip install numpy scipy Pillow
+# System GEOS for layered FastCut, on Debian or Ubuntu:
+sudo apt-get install libgeos-dev
 # Check optional orientation and chart utilities:
 python scripts/stable/orientation.py
 python scripts/stable/uv_local.py
@@ -78,7 +88,7 @@ Use Python 3.10+, a C++17 compiler (`c++`), NumPy, SciPy and Pillow; FFmpeg is n
 ## Layout
 
 - `SKILL.md`, `references/`, `agents/`, `assets/`: the portable skill and its guidance.
-- `scripts/stable/`: unchanged parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py.
+- `scripts/stable/`: original parts, loft, FastCut, SDF, raster, preview and optional inspection utilities, plus optional orientation.py, uv_local.py, character_refine.py, garment_drape.py and hair_locks.py, face_kit.py, textured.py, preview_uv.py, raster_uv.cpp (Claude contributions), and ring_fit.py (optional registered loft input), plus v1.9 hard_surface_kit.py, multi_camera.py, reference_fit.py and smoke_hard_surface.py.
 - `scripts/lab.py`, `scripts/hybrid/`: opt-in historical evidence-led reconstruction and repair; distinct from artistic workflow.
 - `dependencies/reference-to-3d-studio/`: frozen optional companion skill for that historical route; pass `--studio dependencies/reference-to-3d-studio` to relevant lab commands. It is not required for ordinary parts-first construction. Read the [legacy lab guide](references/legacy-lab.md) for pinned public research-kit dependencies.
 - `docs/`: concise experiment notes, not private art or model assets.
