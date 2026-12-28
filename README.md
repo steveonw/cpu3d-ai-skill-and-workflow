@@ -1,10 +1,15 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.9.8 — stable artistic production (2026-12-28)**
+**CPU3D Hybrid v1.9.9 — stable artistic production (2026-12-28)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
 **Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Finishing](references/finishing.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [Photo check](references/photo-check.md) · [Lettering](references/lettering.md) · [v1.9.3 changes](docs/CPU3D_HYBRID_V1_9_3.md) · [v1.9.2 changes](docs/CPU3D_HYBRID_V1_9_2.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+
+## Added in v1.9.9
+- Optional CPU multiview texture baking: named UV charts, whole-object visibility, material masks, angle-weighted blending and bounded color correction. No geometry changes.
+- Direct projection is preferred. Optional smooth landmark correction needs support from reserved points; otherwise stay with direct projection. Unseen surfaces and conflicting UVs retain original appearance.
+- Compiler-free fallback, no new dependencies, no changes to renderer, construction methods or two-repair limit. See [multi-view texture guide](references/multi-view-texture.md) and [v1.9.9 test results](docs/CPU3D_HYBRID_V1_9_9.md).
 
 ## Added in v1.9.8
 
