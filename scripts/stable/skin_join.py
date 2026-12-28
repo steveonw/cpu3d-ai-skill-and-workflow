@@ -67,8 +67,9 @@ def join(pieces,blend=.006,step=None,triangles=60000):
     if not np.isfinite(dims).all() or np.prod(dims)>1.2e8:raise ValueError('Grid too large; use a coarser step or join smaller local groups')
     shape=dims.astype(int)
     V=np.full(shape,pad,'f4')
-    for (p,f),k in zip(S,K):
-        box,d=_distance(p,f,lo,step,shape,max(k,0)+3*step);far=d>=max(k,0)+3*step-1e-9;d=np.where(far,pad,d);old=V[box]
+    for i,((p,f),k) in enumerate(zip(S,K)):
+        reach=K[i:].max()+3*step   # a later part may blend more widely than this one
+        box,d=_distance(p,f,lo,step,shape,reach);far=d>=reach-1e-9;d=np.where(far,pad,d);old=V[box]
         V[box]=np.minimum(old,d)-(np.maximum(k-np.abs(old-d),0)**2/(4*k) if k>0 else 0)
     V[binary_fill_holes(V<0)&(V>=0)]=-step;V=np.where(np.abs(V)<.02*step,np.where(V<0,-.02,.02)*step,V)   # no hidden bubbles inside, no surface exactly on a grid point
     im=vtk.vtkImageData();im.SetDimensions(*[int(i) for i in shape]);im.SetOrigin(*lo);im.SetSpacing(step,step,step);im.GetPointData().SetScalars(numpy_to_vtk(V.transpose(2,1,0).ravel(),deep=1));m=vtk.vtkFlyingEdges3D();m.SetInputData(im);m.SetValue(0,0.);m.ComputeNormalsOff();w=vtk.vtkWindowedSincPolyDataFilter();w.SetInputConnection(m.GetOutputPort());w.SetNumberOfIterations(12);w.SetPassBand(.12);w.NonManifoldSmoothingOn();w.NormalizeCoordinatesOn();w.Update();full=w.GetOutput();n=full.GetNumberOfPolys()

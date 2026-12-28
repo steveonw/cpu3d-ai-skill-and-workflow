@@ -65,6 +65,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 
 - **December 27, 2026 — Hybrid v1.9.7.** After skin-join wrist comparisons and paired normal/tilted ring neck/foot tests, the creator asked the AI to consult real anatomical references when uncertain. Adopted targeted research, part-local section choice and joint-specific camera checks; no new engine, global template or extra repair pass. The foot trial improved some landmarks but still had imperfect toe transitions.
 
+- **December 27, 2026 — Hybrid v1.9.7.1.** A separately reviewed skin-join maintenance patch extends each distance band to the largest remaining blend. The old implementation failed the new mixed-blend regression; the patched implementation passed, with unchanged descending-blend controls. No new workflow, dependency or renderer change.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.

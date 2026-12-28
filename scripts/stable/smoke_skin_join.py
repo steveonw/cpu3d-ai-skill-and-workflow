@@ -15,6 +15,10 @@ def main():
     # one ball comes back as the same ball; two overlapping balls become one skin; two apart stay two
     a,b,c=ball((0,0,0),.1),ball((.13,0,0),.07),ball((.4,0,0),.05);p,f=S.join([a],0,.004);assert S.closed(f) and abs(vol(p,f)/vol(*S._solid(*a,'a'))-1)<.02 and abs(np.linalg.norm(p,axis=1)-.1).max()<.0015
     p,f=S.join([a,b],0,.004);q,g=S.join([a,b],.03,.004);assert S.closed(f) and S.closed(g) and S.bodies(p,f)==S.bodies(q,g)==1 and vol(q,g)>vol(p,f)*1.003;p,f=S.join([a,c],.01,.004);assert S.bodies(p,f)==2 and S.closed(f)
+    # a wide blend after a narrow one: the first part's own blend must not change or roughen the join
+    def bend(p,f):
+        n=np.cross(p[f[:,1]]-p[f[:,0]],p[f[:,2]]-p[f[:,0]]);n/=np.linalg.norm(n,axis=1)[:,None];e=np.sort(np.concatenate([f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]),1);t=np.tile(np.arange(len(f)),3)[np.lexsort(e.T)].reshape(-1,2);return np.percentile(np.degrees(np.arccos(np.clip((n[t[:,0]]*n[t[:,1]]).sum(1),-1,1))),99.9)
+    p,f=S.join([a,b],[.004,.05],.004,10**7);q,g=S.join([a,b],[.05,.05],.004,10**7);assert abs(vol(p,f)/vol(q,g)-1)<.002 and bend(p,f)<bend(q,g)*1.25,'wide blend after a narrow one is cut off'
     # a paw: toes stay apart from each other with a small blend, and only the joined group changes
     parts.reset();parts.grp('Collar');parts.tube([(-.1,0,.3),(.1,0,.3)],[.01,.01],(200,40,40));before=parts.GROUPS['Collar'][0][0].copy();parts.grp('Paw');parts.ellipsoid((0,0,.06),(.08,.09,.05),(190,150,110),'pad')
     for i in range(4):parts.ellipsoid((-.057+.038*i,-.085,.035),(.0165,.045,.022),(190,150,110),'toe')

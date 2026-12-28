@@ -1,9 +1,9 @@
 ---
 name: cpu3d-prompt-to-model-lab
-description: CPU3D Hybrid v1.9.7 creates real editable 3D models, characters, vehicles and scenes from prompts or master reference art using CPU parts, continuous cross-section lofts and optional registered multi-view rings, FastCut profiles, and localized SDF carvings. Use targeted research for uncertain shapes, optional seamless skin joining, reusable hard-surface templates, three-point orientation, reference-matched camera overlays, local UV and embedded textures, anatomy/face/hand/hair/garment refinement, single-load multi-angle inspection, lettering and engraving, optional material presets, beveled edges and advisory attachment checks. Use for CPU3D, reference-to-model, parts-first, hybrid modeling and 3D scene/asset requests; use the legacy lab only for explicit evidence-led reconstruction.
+description: CPU3D Hybrid v1.9.7.1 creates real editable 3D models, characters, vehicles and scenes from prompts or master reference art using CPU parts, continuous cross-section lofts and optional registered multi-view rings, FastCut profiles, and localized SDF carvings. Use targeted research for uncertain shapes, optional seamless skin joining, reusable hard-surface templates, three-point orientation, reference-matched camera overlays, local UV and embedded textures, anatomy/face/hand/hair/garment refinement, single-load multi-angle inspection, lettering and engraving, optional material presets, beveled edges and advisory attachment checks. Use for CPU3D, reference-to-model, parts-first, hybrid modeling and 3D scene/asset requests; use the legacy lab only for explicit evidence-led reconstruction.
 ---
 
-# CPU3D Hybrid v1.9.7 — stable
+# CPU3D Hybrid v1.9.7.1 — stable
 
 **Goal:** visually convincing, usable, editable artistic assets, not proof of measured reconstruction. Preserve all four construction methods, original Studio CPU rasterizer, and all v1.8 character/UV/ring tools. v1.9 hard-surface helpers and camera inspection are optional conveniences, not new modeling engines or acceptance gates. Prefer useful delivery over endless perfection.
 
