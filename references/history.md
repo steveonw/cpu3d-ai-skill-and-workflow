@@ -63,6 +63,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 - **December 27, 2026 — Hybrid v1.9.5.** steveonw asked that the skill never depend on Blender or on one kind of machine. Claude removed the need for a C++ compiler, a system GEOS library and ffmpeg, and tested it on an empty machine.
 - **December 27, 2026 — Hybrid v1.9.6.** GPT Sol built a circulatory system model with the skill and needed Blender for one step, joining the skin. Claude added a join tool, so that step stays inside the skill.
 
+- **December 27, 2026 — Hybrid v1.9.7.** After skin-join wrist comparisons and paired normal/tilted ring neck/foot tests, the creator asked the AI to consult real anatomical references when uncertain. Adopted targeted research, part-local section choice and joint-specific camera checks; no new engine, global template or extra repair pass. The foot trial improved some landmarks but still had imperfect toe transitions.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.

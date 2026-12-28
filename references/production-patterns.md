@@ -1,4 +1,4 @@
-# CPU3D Hybrid — production field guide (v1.9.6)
+# CPU3D Hybrid — production field guide (v1.9.7)
 
 ## Decision
 
