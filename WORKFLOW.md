@@ -1,17 +1,17 @@
-# CPU3D Hybrid v1.9.7.1 workflow
+# CPU3D Hybrid v1.9.8 workflow
 
-The unchanged four-method CPU geometry engine and original Studio CPU rasterizer remain the foundation. v1.8 retains optional three-point orientation, local hybrid UV, integrated face, selective hand roots, supported drape, hair locks, recessed filling and braids, view-scale checking, surface-fit trim and up to two targeted repairs. It retains v1.7 optional feature-level face hybrids and embedded image textures, and adds optional shared multi-view rings as an input to the existing loft method, without new construction engines or acceptance gates. v1.9 adds optional reusable hard-surface templates, a fixed-camera artwork overlay before fine detail, and single-load orthographic camera inspection. v1.9.7 adds targeted research when shape or attachment is uncertain and selective local section-axis choice. The v1.9.7.1 skin-join maintenance patch prevents premature truncation of a distance band needed by a later wider blend; the existing blend-order and source-preservation guidance remains. Choose the task route in SKILL.md rather than reading unrelated character or machinery instructions.
+The unchanged four-method CPU geometry engine and original Studio CPU rasterizer remain the foundation. v1.8 retains optional three-point orientation, local hybrid UV, integrated face, selective hand roots, supported drape, hair locks, recessed filling and braids, view-scale checking, surface-fit trim and up to two targeted repairs. It retains v1.7 optional feature-level face hybrids and embedded image textures, and adds optional shared multi-view rings as an input to the existing loft method, without new construction engines or acceptance gates. v1.9 adds optional reusable hard-surface templates, a fixed-camera artwork overlay before fine detail, and single-load orthographic camera inspection. v1.9.7 adds targeted research when shape or attachment is uncertain and selective local section-axis choice. The v1.9.7.1 skin-join maintenance patch prevents premature truncation of a distance band needed by a later wider blend; the existing blend-order and source-preservation guidance remains. v1.9.8 adds optional landmark fits and surface covers when a local fitting or drape problem justifies them. Check reserved landmarks using locked cameras, preserve known-good geometry when any candidate is worse, and verify clothing clearance against nearby geometry. See [cover and landmarks](references/cover-and-landmarks.md). Choose the task route in SKILL.md rather than reading unrelated character or machinery instructions.
 
 ```mermaid
 flowchart TD
     A[Prompt or supplied art: lock master reference] --> B[Named parts, scale, interface and local O/F/U frames]
     B --> R[Build primary masses; for a photo, pass the size and photo check]
-    R --> C[Build parts and lofts; reuse component templates]
+    R --> C[Build parts and lofts; optional local landmark fit]
     C --> D[FastCut planar detail or rotational profiles as useful]
     D --> E{Difficult local shape?}
     E -->|Yes| F[Master-derived neutral views; targeted research if uncertain]
     F --> G[Local loft or registered rings, sculpt or bounded SDF carve; optional donor face features]
-    E -->|No| H[Optional skin join with exact source backup; finish UV/materials]
+    E -->|No| H[Optional skin join or surface cover with source backup; finish UV/materials]
     G --> H
     H --> I[Rigid pose and attach named parts; drape loose garments where useful]
     I --> J[Inspect actual GLB, clay, profile and both 45-degree views]

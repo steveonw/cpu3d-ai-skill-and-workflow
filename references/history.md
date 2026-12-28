@@ -67,6 +67,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 
 - **December 27, 2026 — Hybrid v1.9.7.1.** A separately reviewed skin-join maintenance patch extends each distance band to the largest remaining blend. The old implementation failed the new mixed-blend regression; the patched implementation passed, with unchanged descending-blend controls. No new workflow, dependency or renderer change.
 
+- **December 28, 2026 — Hybrid v1.9.8.** Added Claude’s general named-landmark fit and fitted-cover/approximate gravity-drape helpers after fixing missing-point reporting and stacked-layer clearance, with character and trading-post trials. Keep automatic deformation experimental, validate with locked cameras, and retain manual shape if matching worsens. No fifth construction method, renderer modification or new required gate.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.

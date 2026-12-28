@@ -1,4 +1,4 @@
-# CPU3D Hybrid — production field guide (v1.9.7.1)
+# CPU3D Hybrid — production field guide (v1.9.8)
 
 ## Decision
 
@@ -11,6 +11,10 @@ First inspect at least one visual reference and identify the major forms, layout
 The stable parts.py builds named groups from Z-up geometry using grp(name), add(vertices, triangles, rgb), ellipsoid, tube, lathe_rows, capsule, polyhedron, rod. RGB uses 0–255 sRGB (or six-digit hex strings). Export creates one GLB mesh node per group, with real positions, normals and linear vertex color, converting Z-up to glTF Y-up. Multiple solids in each module are allowed; they are not automatically boolean-unioned. Start each new asset with reset(). Export separate modules deliberately if they need independent editing. Use an authoring file or custom scripts for editable per-solid construction. Separate GLBs may be assembled in Blender or via a glTF-aware importer/exporter preserving transforms and named nodes.
 
 carve.py extracts a local solid from a sampled signed field, inside positive and outside negative. Use a padded bounded grid and positive-inside stock minus positive-inside cutters (min(stock, -cutter)). One local field can include multiple cuts. The helper reports removed stock samples and mesh edge counts. These are diagnostics, not a reconstruction or manufacturing certificate. Fit the module in its own local coordinates; use the same anchor for all candidate comparisons. Keep secondary parts around its seam. Adjust resolution only if visual detail warrants it.
+
+## Optional fitted covers and landmarks
+
+Use [cover and landmarks](cover-and-landmarks.md) for a measured-parametric rough fit or a garment/armor/pad layer following finished closed carriers. Use gravity/constraint drop for loose cloth with all relevant obstacle geometry, including nearby furniture. Retain the ordinary part or authored drape when sufficient. Lock the camera and compare reserved points before accepting any geometric change; fitted-point error alone is not reconstruction accuracy.
 
 ## UV and material finishing
 
