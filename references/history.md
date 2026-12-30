@@ -69,6 +69,9 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 
 - **December 28, 2026 — Hybrid v1.9.8.** Added Claude’s general named-landmark fit and fitted-cover/approximate gravity-drape helpers after fixing missing-point reporting and stacked-layer clearance, with character and trading-post trials. Keep automatic deformation experimental, validate with locked cameras, and retain manual shape if matching worsens. No fifth construction method, renderer modification or new required gate.
 
+- **December 28, 2026 — Hybrid v1.9.9.** Added optional visibility-masked multi-view texture baking with direct projection preferred, independent charts, protected unseen/overlapping texels and bounded landmark correction.
+- **December 29, 2026 — Hybrid v2.0.** steveonw directed CPU motion research across analytic IK, controlled rings, rest, sparse follower cloth, clip compilation and the general one-rule weighted-frame idea. Claude independently reviewed the 06 bundle and proposed structured shading and adaptive corner widths. Experiment 06b retained exact structured normals, tested an earlier 130-degree return to the original width, removed sampled collision fallback and kept replay optional. Creator approved the motion workflow; four construction methods, texture workflow and renderers are unchanged.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.

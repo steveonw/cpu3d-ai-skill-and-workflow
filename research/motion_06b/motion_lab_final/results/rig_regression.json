@@ -1,0 +1,23 @@
+{
+  "lamp": {
+    "vertices": 2800,
+    "frames": 4,
+    "max_bone_or_chain_error_mm": 1.1102230246251565e-13,
+    "max_miss_mm": 3.925231146709438e-14,
+    "median_ms": 0.7092360001479392
+  },
+  "octopus": {
+    "vertices": 9804,
+    "frames": 289,
+    "max_bone_or_chain_error_mm": 4.440892098500626e-13,
+    "max_miss_mm": 0.0,
+    "median_ms": 13.578119999692717
+  },
+  "straight_bind_extension_zero_target_unreachable": "passed: finite, correct bone lengths, appropriate reach clamp",
+  "omitted_curl_single_key": "passed (exact neutral)",
+  "unordered_parents": "passed",
+  "cycle_rejection": "passed",
+  "normalized_weight_kernel": "passed",
+  "duplicate_time_rejection": "passed",
+  "status": "passed"
+}

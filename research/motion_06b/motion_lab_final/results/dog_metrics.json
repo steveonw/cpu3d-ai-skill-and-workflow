@@ -1,0 +1,102 @@
+{
+  "normal_max_deg": 1.2313298636799924e-05,
+  "normal_position_mm": 0.0,
+  "changed_limb_mm": 8.083710670471191,
+  "ground_error_mm": 0.00046831368649691285,
+  "baseline_ground_error_mm": 0.00046831368649691285,
+  "stance_drift_mm": 2.220446049250313e-13,
+  "baseline_stance_drift_mm": 2.220446049250313e-13,
+  "max_ik_error_mm": 2.7755575615628914e-14,
+  "new_backward_edges": 0.0,
+  "old_backward_edges": 0.0,
+  "repeats": {
+    "original_live": [
+      9.896382716669905,
+      13.832508908338545,
+      14.600287191675912
+    ],
+    "new_live": [
+      8.22978025833739,
+      8.090813658327534,
+      10.560712824993365
+    ],
+    "new_replay": [
+      4.258867141667603,
+      6.308437558345759,
+      5.876181891668845
+    ]
+  },
+  "ms_per_frame": {
+    "original_live": 13.832508908338545,
+    "new_live": 8.22978025833739,
+    "new_replay": 5.876181891668845
+  },
+  "replay_setup_s": 0.07826915000077861,
+  "frames_per_pass": 120,
+  "exports": [
+    {
+      "file": "Dog-3-original.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-3-new.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-9-original.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-9-new.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-15-original.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-15-new.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-21-original.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "Dog-21-new.glb",
+      "vertices": 53202,
+      "triangles": 106180,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    }
+  ]
+}

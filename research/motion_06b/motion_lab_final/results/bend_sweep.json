@@ -1,0 +1,1398 @@
+{
+  "arm1": {
+    "0": {
+      "original": {
+        "volume_pct": 100.00000000000001,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 100.00000000000001,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "5": {
+      "original": {
+        "volume_pct": 99.98168340945091,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.98377473160951,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "10": {
+      "original": {
+        "volume_pct": 99.92670039148123,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.93506886129865,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "15": {
+      "original": {
+        "volume_pct": 99.83497126763389,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.8538123722819,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "20": {
+      "original": {
+        "volume_pct": 99.70635691819977,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.7398824790388,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "25": {
+      "original": {
+        "volume_pct": 99.54066077206367,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.59310559814661,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "30": {
+      "original": {
+        "volume_pct": 99.33763176311547,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.41326004854993,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "35": {
+      "original": {
+        "volume_pct": 99.09695687587457,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.20006924450692,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "40": {
+      "original": {
+        "volume_pct": 98.81826328858838,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.95320455806105,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "45": {
+      "original": {
+        "volume_pct": 98.50111675501766,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.67228264787623,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "50": {
+      "original": {
+        "volume_pct": 98.14501461345252,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.3568586839824,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "55": {
+      "original": {
+        "volume_pct": 97.74938878848288,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.00643221533495,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "60": {
+      "original": {
+        "volume_pct": 97.3135984582671,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 97.62043727516976,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "65": {
+      "original": {
+        "volume_pct": 96.8369266237756,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 97.19824014870036,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "70": {
+      "original": {
+        "volume_pct": 96.3185766889368,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 96.73913857711877,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "75": {
+      "original": {
+        "volume_pct": 95.75766800317716,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 96.24235409110943,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "80": {
+      "original": {
+        "volume_pct": 95.15322935278738,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 95.7070296287717,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "85": {
+      "original": {
+        "volume_pct": 94.50419048422468,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 95.13221996251544,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "90": {
+      "original": {
+        "volume_pct": 93.8093819674501,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 94.51689255683155,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "95": {
+      "original": {
+        "volume_pct": 93.02133080776389,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 93.8599099552185,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "100": {
+      "original": {
+        "volume_pct": 92.08529513663763,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 93.16003286902554,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "105": {
+      "original": {
+        "volume_pct": 90.99125196192918,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 92.4159027125729,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "110": {
+      "original": {
+        "volume_pct": 89.73457101984958,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.6260372839296,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "111": {
+      "original": {
+        "volume_pct": 89.46488179427097,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.4624357060388,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "112": {
+      "original": {
+        "volume_pct": 89.18800743032787,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.2969270102584,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "113": {
+      "original": {
+        "volume_pct": 88.90479964593433,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.12894209707244,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "114": {
+      "original": {
+        "volume_pct": 88.61534438538423,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.95764976903367,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "115": {
+      "original": {
+        "volume_pct": 88.31974138782796,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.78275699270526,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "116": {
+      "original": {
+        "volume_pct": 88.01810538363078,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.6040900499921,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "117": {
+      "original": {
+        "volume_pct": 87.71056662550654,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.42193046356198,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "118": {
+      "original": {
+        "volume_pct": 87.39727138363837,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.2372802258293,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "119": {
+      "original": {
+        "volume_pct": 87.07908184604743,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 89.99377677907327,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "120": {
+      "original": {
+        "volume_pct": 86.75567175088734,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 89.63641167234736,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "121": {
+      "original": {
+        "volume_pct": 86.42635478583819,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 89.17093425334309,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "122": {
+      "original": {
+        "volume_pct": 86.09194527445882,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 88.6109048966839,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "123": {
+      "original": {
+        "volume_pct": 85.7526691258506,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 87.96727401028078,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "124": {
+      "original": {
+        "volume_pct": 85.40876945633872,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 87.26152285944674,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "125": {
+      "original": {
+        "volume_pct": 85.0605031033647,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 86.51245188131472,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "126": {
+      "original": {
+        "volume_pct": 84.7081114816868,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 85.75020437889725,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "127": {
+      "original": {
+        "volume_pct": 84.3517776082942,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 85.00506159324966,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "128": {
+      "original": {
+        "volume_pct": 83.99237999871114,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 84.31234719125293,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "129": {
+      "original": {
+        "volume_pct": 83.62837477535925,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 83.71551421492963,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "130": {
+      "original": {
+        "volume_pct": 83.25919916340509,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 83.25919916340509,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "131": {
+      "original": {
+        "volume_pct": 82.8859274864125,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 82.8859274864125,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "132": {
+      "original": {
+        "volume_pct": 82.50874572080448,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 82.50874572080448,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "133": {
+      "original": {
+        "volume_pct": 82.1290182419873,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 82.1290182419873,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "134": {
+      "original": {
+        "volume_pct": 81.7476619099899,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 81.7476619099899,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "135": {
+      "original": {
+        "volume_pct": 81.36591787493045,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 81.36591787493045,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "136": {
+      "original": {
+        "volume_pct": 80.98456860384074,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.98456860384074,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "137": {
+      "original": {
+        "volume_pct": 80.63297762690995,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.63297762690995,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "138": {
+      "original": {
+        "volume_pct": 80.31176233854423,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.31176233854423,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "139": {
+      "original": {
+        "volume_pct": 79.98926423539181,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 79.98926423539181,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "140": {
+      "original": {
+        "volume_pct": 79.66622822265444,
+        "backward_edges": 0,
+        "separated_half_contacts": 46
+      },
+      "adaptive": {
+        "volume_pct": 79.66622822265444,
+        "backward_edges": 0,
+        "separated_half_contacts": 46
+      }
+    },
+    "141": {
+      "original": {
+        "volume_pct": 79.34238512120967,
+        "backward_edges": 0,
+        "separated_half_contacts": 76
+      },
+      "adaptive": {
+        "volume_pct": 79.34238512120967,
+        "backward_edges": 0,
+        "separated_half_contacts": 76
+      }
+    },
+    "142": {
+      "original": {
+        "volume_pct": 79.01839956123887,
+        "backward_edges": 0,
+        "separated_half_contacts": 88
+      },
+      "adaptive": {
+        "volume_pct": 79.01839956123887,
+        "backward_edges": 0,
+        "separated_half_contacts": 88
+      }
+    },
+    "143": {
+      "original": {
+        "volume_pct": 78.694327719366,
+        "backward_edges": 0,
+        "separated_half_contacts": 105
+      },
+      "adaptive": {
+        "volume_pct": 78.694327719366,
+        "backward_edges": 0,
+        "separated_half_contacts": 105
+      }
+    },
+    "144": {
+      "original": {
+        "volume_pct": 78.3702491796289,
+        "backward_edges": 0,
+        "separated_half_contacts": 121
+      },
+      "adaptive": {
+        "volume_pct": 78.3702491796289,
+        "backward_edges": 0,
+        "separated_half_contacts": 121
+      }
+    },
+    "145": {
+      "original": {
+        "volume_pct": 78.04648086470172,
+        "backward_edges": 0,
+        "separated_half_contacts": 131
+      },
+      "adaptive": {
+        "volume_pct": 78.04648086470172,
+        "backward_edges": 0,
+        "separated_half_contacts": 131
+      }
+    }
+  },
+  "leg1": {
+    "0": {
+      "original": {
+        "volume_pct": 100.0,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 100.0,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "5": {
+      "original": {
+        "volume_pct": 99.98287431396032,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.98515388787303,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "10": {
+      "original": {
+        "volume_pct": 99.93146743644965,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.94058894954664,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "15": {
+      "original": {
+        "volume_pct": 99.84570307651732,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.86623942356071,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "20": {
+      "original": {
+        "volume_pct": 99.72545113074872,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.76199316376815,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "25": {
+      "original": {
+        "volume_pct": 99.57052980049406,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.62769264367017,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "30": {
+      "original": {
+        "volume_pct": 99.38070287212771,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.46313423847792,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "35": {
+      "original": {
+        "volume_pct": 99.15567652179348,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.2680634528742,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "40": {
+      "original": {
+        "volume_pct": 98.89510372033563,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 99.04218050773825,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "45": {
+      "original": {
+        "volume_pct": 98.5985756389562,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.785131921351,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "50": {
+      "original": {
+        "volume_pct": 98.26562580419103,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.496515231823,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "55": {
+      "original": {
+        "volume_pct": 97.89572057202871,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 98.17586824959156,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "60": {
+      "original": {
+        "volume_pct": 97.48825914471514,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 97.82267240976965,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "65": {
+      "original": {
+        "volume_pct": 97.04257341814655,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 97.43634961592889,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "70": {
+      "original": {
+        "volume_pct": 96.55791804732063,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 97.0162558297658,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "75": {
+      "original": {
+        "volume_pct": 96.03346701518888,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 96.56167760168958,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "80": {
+      "original": {
+        "volume_pct": 95.46831287034718,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 96.07182978957371,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "85": {
+      "original": {
+        "volume_pct": 94.86145489622855,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 95.54584780319394,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "90": {
+      "original": {
+        "volume_pct": 94.21179753926869,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 94.98278451293818,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "95": {
+      "original": {
+        "volume_pct": 93.46710088740585,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 94.38160031744833,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "100": {
+      "original": {
+        "volume_pct": 92.56778875145474,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 93.7411591485256,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "105": {
+      "original": {
+        "volume_pct": 91.50221531622232,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 93.06021675759098,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "110": {
+      "original": {
+        "volume_pct": 90.26351494157478,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 92.33741503138306,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "111": {
+      "original": {
+        "volume_pct": 89.99592463508719,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 92.1877016633969,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "112": {
+      "original": {
+        "volume_pct": 89.72166181880652,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 92.03619281274997,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "113": {
+      "original": {
+        "volume_pct": 89.44081014330547,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.88279371137818,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "114": {
+      "original": {
+        "volume_pct": 89.15208808867222,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.72743267882852,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "115": {
+      "original": {
+        "volume_pct": 88.8567916529277,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.57002345501435,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "116": {
+      "original": {
+        "volume_pct": 88.55513352291128,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.41062932541669,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "117": {
+      "original": {
+        "volume_pct": 88.24747590541281,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.24925997657925,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "118": {
+      "original": {
+        "volume_pct": 87.9348505274769,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 91.08582569894018,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "119": {
+      "original": {
+        "volume_pct": 87.6163740886219,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.85684229671844,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "120": {
+      "original": {
+        "volume_pct": 87.29224590603188,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.50243788712764,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "121": {
+      "original": {
+        "volume_pct": 86.96268283734106,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 90.0277840990091,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "122": {
+      "original": {
+        "volume_pct": 86.62679634901244,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 89.44432455514324,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "123": {
+      "original": {
+        "volume_pct": 86.28531086541253,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 88.76825483331532,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "124": {
+      "original": {
+        "volume_pct": 85.93897794662583,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 88.02018013327437,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "125": {
+      "original": {
+        "volume_pct": 85.58799391397966,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 87.22071054524363,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "126": {
+      "original": {
+        "volume_pct": 85.23365772599733,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 86.40694075131537,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "127": {
+      "original": {
+        "volume_pct": 84.87554841086445,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 85.6117524582983,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "128": {
+      "original": {
+        "volume_pct": 84.51366674334699,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 84.87446517278484,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "129": {
+      "original": {
+        "volume_pct": 84.14841456512903,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 84.24738903590045,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "130": {
+      "original": {
+        "volume_pct": 83.78031603384221,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 83.78031603384221,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "131": {
+      "original": {
+        "volume_pct": 83.40898262765928,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 83.40898262765928,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "132": {
+      "original": {
+        "volume_pct": 83.03483453672975,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 83.03483453672975,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "133": {
+      "original": {
+        "volume_pct": 82.65932530345532,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 82.65932530345532,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "134": {
+      "original": {
+        "volume_pct": 82.28294351385387,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 82.28294351385387,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "135": {
+      "original": {
+        "volume_pct": 81.90561457490384,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 81.90561457490384,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "136": {
+      "original": {
+        "volume_pct": 81.52788725216492,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 81.52788725216492,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "137": {
+      "original": {
+        "volume_pct": 81.18365621840175,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 81.18365621840175,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "138": {
+      "original": {
+        "volume_pct": 80.87200122016027,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.87200122016027,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "139": {
+      "original": {
+        "volume_pct": 80.55720212623918,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.55720212623918,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "140": {
+      "original": {
+        "volume_pct": 80.23958771908032,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      },
+      "adaptive": {
+        "volume_pct": 80.23958771908032,
+        "backward_edges": 0,
+        "separated_half_contacts": 0
+      }
+    },
+    "141": {
+      "original": {
+        "volume_pct": 79.91914828575491,
+        "backward_edges": 0,
+        "separated_half_contacts": 46
+      },
+      "adaptive": {
+        "volume_pct": 79.91914828575491,
+        "backward_edges": 0,
+        "separated_half_contacts": 46
+      }
+    },
+    "142": {
+      "original": {
+        "volume_pct": 79.59701148987641,
+        "backward_edges": 0,
+        "separated_half_contacts": 74
+      },
+      "adaptive": {
+        "volume_pct": 79.59701148987641,
+        "backward_edges": 0,
+        "separated_half_contacts": 74
+      }
+    },
+    "143": {
+      "original": {
+        "volume_pct": 79.27352307794698,
+        "backward_edges": 0,
+        "separated_half_contacts": 86
+      },
+      "adaptive": {
+        "volume_pct": 79.27352307794698,
+        "backward_edges": 0,
+        "separated_half_contacts": 86
+      }
+    },
+    "144": {
+      "original": {
+        "volume_pct": 78.94932824791658,
+        "backward_edges": 0,
+        "separated_half_contacts": 106
+      },
+      "adaptive": {
+        "volume_pct": 78.94932824791658,
+        "backward_edges": 0,
+        "separated_half_contacts": 106
+      }
+    },
+    "145": {
+      "original": {
+        "volume_pct": 78.62458219522574,
+        "backward_edges": 3,
+        "separated_half_contacts": 122
+      },
+      "adaptive": {
+        "volume_pct": 78.62458219522574,
+        "backward_edges": 3,
+        "separated_half_contacts": 122
+      }
+    }
+  }
+}

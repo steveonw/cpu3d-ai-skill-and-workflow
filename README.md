@@ -1,10 +1,19 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v1.9.9 — stable artistic production (2026-12-28)**
+**CPU3D Hybrid v2.0 — stable artistic production and optional CPU motion (2026-12-29)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
 **Start here:** [SKILL.md](SKILL.md) · [Workflow](WORKFLOW.md) · [Construction methods](references/four-method-construction.md) · [Finishing](references/finishing.md) · [Local multi-view refinement](references/local-multi-view.md) · [Camera inspection](references/camera-and-environment.md) · [UV and material finishing](references/uv-material-finishing.md) · [Three-point orientation](references/three-point-orientation.md) · [Character anatomy and drape](references/character-anatomy-and-drape.md) · [Hair and braids](references/hair-and-braids.md) · [Feature-level face hybrids](references/face-hybrid.md) · [Multi-view rings](references/multi-view-rings.md) · [Hard-surface and efficient inspection](references/hard-surface-and-inspection.md) · [Photo check](references/photo-check.md) · [Lettering](references/lettering.md) · [v1.9.3 changes](docs/CPU3D_HYBRID_V1_9_3.md) · [v1.9.2 changes](docs/CPU3D_HYBRID_V1_9_2.md) · [v1.9.1 fixes](docs/CPU3D_HYBRID_V1_9_1.md) · [v1.9 handoff and results](docs/CPU3D_HYBRID_V1_9.md) · [Historical v1.8 handoff and results](docs/CPU3D_HYBRID_V1_8.md) · [Historical v1.7 handoff and results](docs/CPU3D_HYBRID_V1_7.md) · [Historical v1.6 hair results](docs/CPU3D_HYBRID_V1_6.md) · [Historical v1.5 anatomy and drape](docs/CPU3D_HYBRID_V1_5.md) · [Historical v1.4 benchmarks](docs/CPU3D_HYBRID_V1_4.md) · [Historical v1.3 and Nora evidence](docs/CPU3D_HYBRID_V1_3.md) · [Fen experiment](docs/FEN_LOCAL_MULTI_VIEW_EXPERIMENT.md)
+
+## Added in v2.0 — optional CPU procedural motion
+
+The four construction methods and original Studio preview are unchanged. Only when motion is requested, use named pivots and frame hierarchies, fixed-length analytic IK, controlled rings, rigid support rolling and sparse secondary cloth following. Exact structured ring normals are the fast path; adaptive bend width is optional, original width remains the fallback, and shot replay is optional and validated separately. The AI authors actions and contacts; users can still simply describe the requested model or motion.
+
+- [Motion guide](references/motion.md) · [v2.0 release and measured results](docs/CPU3D_HYBRID_V2_0.md) · [Reproducible Experiment 06b source](research/motion_06b/README.md).
+- Motion-only benchmark (one numeric thread, render excluded): human 36.544 → 18.239 ms/frame; dog 13.833 → 8.230 ms/frame. Replay setup is separate.
+- Native glTF skeleton/animation export, full physics, universal collision safety and new renderer features are not implied. Static GLB poses and procedural motion source are distinct outputs.
+- Development smoke: `python scripts/stable/smoke_motion.py`.
 
 ## Added in v1.9.9
 - Optional CPU multiview texture baking: named UV charts, whole-object visibility, material masks, angle-weighted blending and bounded color correction. No geometry changes.

@@ -1,0 +1,216 @@
+{
+  "frames_per_pass": 480,
+  "repeats": {
+    "original_live": [
+      35.839891189584705,
+      37.24898226250085
+    ],
+    "kernel_live": [
+      25.728445572917735,
+      27.232168558331676
+    ],
+    "new_live": [
+      17.854977797916643,
+      18.622049841667376
+    ],
+    "new_replay": [
+      16.193699845833482,
+      14.789305987502152
+    ]
+  },
+  "ms_per_frame": {
+    "original_live": 36.544436726042775,
+    "kernel_live": 26.480307065624707,
+    "new_live": 18.23851381979201,
+    "new_replay": 15.491502916667816
+  },
+  "bind_s": 0.1188418180008739,
+  "replay_setup_s": 2.071144079000078,
+  "replay_normal_validation_s": 4.589520612000342,
+  "replay_normal_events": [
+    [
+      "Deep crouch",
+      59,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Deep crouch",
+      60,
+      "scarf_tail",
+      2
+    ],
+    [
+      "Deep crouch",
+      61,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Overhead twist",
+      56,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Overhead twist",
+      61,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Hop and land",
+      43,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Hop and land",
+      52,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Side dodge",
+      21,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Side dodge",
+      34,
+      "scarf_tail",
+      2
+    ],
+    [
+      "Side dodge",
+      70,
+      "scarf_tail",
+      1
+    ],
+    [
+      "Side dodge",
+      71,
+      "scarf_tail",
+      1
+    ]
+  ],
+  "replay_normal_flip_count_before_fallback": 13,
+  "replay_cloth_max_mm": 3.1641147136688232,
+  "clips": {
+    "Deep crouch": {
+      "rank": 8,
+      "coarse_error": {
+        "rms_mm": 0.30487972559067433,
+        "p95_mm": 0.6548302092195685,
+        "max_mm": 2.372690535691904,
+        "hem_max_mm": 2.372690535691904
+      },
+      "bytes": 5512320
+    },
+    "Overhead twist": {
+      "rank": 8,
+      "coarse_error": {
+        "rms_mm": 0.4173892192422922,
+        "p95_mm": 0.8620033761100381,
+        "max_mm": 2.3150341394627465,
+        "hem_max_mm": 2.299190488248446
+      },
+      "bytes": 5512320
+    },
+    "Hop and land": {
+      "rank": 10,
+      "coarse_error": {
+        "rms_mm": 0.35512645116699243,
+        "p95_mm": 0.7820343332366327,
+        "max_mm": 2.6332243557592108,
+        "hem_max_mm": 2.6332243557592108
+      },
+      "bytes": 5721120
+    },
+    "Side dodge": {
+      "rank": 12,
+      "coarse_error": {
+        "rms_mm": 0.3217266166668679,
+        "p95_mm": 0.6662961831781085,
+        "max_mm": 2.2742826233238707,
+        "hem_max_mm": 2.2742826233238707
+      },
+      "bytes": 5929920
+    }
+  },
+  "max_shading_position_difference_mm": 0.0,
+  "max_shading_normal_angle_deg": 2.462659727359999e-05,
+  "shading_flips": 0,
+  "original_vs_kernel_same_width_mm": 0.00012310378951951861,
+  "adaptive_intentional_limb_max_mm": 17.99553871154785,
+  "nonlimb_change_mm": 0.0,
+  "exports": [
+    {
+      "file": "deep_crouch_original.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "deep_crouch_new.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "overhead_twist_original.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "overhead_twist_new.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "hop_and_land_original.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "hop_and_land_new.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "side_dodge_original.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    },
+    {
+      "file": "side_dodge_new.glb",
+      "vertices": 81934,
+      "triangles": 162420,
+      "finite": true,
+      "degenerate": 0,
+      "index_valid": true
+    }
+  ],
+  "two_view_render_ms_median": 44.901150499754294,
+  "total_duration_s": 161.37173334399995
+}

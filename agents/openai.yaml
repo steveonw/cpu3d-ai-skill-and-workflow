@@ -1,6 +1,6 @@
 interface:
-  display_name: CPU3D Hybrid v1.9.9
-  short_description: Four-method 3D, reusable parts and fast camera inspection
+  display_name: CPU3D Hybrid v2.0
+  short_description: Four-method CPU 3D, editable assets and optional motion
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
     a master reference, choose suitable construction templates, refine geometry and
     materials, and inspect the actual export.
