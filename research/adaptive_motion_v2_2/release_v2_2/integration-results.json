@@ -1,0 +1,238 @@
+{
+  "open": {
+    "route_arrays_exact": true,
+    "setup": {
+      "path": [
+        [
+          1.2,
+          2.7
+        ],
+        [
+          1.2,
+          0.22
+        ],
+        [
+          1.2,
+          -0.2
+        ]
+      ],
+      "distance_m": 2.900000000000001,
+      "route": {
+        "tests": 0,
+        "reason": "direct"
+      },
+      "cycles": 6,
+      "setup_cpu_s": 0.016920728999999968,
+      "config": {
+        "obstacles": [],
+        "mug_delta": [
+          0.025,
+          -0.025,
+          0
+        ],
+        "table_delta": [
+          -0.015,
+          -0.03,
+          0
+        ]
+      }
+    },
+    "equality": {
+      "mesh_arrays": 78144,
+      "pixel_exact_frames": 8
+    }
+  },
+  "left_detour": {
+    "route_arrays_exact": true,
+    "setup": {
+      "path": [
+        [
+          1.2,
+          2.7
+        ],
+        [
+          0.7999999999999999,
+          2.3000000000000003
+        ],
+        [
+          0.7,
+          1.4000000000000001
+        ],
+        [
+          0.8999999999999999,
+          0.8
+        ],
+        [
+          1.2,
+          0.22
+        ],
+        [
+          1.2,
+          -0.2
+        ]
+      ],
+      "distance_m": 3.1476457956312958,
+      "route": {
+        "tests": 1463,
+        "reason": "detour",
+        "nodes": 78
+      },
+      "cycles": 6,
+      "setup_cpu_s": 0.07240815199999995,
+      "config": {
+        "obstacles": [
+          [
+            "storage chest",
+            [
+              1.65,
+              1.64,
+              0.34
+            ],
+            [
+              0.62,
+              0.68,
+              0.68
+            ]
+          ]
+        ],
+        "mug_delta": [
+          0,
+          0.04,
+          0
+        ],
+        "table_delta": [
+          0.025,
+          -0.025,
+          0
+        ]
+      }
+    },
+    "equality": {
+      "mesh_arrays": 78144,
+      "pixel_exact_frames": 8
+    }
+  },
+  "staggered": {
+    "route_arrays_exact": true,
+    "setup": {
+      "path": [
+        [
+          1.2,
+          2.7
+        ],
+        [
+          1.5,
+          2.7
+        ],
+        [
+          2.6,
+          1.4000000000000001
+        ],
+        [
+          2.7,
+          0.7000000000000002
+        ],
+        [
+          2.4000000000000004,
+          0.20000000000000018
+        ],
+        [
+          2.0,
+          0.10000000000000009
+        ],
+        [
+          1.3,
+          0.10000000000000009
+        ],
+        [
+          1.2,
+          0.22
+        ],
+        [
+          1.2,
+          -0.2
+        ]
+      ],
+      "distance_m": 4.871869098394785,
+      "route": {
+        "tests": 2195,
+        "reason": "detour",
+        "nodes": 306
+      },
+      "cycles": 10,
+      "setup_cpu_s": 0.19333019900000004,
+      "config": {
+        "obstacles": [
+          [
+            "cabinet",
+            [
+              0.93,
+              1.82,
+              0.47
+            ],
+            [
+              0.55,
+              0.62,
+              0.94
+            ]
+          ],
+          [
+            "stool",
+            [
+              1.8,
+              0.92,
+              0.225
+            ],
+            [
+              0.46,
+              0.45,
+              0.45
+            ]
+          ]
+        ],
+        "mug_delta": [
+          -0.025,
+          0,
+          0
+        ],
+        "table_delta": [
+          -0.025,
+          0.02,
+          0
+        ]
+      }
+    },
+    "equality": {
+      "mesh_arrays": 78144,
+      "pixel_exact_frames": 8
+    }
+  },
+  "blocked": {
+    "rejected": "No route: {'tests': 72, 'reason': 'search exhausted', 'nodes': 262}"
+  },
+  "far_mug": {
+    "rejected": "Floor mug outside recipe reach (2.272 > 0.653 m)"
+  },
+  "production_paired_pose_trials": [
+    {
+      "cpu_s": {
+        "0": 10.261407367,
+        "2": 6.949214212999999
+      },
+      "limb_calls": {
+        "0": 3552,
+        "2": 2361
+      }
+    },
+    {
+      "cpu_s": {
+        "0": 9.919478279,
+        "2": 7.178968802
+      },
+      "limb_calls": {
+        "0": 3552,
+        "2": 2361
+      }
+    }
+  ]
+}

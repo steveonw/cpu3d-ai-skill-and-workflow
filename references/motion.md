@@ -41,6 +41,10 @@ For controlled ring limbs, use `motion_rings.section(limb,theta,adaptive=False)`
 
 For a sparse cloth follower, `motion_follow.ClothFollower(panel)` retains the tested 24 fps cape/scarf protocol. Author a panel adapter supplying cr, cc, vv, uu, kind ("cloak"/"scarf"), side (+/-1), precomputed disjoint edge blocks (indices a,b, rest length, inverse anchor weights), and base(g, coarse=True) world carrier points; g supplies vel, acc, omega, alpha, amp, ph, armup, CR. See exact panel/follower example in the canonical [Motion Lab source](https://github.com/steveonw/cpu3d-ai-skill-and-workflow/tree/main/research/motion_06b). Keep live as default and restore neutral offsets when motion settles; choose constrained low-cost following only if needed. Do not call it cloth collision simulation. Optional `compile_trace(trace)` accepts already computed frame-by-concatenated XYZ offsets, selects a compact SVD basis using <=1 mm RMS and <=3 mm max coarse point error, retains exact trace if validation fails. Fuse linear grid interpolation into the basis when useful. Check dense geometry and normals, use exact per-panel trace on detected normal reversal; do not retain the old sampled collision fallback. Timings must include compilation and checking separately, not compare an offline replay to a live solver without disclosure.
 
+## Optional adaptive motion (v2.2)
+
+For contact-heavy/extended sequences, use [adaptive motion](adaptive-motion.md) with the existing scene helpers: bound reach before solving, route around static obstacles, keep world-space plants and prop contacts, selectively evaluate active/dependency-changed components, and retain passive parent-local motion. Exact per-rig state reuse is optional; invalidate when inputs/rest/solver change. This is an optimization and authored action workflow, not autonomy or balance simulation.
+
 ## Action and inspection
 
 For environmental interactions, use the optional [scene assembly](scene-assembly.md) helper to plan actual obstacle clearance, world-space stance and held-prop contact switches. Preserve the existing motion solver; do not use a collision proxy as proof of full mesh clearance.

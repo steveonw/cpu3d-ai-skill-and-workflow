@@ -1,9 +1,9 @@
 ---
 name: cpu3d-prompt-to-model-lab
-description: CPU3D Hybrid v2.1 creates real editable 3D models, characters, vehicles and scenes from prompts or master references. CPU parts-first construction, cross-section lofting and registered rings, FastCut profiles, localized SDF carving, targeted research, three-point orientation, named landmarks, camera-matched overlays, local UV and multi-view texture blending, anatomy and anatomy repair, hair, garment drape, lettering, material presets, bevels and attachment checks. Optional spatial scene assembly, named contact targets and CPU motion with named pivots, analytic IK, controlled-ring deformation, rigid rolling, exact ring normals and optional clip replay. Use for CPU3D, reference-to-model, hybrid modeling, animation and 3D scene/asset requests; use legacy lab only for explicit evidence-led reconstruction.
+description: CPU3D Hybrid v2.2 creates real editable 3D models, characters, vehicles and scenes from prompts or master references. CPU parts-first construction, cross-section lofting and registered rings, FastCut profiles, localized SDF carving, targeted research, three-point orientation, named landmarks, camera-matched overlays, local UV and multi-view texture blending, anatomy and anatomy repair, hair, garment drape, lettering, material presets, bevels and attachment checks. Optional spatial scene assembly, named contact targets and CPU motion with named pivots, analytic IK, controlled-ring deformation, rigid rolling, exact ring normals, adaptive dependency reuse and optional clip replay. Use for CPU3D, reference-to-model, hybrid modeling, animation and 3D scene/asset requests; use legacy lab only for explicit evidence-led reconstruction.
 ---
 
-# CPU3D Hybrid v2.1 — stable
+# CPU3D Hybrid v2.2 — stable
 
 **Goal:** visually convincing, usable, editable artistic assets, not proof of measured reconstruction. Preserve all four construction methods, original Studio CPU rasterizer, and all v1.8 character/UV/ring tools. v1.9 hard-surface helpers and camera inspection are optional conveniences, not new modeling engines or acceptance gates. Prefer useful delivery over endless perfection.
 
@@ -31,7 +31,7 @@ Paste the final SIZE, PHOTO and TEXT lines into the handoff, including any that 
 | One seamless skin: body, animal, glove | [Skin join](references/skin-join.md): optional pre-texture join of selected closed overlapping parts, preserve exact source NPZ; no Blender. |
 | Fitted clothes, armor, padding, covers, hanging cloth, or uncertain parametric proportions | [Cover and landmarks](references/cover-and-landmarks.md): optional carrier-following layers, gravity/constraint drape, named landmark fitting with locked-camera validation. |
 | Detailed reference-derived surface appearance | [Multi-view texture finishing](references/multi-view-texture.md): optional CPU projection onto existing unique clamp UV charts, visibility masks and blended color; keep the original when candidate is worse. |
-| Meaningful motion, animation, IK, rolling or animated scene | [CPU motion and contacts](references/motion.md): rigid hierarchies, analytic IK, controlled rings, live follower and optional prepared replay; inspect actions with actual cameras. For environmental interactions also use [scene assembly](references/scene-assembly.md). |
+| Meaningful motion, animation, IK, rolling or animated scene | [CPU motion and contacts](references/motion.md): rigid hierarchies, analytic IK, controlled rings, live follower and optional prepared replay; inspect actions with actual cameras. For environmental interactions use [scene assembly](references/scene-assembly.md); for selective limb activation, reach and reuse see [adaptive motion](references/adaptive-motion.md). |
 | Textures or independently posed parts | [UV and material finishing](references/uv-material-finishing.md), [three-point orientation](references/three-point-orientation.md); choose based on actual ambiguity and appearance. |
 | Explicit measured reconstruction or certified evidence-led experiments | [Legacy lab](references/legacy-lab.md), not the artistic route. |
 
@@ -78,6 +78,7 @@ Read [production patterns](references/production-patterns.md) and selected guide
     python "$SKILL/scripts/stable/texture_multiview.py" original.glb plan.json --out projected.glb
     python "$SKILL/scripts/stable/smoke_motion.py"  # optional motion development regression
     python "$SKILL/scripts/stable/smoke_scene_assembly.py"  # optional scene/contact development regression
+    python "$SKILL/scripts/stable/smoke_adaptive_motion.py" # optional adaptive motion regression
     # Optional separate perspective/occlusion renderer
     python "$SKILL/scripts/stable/inspect_views.py" model.glb --out inspect_free --checks character --engine /path/to/cpu3d-phyon
 

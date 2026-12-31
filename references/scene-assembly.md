@@ -62,3 +62,5 @@ ring-slab samples 2003 to 42, and selected fingertip penetration samples
 16928 to zero; rendering changed 15.50 to 14.82 s on eight workers. This
 is one authored scene; not proof of full collision freedom or general speed.
 Use visual inspection and honest limitations rather than a new gate.
+
+For optional route rounding, radial reach preflight and selective component reuse with authored action/contact phases, see [adaptive motion (v2.2)](adaptive-motion.md). The scene spatial index and footprint router remain unchanged.

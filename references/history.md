@@ -85,3 +85,5 @@ This project demonstrates what can be achieved through sustained collaboration b
 - CPU3D Python Renderer: https://github.com/steveonw/cpu3d-phyon
 - Text and Reference to 3D Model: https://github.com/steveonw/text-and-jpeg-reffence-to-3d-model
 - Original JavaScript CPU3D (alparn): https://alparn.github.io/cpu3d/
+
+- **December 31, 2026 — Hybrid v2.2.** The project director approved optional adaptive motion after limb-envelope, seated foot/hand, dormant-limb, floor-mug, cane and three-layout combined experiments. Preserve v2.1 spatial assembly, v2.0 IK and renderer; add exact per-rig dependency caching, cheap radial reach, checked route preparation and selective contact-aware action guidance. 33.5% fewer limb evaluations in the combined fixtures; timing savings varied. No autonomous action or physics claim.

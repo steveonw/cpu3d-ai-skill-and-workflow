@@ -1,0 +1,8 @@
+open {'mesh_arrays': 78144, 'pixel_exact_frames': 8}
+left_detour {'mesh_arrays': 78144, 'pixel_exact_frames': 8}
+staggered {'mesh_arrays': 78144, 'pixel_exact_frames': 8}
+blocked No route: {'tests': 72, 'reason': 'search exhausted', 'nodes': 262}
+far_mug Floor mug outside recipe reach (2.272 > 0.653 m)
+stable paired pose 0 {'0': 10.373323815000001, '2': 9.921030944} {'0': 3552, '2': 2361}
+stable paired pose 1 {'0': 10.261407367, '2': 6.949214212999999} {'0': 3552, '2': 2361}
+stable paired pose 2 {'0': 9.919478279, '2': 7.178968802} {'0': 3552, '2': 2361}
