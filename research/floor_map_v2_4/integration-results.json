@@ -1,0 +1,331 @@
+[
+  {
+    "scene": "Diagonal corridor",
+    "query": "through diagonal opening",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Diagonal corridor",
+    "query": "reverse diagonal",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Diagonal corridor",
+    "query": "inside diagonal lane",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Diagonal corridor",
+    "query": "around outside",
+    "found": true,
+    "valid": true,
+    "pid": 11
+  },
+  {
+    "scene": "Doorway",
+    "query": "straight doorway",
+    "found": true,
+    "valid": true,
+    "pid": 12
+  },
+  {
+    "scene": "Doorway",
+    "query": "offset entry",
+    "found": true,
+    "valid": true,
+    "pid": 13
+  },
+  {
+    "scene": "Doorway",
+    "query": "reverse offset",
+    "found": true,
+    "valid": true,
+    "pid": 14
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 01",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 02",
+    "found": true,
+    "valid": true,
+    "pid": 14
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 03",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 04",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 05",
+    "found": true,
+    "valid": true,
+    "pid": 12
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 06",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 07",
+    "found": true,
+    "valid": true,
+    "pid": 14
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 08",
+    "found": true,
+    "valid": true,
+    "pid": 13
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 09",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 10",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 11",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 12",
+    "found": true,
+    "valid": true,
+    "pid": 14
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 13",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 14",
+    "found": true,
+    "valid": true,
+    "pid": 14
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 15",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 16",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 17",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 18",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 19",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 20",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 21",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 22",
+    "found": true,
+    "valid": true,
+    "pid": 15
+  },
+  {
+    "scene": "Tavern",
+    "query": "route 23",
+    "found": true,
+    "valid": true,
+    "pid": 13
+  },
+  {
+    "scene": "Closed wall",
+    "query": "opposite side",
+    "found": false,
+    "valid": null,
+    "pid": 13
+  },
+  {
+    "scene": "Closed wall",
+    "query": "same side",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Solid and invalid endpoint",
+    "query": "walk around solid",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Solid and invalid endpoint",
+    "query": "goal inside solid",
+    "found": false,
+    "valid": null,
+    "pid": 9
+  },
+  {
+    "scene": "Solid and invalid endpoint",
+    "query": "start inside solid",
+    "found": false,
+    "valid": null,
+    "pid": 9
+  },
+  {
+    "scene": "Solid and invalid endpoint",
+    "query": "both points inside solid",
+    "found": false,
+    "valid": null,
+    "pid": 9
+  },
+  {
+    "scene": "Hollow solid frame",
+    "query": "inside genuine courtyard",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Hollow solid frame",
+    "query": "outside to courtyard",
+    "found": false,
+    "valid": null,
+    "pid": 15
+  },
+  {
+    "scene": "Hollow solid frame",
+    "query": "outside edge",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 5",
+    "found": true,
+    "valid": true,
+    "pid": 9
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 1",
+    "found": true,
+    "valid": true,
+    "pid": 11
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 4",
+    "found": true,
+    "valid": true,
+    "pid": 8
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 3",
+    "found": true,
+    "valid": true,
+    "pid": 11
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 2",
+    "found": true,
+    "valid": true,
+    "pid": 10
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 7",
+    "found": true,
+    "valid": true,
+    "pid": 11
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 6",
+    "found": true,
+    "valid": true,
+    "pid": 12
+  },
+  {
+    "scene": "Tavern precision stress",
+    "query": "precision 8",
+    "found": true,
+    "valid": true,
+    "pid": 11
+  }
+]

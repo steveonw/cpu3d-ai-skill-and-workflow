@@ -45,3 +45,6 @@ Route helper wraps bounded A* and sampled line checks, blends corners and return
 - In the approved three-layout research fixture: 3,552 to 2,361 limb evaluations per 888-frame scene (33.5% fewer), exact arrays across 2,664 frames, 24 RGB frames equal. The reusable experimental cache saved 20.0%, 23.8%, 54.7% pose CPU in noisy runs; not a general guarantee. Render-inclusive savings were inconsistent (~0% initial, 10.7% paired aggregate); the earlier simple tuple cache was generally preferable to the experimental byte-key approach. The stable helper retains the simple tuple strategy. No renderer change or automatic physical simulation.
 
 - Production release check: integrated stable tuple helper repeated all three routes and exact arrays/RGB checks. On the staggered pose fixture, two measured same-worker paired trials (888 frames each, eight workers, discarded warmup) totaled 20.181 → 14.128 worker CPU-s, 30.0% observed savings; same counts and no rendering in that repeat.
+
+
+For complex flat static environments, optionally provide the geometry-derived [FloorMap](floor-maps.md) to the existing route preparation. Its cached occupancy and exact broad-phase fallback reduce expensive static clearance queries; use a measured radius and rebuild when geometry changes. Do not treat map clearance as full-body or contact clearance.

@@ -64,3 +64,7 @@ is one authored scene; not proof of full collision freedom or general speed.
 Use visual inspection and honest limitations rather than a new gate.
 
 For optional route rounding, radial reach preflight and selective component reuse with authored action/contact phases, see [adaptive motion (v2.2)](adaptive-motion.md). The scene spatial index and footprint router remain unchanged.
+
+
+## Optional geometry-derived floor map (v2.4)
+For complex static flat rooms, use [floor maps](floor-maps.md) to derive an occupied-cell map from actual world-space triangles. Preserve narrow/irregular spaces that object boxes hide; compile once and reuse across routes, with a measured actor radius. Use the unchanged FootprintRouter search; save a signed geometry/configuration cache and verify its current signature on load. Keep box/circle proxies for simple layouts and uncertain/open geometry. No automatic body shrinkage, silent start relocation, stairs, crowd planning, limb contact or complete collision claim.

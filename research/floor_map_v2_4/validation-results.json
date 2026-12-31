@@ -1,0 +1,1067 @@
+{
+  "parity": {
+    "Diagonal corridor": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 3468,
+      "quick_hit": 1405,
+      "exact_fallback": 395
+    },
+    "Doorway": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 3732,
+      "quick_hit": 1060,
+      "exact_fallback": 381
+    },
+    "Tavern": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 2559,
+      "quick_hit": 2043,
+      "exact_fallback": 728
+    },
+    "Closed wall": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 3572,
+      "quick_hit": 1107,
+      "exact_fallback": 403
+    },
+    "Solid and invalid endpoint": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 3429,
+      "quick_hit": 1341,
+      "exact_fallback": 384
+    },
+    "Hollow solid frame": {
+      "clearance_queries": 6000,
+      "mismatches": 0,
+      "quick_clear": 2654,
+      "quick_hit": 1915,
+      "exact_fallback": 578
+    }
+  },
+  "persistence": {
+    "map_bytes": 2378,
+    "build_cpu_s": 0.11721640199999994,
+    "save_cpu_s": 0.0015490470000001366,
+    "load_cpu_s": 0.01795627100000008,
+    "path_bitwise_identical": true,
+    "stale_map_rejected": true,
+    "geometry_signature": "d137ea8497b64e96a9f837a86c86fe76113548967d1305f9892e73493cc729c5"
+  },
+  "route_api": {
+    "Closed wall": [
+      {
+        "query": "opposite side",
+        "snap_allowed": false,
+        "found": false,
+        "reason": "exact destination unreachable",
+        "cpu_s": 0.13405121300000022
+      },
+      {
+        "query": "opposite side",
+        "snap_allowed": true,
+        "found": true,
+        "snapped": true,
+        "short_by_m": 2.2251404450056627,
+        "goal": [
+          -0.4249999999999998,
+          -0.02499999999999991
+        ],
+        "min_clearance_m": 0.33499999999999985,
+        "cpu_s": 0.11800871699999949
+      },
+      {
+        "query": "same side",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          -1.8,
+          2.0
+        ],
+        "min_clearance_m": 1.0,
+        "cpu_s": 0.0009657180000006704
+      }
+    ],
+    "Solid and invalid endpoint": [
+      {
+        "query": "walk around solid",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          2.0,
+          0.0
+        ],
+        "min_clearance_m": 0.33889345698485807,
+        "cpu_s": 0.07324484899999995
+      },
+      {
+        "query": "goal inside solid",
+        "snap_allowed": false,
+        "found": false,
+        "reason": "exact destination unreachable",
+        "cpu_s": 4.6228000000425595e-05
+      },
+      {
+        "query": "goal inside solid",
+        "snap_allowed": true,
+        "found": true,
+        "snapped": true,
+        "short_by_m": 1.12527774349269,
+        "goal": [
+          1.125,
+          0.025000000000000355
+        ],
+        "min_clearance_m": 0.32499999999999996,
+        "cpu_s": 0.11056117100000051
+      },
+      {
+        "query": "start inside solid",
+        "snap_allowed": false,
+        "found": false,
+        "reason": "start is blocked: reposition actor explicitly",
+        "cpu_s": 0.00015146600000015553
+      },
+      {
+        "query": "start inside solid",
+        "snap_allowed": true,
+        "found": false,
+        "reason": "start is blocked: reposition actor explicitly",
+        "cpu_s": 1.126699999964842e-05
+      },
+      {
+        "query": "both points inside solid",
+        "snap_allowed": false,
+        "found": false,
+        "reason": "start is blocked: reposition actor explicitly",
+        "cpu_s": 8.39199999980167e-06
+      },
+      {
+        "query": "both points inside solid",
+        "snap_allowed": true,
+        "found": false,
+        "reason": "start is blocked: reposition actor explicitly",
+        "cpu_s": 6.7599999997725035e-06
+      }
+    ],
+    "Diagonal corridor": [
+      {
+        "query": "through diagonal opening",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          2.47487373,
+          2.47487373
+        ],
+        "min_clearance_m": 0.42999999912742337,
+        "cpu_s": 0.0028152920000001913
+      },
+      {
+        "query": "reverse diagonal",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          -2.47487373,
+          -2.47487373
+        ],
+        "min_clearance_m": 0.42999999912742337,
+        "cpu_s": 0.001535587000000227
+      },
+      {
+        "query": "inside diagonal lane",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          1.06066017,
+          1.06066017
+        ],
+        "min_clearance_m": 0.42999999912742337,
+        "cpu_s": 0.0006899070000008223
+      },
+      {
+        "query": "around outside",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          2.75,
+          -1.9
+        ],
+        "min_clearance_m": 0.34255195039953484,
+        "cpu_s": 0.2768183070000001
+      }
+    ],
+    "Hollow solid frame": [
+      {
+        "query": "inside genuine courtyard",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          0.5,
+          0.0
+        ],
+        "min_clearance_m": 0.5,
+        "cpu_s": 0.001070413999999964
+      },
+      {
+        "query": "outside to courtyard",
+        "snap_allowed": false,
+        "found": false,
+        "reason": "exact destination unreachable",
+        "cpu_s": 0.22811665199999975
+      },
+      {
+        "query": "outside to courtyard",
+        "snap_allowed": true,
+        "found": true,
+        "snapped": true,
+        "short_by_m": 1.7251811499086116,
+        "goal": [
+          -0.02499999999999991,
+          -1.7249999999999999
+        ],
+        "min_clearance_m": 0.32499999999999996,
+        "cpu_s": 0.2842775150000003
+      },
+      {
+        "query": "outside edge",
+        "snap_allowed": false,
+        "found": true,
+        "snapped": false,
+        "short_by_m": 0.0,
+        "goal": [
+          2.4,
+          -2.4
+        ],
+        "min_clearance_m": 0.6000000000000001,
+        "cpu_s": 0.0021805580000000546
+      }
+    ]
+  },
+  "tight_probes": [
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 5",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          -3.09,
+          -2.329999999999999
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.47320055261597127,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -3.09,
+              -2.329999999999999
+            ]
+          ],
+          "length_m": 0.9364827814754528,
+          "cpu_s": 0.0008330510000000846,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 0
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 0.00030255099999998425,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 0.0002594759999999807,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.47320055261597127,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -3.09,
+              -2.329999999999999
+            ]
+          ],
+          "length_m": 0.9364827814754528,
+          "cpu_s": 0.0023828390000000255,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 2
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.47320055261597127,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -3.09,
+              -2.329999999999999
+            ]
+          ],
+          "length_m": 0.9364827814754528,
+          "cpu_s": 0.004192733999999976,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 2
+        }
+      },
+      "pid": 12
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 1",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          -2.4499999999999993,
+          -2.5699999999999994
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "A": {
+          "found": false,
+          "cpu_s": 0.0015823319999999988,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 0.00013615299999999997,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.4014116241475166,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -2.4499999999999993,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 1.4681280598094983,
+          "cpu_s": 0.008108719999999986,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 52
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.4014116241475166,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -2.4499999999999993,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 1.4681280598094983,
+          "cpu_s": 0.002807010000000054,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 52
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.4014116241475166,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -2.4499999999999993,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 1.4681280598094983,
+          "cpu_s": 0.0013386539999999947,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 0
+        }
+      },
+      "pid": 8
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 4",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          0.6700000000000035,
+          -2.5699999999999994
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3336668937598835,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.44000000000000083,
+              -2.6599999999999997
+            ],
+            [
+              0.6700000000000035,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 4.589239258100403,
+          "cpu_s": 0.25329477499999997,
+          "reason": "detour",
+          "nodes": 65,
+          "tests": 1316
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3336668937598835,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.44000000000000083,
+              -2.6599999999999997
+            ],
+            [
+              0.6700000000000035,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 4.589239258100403,
+          "cpu_s": 0.08518022299999983,
+          "reason": "detour",
+          "nodes": 65,
+          "tests": 335
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 0.00011541199999998142,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 0.00012388399999996302,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3336668937598835,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.44000000000000083,
+              -2.6599999999999997
+            ],
+            [
+              0.6700000000000035,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 4.589239258100403,
+          "cpu_s": 0.07421812800000005,
+          "reason": "detour",
+          "nodes": 65,
+          "tests": 1316
+        }
+      },
+      "pid": 11
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 3",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          0.030000000000002913,
+          -2.5699999999999994
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.34838757313992336,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.030000000000002913,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 3.936724526811601,
+          "cpu_s": 0.011428759999999982,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 164
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.34838757313992336,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.030000000000002913,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 3.936724526811601,
+          "cpu_s": 0.01555803,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 164
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.34838757313992336,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.030000000000002913,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 3.936724526811601,
+          "cpu_s": 0.0023303610000000585,
+          "reason": "direct",
+          "nodes": 0,
+          "tests": 12
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 0.00014718899999999202,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 0.00015913699999980935,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 3
+        }
+      },
+      "pid": 9
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 2",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          -1.7299999999999986,
+          -2.5699999999999994
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "P": {
+          "found": false,
+          "cpu_s": 0.002928541,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3251464823951179,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.9399999999999997,
+              -2.6599999999999997
+            ],
+            [
+              -1.7299999999999986,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 2.1934668318424664,
+          "cpu_s": 0.07337924900000004,
+          "reason": "detour",
+          "nodes": 28,
+          "tests": 604
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3251464823951179,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.9399999999999997,
+              -2.6599999999999997
+            ],
+            [
+              -1.7299999999999986,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 2.1934668318424664,
+          "cpu_s": 0.12842530600000013,
+          "reason": "detour",
+          "nodes": 28,
+          "tests": 604
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3251464823951179,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.9399999999999997,
+              -2.6599999999999997
+            ],
+            [
+              -1.7299999999999986,
+              -2.5699999999999994
+            ]
+          ],
+          "length_m": 2.1934668318424664,
+          "cpu_s": 0.028224043000000032,
+          "reason": "detour",
+          "nodes": 28,
+          "tests": 269
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 0.00010968300000002706,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 2
+        }
+      },
+      "pid": 10
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 7",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          -1.3299999999999983,
+          -2.089999999999999
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "P": {
+          "found": false,
+          "cpu_s": 0.00426878700000001,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -1.3799999999999994,
+              -2.38
+            ],
+            [
+              -1.3299999999999983,
+              -2.089999999999999
+            ]
+          ],
+          "length_m": 2.90371745092841,
+          "cpu_s": 0.561147227,
+          "reason": "detour",
+          "nodes": 97,
+          "tests": 2857
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -1.3799999999999994,
+              -2.38
+            ],
+            [
+              -1.3299999999999983,
+              -2.089999999999999
+            ]
+          ],
+          "length_m": 2.90371745092841,
+          "cpu_s": 0.10247494899999987,
+          "reason": "detour",
+          "nodes": 97,
+          "tests": 2857
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -1.3799999999999994,
+              -2.38
+            ],
+            [
+              -1.3299999999999983,
+              -2.089999999999999
+            ]
+          ],
+          "length_m": 2.90371745092841,
+          "cpu_s": 0.044338049000000046,
+          "reason": "detour",
+          "nodes": 97,
+          "tests": 1080
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 0.0001158730000001551,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        }
+      },
+      "pid": 14
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 6",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          1.3900000000000041,
+          -2.249999999999999
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "A": {
+          "found": false,
+          "cpu_s": 0.008243887000000005,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 0.005615863000000013,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3542304374474314,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.5800000000000005,
+              -2.6599999999999997
+            ],
+            [
+              1.3900000000000041,
+              -2.249999999999999
+            ]
+          ],
+          "length_m": 5.3900415801142785,
+          "cpu_s": 0.394060257,
+          "reason": "detour",
+          "nodes": 190,
+          "tests": 4553
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3542304374474314,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.5800000000000005,
+              -2.6599999999999997
+            ],
+            [
+              1.3900000000000041,
+              -2.249999999999999
+            ]
+          ],
+          "length_m": 5.3900415801142785,
+          "cpu_s": 0.1802510949999998,
+          "reason": "detour",
+          "nodes": 190,
+          "tests": 4553
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.3542304374474314,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              0.5800000000000005,
+              -2.6599999999999997
+            ],
+            [
+              1.3900000000000041,
+              -2.249999999999999
+            ]
+          ],
+          "length_m": 5.3900415801142785,
+          "cpu_s": 0.048797589999999946,
+          "reason": "detour",
+          "nodes": 190,
+          "tests": 1659
+        }
+      },
+      "pid": 13
+    },
+    {
+      "scene": "Tavern precision stress",
+      "query": {
+        "name": "precision 8",
+        "a": [
+          -3.9,
+          -2.8
+        ],
+        "b": [
+          -0.2099999999999973,
+          -1.8499999999999988
+        ],
+        "expect": "exact"
+      },
+      "mode": {
+        "B": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -0.2099999999999973,
+              -1.8499999999999988
+            ]
+          ],
+          "length_m": 3.8890941759277764,
+          "cpu_s": 0.4513808600000001,
+          "reason": "detour",
+          "nodes": 122,
+          "tests": 3197
+        },
+        "C": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -0.2099999999999973,
+              -1.8499999999999988
+            ]
+          ],
+          "length_m": 3.8890941759277764,
+          "cpu_s": 0.29878429900000003,
+          "reason": "detour",
+          "nodes": 122,
+          "tests": 3197
+        },
+        "D": {
+          "found": true,
+          "valid": true,
+          "clearance_m": 0.33374485864619086,
+          "path": [
+            [
+              -3.9,
+              -2.8
+            ],
+            [
+              -1.7999999999999998,
+              -2.6599999999999997
+            ],
+            [
+              -0.2099999999999973,
+              -1.8499999999999988
+            ]
+          ],
+          "length_m": 3.8890941759277764,
+          "cpu_s": 0.03174109000000014,
+          "reason": "detour",
+          "nodes": 122,
+          "tests": 1256
+        },
+        "A": {
+          "found": false,
+          "cpu_s": 8.834099999988076e-05,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        },
+        "P": {
+          "found": false,
+          "cpu_s": 7.772600000000018e-05,
+          "reason": "endpoint blocked",
+          "nodes": 0,
+          "tests": 1
+        }
+      },
+      "pid": 15
+    }
+  ]
+}

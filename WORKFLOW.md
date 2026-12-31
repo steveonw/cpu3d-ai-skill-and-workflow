@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.3 workflow
+# CPU3D Hybrid v2.4 workflow
+
+**Static navigation maps (v2.4, optional).** For complex flat rooms and repeated walks, derive a reusable geometry map from the actual transformed furniture/obstacle meshes. Keep simple box/circle routes for easy scenes. Choose the actor's measured clearance and height band; validate actual paths, use exact goals unless an explicitly reported approximate stop is acceptable. Build once, hash the current geometry/configuration before reusing a saved map, and rebuild after furniture edits. Use existing route preparation, contact/IK and acting tools for the motion itself; inspect the actual walk and limbs. See [floor maps](references/floor-maps.md) and [v2.4 release](docs/CPU3D_HYBRID_V2_4.md). No dynamic collision, stairs or new renderer.
 
 **Character acting (v2.3, optional).** Direct story into beats, explicit cues, focus and physical relationships. Rehearse with v2.2 routes, supports and contacts. B is normal: focus before reach, local breath, stillness and passive limbs. C is selective: bounded dip/lean and effort timing for justified beats, with affected contact chains re-solved. Preserve acquisition/release, planted feet and ownership; return to B when the beat is over. Watch the movie and retain the simpler version when C adds little. [Digital puppeteer](references/digital-puppeteer.md) · [release](docs/CPU3D_HYBRID_V2_3.md).
 

@@ -1,0 +1,2 @@
+{"source_sha256": "24193ee751424d67702e065b54aa653047bced7c0e297ff8b1b69b3a0990add9", "renderer": "Original Studio C++", "orbit_file": "turntable.mp4", "raster_sha256": "e237c2c0ddc755ed1d596df3468f259b0eb21ee0b7ca0af6abc99dbdc490dcd5", "source_unchanged": true, "vertices": 27776, "triangles": 55528, "modules": 4, "mode": "shaded", "frames": 16, "seconds": 1.849, "limitations": "Static base color and vertex normals; vertex-sampled textures; no PBR, transparency, shadows, animation or certified accuracy."}
+CPU3D Hybrid smoke: PASS
