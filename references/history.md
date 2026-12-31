@@ -72,6 +72,8 @@ The result is a reusable, human-directed, AI-assisted production workflow rather
 - **December 28, 2026 — Hybrid v1.9.9.** Added optional visibility-masked multi-view texture baking with direct projection preferred, independent charts, protected unseen/overlapping texels and bounded landmark correction.
 - **December 29, 2026 — Hybrid v2.0.** steveonw directed CPU motion research across analytic IK, controlled rings, rest, sparse follower cloth, clip compilation and the general one-rule weighted-frame idea. Claude independently reviewed the 06 bundle and proposed structured shading and adaptive corner widths. Experiment 06b retained exact structured normals, tested an earlier 130-degree return to the original width, removed sampled collision fallback and kept replay optional. Creator approved the motion workflow; four construction methods, texture workflow and renderers are unchanged.
 
+- **December 29, 2026 — Hybrid v2.1.** The creator approved optional spatial scene assembly after a tavern, large forest and animated tavern experiment. Added bounded placement, spatial indexing, static footprint routing and named grip/support transform helpers. Kept the four construction methods, renderer, IK/controlled rings and two-round camera review unchanged. The animated tavern test improved contact quality at roughly unchanged rendering time; no general collision-free or real-time claim.
+
 ## Acknowledgments
 
 Thanks to alparn for the original CPU3D renderer; steveonw for the research direction and creative decisions; and the three OpenAI sessions and the OpenRouter, Claude and DeepSeek reviewers for helping challenge assumptions, diagnose bugs and refine the approach.

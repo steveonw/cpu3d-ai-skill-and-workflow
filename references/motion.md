@@ -43,6 +43,8 @@ For a sparse cloth follower, `motion_follow.ClothFollower(panel)` retains the te
 
 ## Action and inspection
 
+For environmental interactions, use the optional [scene assembly](scene-assembly.md) helper to plan actual obstacle clearance, world-space stance and held-prop contact switches. Preserve the existing motion solver; do not use a collision proxy as proof of full mesh clearance.
+
 1. Ask what the character/object is doing, not merely where it moves. Anchor objects, supports, gaze, grips and pivots to the actual geometry; use storyboard/action beats for multi-shot scenes. Author normal rest, anticipation, contact, follow-through and return/rest only as appropriate; a continuous walk need not stop at rest each cycle.
 2. Separate camera path from scene time/pose. Render quick matched side / front-oblique / reverse views and watch the motion, especially contact frames, floor/paw drift, hands/props, knees/elbows, neck, cloth and intersections. Use at most the existing two repair rounds. For real export, inspect representative static poses and actual movie frames; note deliberate approximation. For user-requested movies sample at intended cadence, label any reduced preview cadence.
 3. Return editable static/posed GLBs, MP4 or GIF preview, procedural source and sidecar motion descriptions as useful. A static GLB is not an animated GLB. For actual native rig/animation export, use a separately validated exporter rather than claiming the procedural source already is one. Original Studio preview remains default. The separate CPU3D Combined Renderer supports free camera and its own JSON animation/shadow features; not automatically integrated here.
