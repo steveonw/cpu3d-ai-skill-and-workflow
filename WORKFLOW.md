@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.2 workflow
+# CPU3D Hybrid v2.3 workflow
+
+**Character acting (v2.3, optional).** Direct story into beats, explicit cues, focus and physical relationships. Rehearse with v2.2 routes, supports and contacts. B is normal: focus before reach, local breath, stillness and passive limbs. C is selective: bounded dip/lean and effort timing for justified beats, with affected contact chains re-solved. Preserve acquisition/release, planted feet and ownership; return to B when the beat is over. Watch the movie and retain the simpler version when C adds little. [Digital puppeteer](references/digital-puppeteer.md) · [release](docs/CPU3D_HYBRID_V2_3.md).
 
 **Optional adaptive motion (v2.2).** For meaningful actions, start with the physical purpose and contact; bound limb reach, prefer anatomically suitable bends, route around static obstacles, plant supports, retain grip until supported and only recompute affected components. Cache exact full dependencies per actor, not approximate poses; a planted limb still changes when its parent moves. Keep passive local geometry attached to its parent and activate it if needed. Validate the actual action; no automatic physical behavior, collision guarantee or rendering speed promise. [Adaptive motion](references/adaptive-motion.md) · [release](docs/CPU3D_HYBRID_V2_2.md) · [handoff](docs/AI_HANDOFF.md).
 

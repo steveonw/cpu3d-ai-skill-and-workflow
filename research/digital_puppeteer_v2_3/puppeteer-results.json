@@ -1,0 +1,332 @@
+{
+  "qc": {
+    "A": {
+      "samples": 551,
+      "collisions": {},
+      "clamps": [],
+      "max_grip_residual_m": 5.551115123125783e-17,
+      "floor_hits": 0,
+      "exact_arrays": 64032,
+      "static_support_residual_m": 0.0,
+      "planted_pairs": 1947,
+      "max_plant_drift": 0.0,
+      "owner_mismatch_vs_A": 0,
+      "foot_targets_changed_vs_A": 0
+    },
+    "B": {
+      "samples": 551,
+      "collisions": {},
+      "clamps": [],
+      "max_grip_residual_m": 5.551115123125783e-17,
+      "floor_hits": 0,
+      "exact_arrays": 64032,
+      "static_support_residual_m": 0.0,
+      "planted_pairs": 1947,
+      "max_plant_drift": 0.0,
+      "owner_mismatch_vs_A": 0,
+      "foot_targets_changed_vs_A": 0
+    },
+    "C": {
+      "samples": 551,
+      "collisions": {},
+      "clamps": [],
+      "max_grip_residual_m": 1.1102230246251565e-16,
+      "floor_hits": 0,
+      "exact_arrays": 64032,
+      "static_support_residual_m": 0.0,
+      "planted_pairs": 1947,
+      "max_plant_drift": 0.0,
+      "owner_mismatch_vs_A": 0,
+      "foot_targets_changed_vs_A": 0
+    }
+  },
+  "original_A_pixel_checks": 8,
+  "frames": 276,
+  "workers": 8,
+  "pose_bench": {
+    "frames_per_trial": 276,
+    "trials": [
+      {
+        "A": {
+          "cpu_s": 2.581383221,
+          "counts": {
+            "body": 648,
+            "head": 2640,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 241,
+            "hand_transforms": 241
+          },
+          "workers": 8,
+          "checksum": 1717.7162511058464
+        },
+        "B": {
+          "cpu_s": 2.5616020979999994,
+          "counts": {
+            "body": 486,
+            "breath_chest": 552,
+            "head": 4716,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 237,
+            "hand_transforms": 237
+          },
+          "workers": 8,
+          "checksum": 1799.9192420931545
+        },
+        "C": {
+          "cpu_s": 3.137654413,
+          "counts": {
+            "body": 759,
+            "breath_chest": 552,
+            "head": 5196,
+            "leg_ik": 506,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 250,
+            "hand_transforms": 250
+          },
+          "workers": 8,
+          "checksum": 1818.466466111092
+        },
+        "wall_s": 1.140924024000924
+      },
+      {
+        "A": {
+          "cpu_s": 2.435046844,
+          "counts": {
+            "body": 648,
+            "head": 2640,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 241,
+            "hand_transforms": 241
+          },
+          "workers": 8,
+          "checksum": 1717.7162511058464
+        },
+        "B": {
+          "cpu_s": 2.6072546109999992,
+          "counts": {
+            "body": 486,
+            "breath_chest": 552,
+            "head": 4716,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 237,
+            "hand_transforms": 237
+          },
+          "workers": 8,
+          "checksum": 1799.9192420931545
+        },
+        "C": {
+          "cpu_s": 2.691628261000001,
+          "counts": {
+            "body": 759,
+            "breath_chest": 552,
+            "head": 5196,
+            "leg_ik": 506,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 250,
+            "hand_transforms": 250
+          },
+          "workers": 8,
+          "checksum": 1818.466466111092
+        },
+        "wall_s": 1.0949143990001176
+      },
+      {
+        "A": {
+          "cpu_s": 3.502060051000001,
+          "counts": {
+            "body": 648,
+            "head": 2640,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 241,
+            "hand_transforms": 241
+          },
+          "workers": 8,
+          "checksum": 1717.7162511058464
+        },
+        "B": {
+          "cpu_s": 3.806919981999998,
+          "counts": {
+            "body": 486,
+            "breath_chest": 552,
+            "head": 4716,
+            "leg_ik": 324,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 237,
+            "hand_transforms": 237
+          },
+          "workers": 8,
+          "checksum": 1799.9192420931545
+        },
+        "C": {
+          "cpu_s": 4.525047498000003,
+          "counts": {
+            "body": 759,
+            "breath_chest": 552,
+            "head": 5196,
+            "leg_ik": 506,
+            "shoe": 196,
+            "passive_arm_ik": 52,
+            "active_arm_ik": 250,
+            "hand_transforms": 250
+          },
+          "workers": 8,
+          "checksum": 1818.466466111092
+        },
+        "wall_s": 1.6766623790008452
+      }
+    ],
+    "aggregate_cpu_s": {
+      "A": 8.518490116,
+      "B": 8.975776690999997,
+      "C": 10.354330172000004
+    },
+    "counts_per_run": {
+      "A": {
+        "body": 648,
+        "head": 2640,
+        "leg_ik": 324,
+        "shoe": 196,
+        "passive_arm_ik": 52,
+        "active_arm_ik": 241,
+        "hand_transforms": 241
+      },
+      "B": {
+        "body": 486,
+        "breath_chest": 552,
+        "head": 4716,
+        "leg_ik": 324,
+        "shoe": 196,
+        "passive_arm_ik": 52,
+        "active_arm_ik": 237,
+        "hand_transforms": 237
+      },
+      "C": {
+        "body": 759,
+        "breath_chest": 552,
+        "head": 5196,
+        "leg_ik": 506,
+        "shoe": 196,
+        "passive_arm_ik": 52,
+        "active_arm_ik": 250,
+        "hand_transforms": 250
+      }
+    }
+  },
+  "raster_bench": {
+    "frames_per_trial": 48,
+    "trials": [
+      {
+        "A": {
+          "cpu_s": 20.762715288,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5369.0
+        },
+        "B": {
+          "cpu_s": 19.44342788,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5311.0
+        },
+        "C": {
+          "cpu_s": 19.574635113,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5400.0
+        },
+        "wall_s": 10.11099705900051
+      },
+      {
+        "A": {
+          "cpu_s": 31.133387688000006,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5369.0
+        },
+        "B": {
+          "cpu_s": 31.804121178,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5311.0
+        },
+        "C": {
+          "cpu_s": 26.743150088000004,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5400.0
+        },
+        "wall_s": 14.753971763000663
+      },
+      {
+        "A": {
+          "cpu_s": 27.688059505000002,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5369.0
+        },
+        "B": {
+          "cpu_s": 31.036193701,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5311.0
+        },
+        "C": {
+          "cpu_s": 25.475027282,
+          "counts": {},
+          "workers": 8,
+          "checksum": 5400.0
+        },
+        "wall_s": 13.386089009998614
+      }
+    ],
+    "aggregate_cpu_s": {
+      "A": 79.584162481,
+      "B": 82.283742759,
+      "C": 71.792812483
+    },
+    "counts_per_run": {
+      "A": {},
+      "B": {},
+      "C": {}
+    }
+  },
+  "cache_pixel_checks": {
+    "A": 7,
+    "B": 7,
+    "C": 7
+  },
+  "attention": {
+    "A": {
+      "pickup_mean_deg": 38.587701849276854,
+      "handoff_mean_deg": 44.342409748514115,
+      "placement_mean_deg": 42.979518122020444
+    },
+    "B": {
+      "pickup_mean_deg": 6.9068231843060905,
+      "handoff_mean_deg": 13.527977520593991,
+      "placement_mean_deg": 9.03586151012503
+    },
+    "C": {
+      "pickup_mean_deg": 3.8841156336821565,
+      "handoff_mean_deg": 10.827036216928839,
+      "placement_mean_deg": 4.748163589468618
+    }
+  },
+  "attention_note": "Mean head-forward angle to lantern on selected interaction frames; not an audience score.",
+  "verified_production_manifest_files": 96,
+  "visual_repairs": 0,
+  "benchmark_scope": "Same 276-frame motion scene and 48 sampled-frame pose+raster workloads; all cache enabled, 8 workers, warmup plus three measured rotated trials; aggregate CPU time, excludes setup, checking and encoding."
+}

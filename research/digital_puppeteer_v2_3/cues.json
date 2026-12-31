@@ -1,0 +1,349 @@
+{
+  "title": "Keep the Light",
+  "story": "The lighthouse signal has gone dark. A technician picks up a spare lantern from a low stand and hurries around a crate. The keeper spots the lantern and reaches out. They pass it from hand to hand; the keeper turns and seats it on the signal pedestal. The amber light comes alive. The two exchange a relieved glance and look out to sea.",
+  "format": {
+    "fps": 24,
+    "duration": 11.5,
+    "size": [
+      1280,
+      720
+    ]
+  },
+  "actors": {
+    "technician": {
+      "start": [
+        -2.05,
+        0.605
+      ],
+      "yaw": 180,
+      "scale": 1.0,
+      "shirt": "446e88",
+      "pants": "3b4854",
+      "skin": "dba579",
+      "hair": "43372e",
+      "kind": "father",
+      "root": [
+        {
+          "verb": "turn",
+          "start": 1.25,
+          "end": 2.02,
+          "yaw": 90
+        },
+        {
+          "verb": "walk",
+          "start": 2.02,
+          "end": 5.82,
+          "to": [
+            0.0,
+            0.0
+          ],
+          "yaw": 90,
+          "radius": 0.45,
+          "cycles": 7
+        }
+      ],
+      "look": [
+        {
+          "start": 5.82,
+          "end": 7.25,
+          "target": "keeper",
+          "weight": 0.85
+        },
+        {
+          "start": 9.8,
+          "end": 10.6,
+          "target": "keeper",
+          "weight": 0.85
+        },
+        {
+          "start": 10.6,
+          "end": 11.5,
+          "target": "sea",
+          "weight": 0.9
+        }
+      ]
+    },
+    "keeper": {
+      "start": [
+        1.05,
+        0.0
+      ],
+      "yaw": -90,
+      "scale": 0.97,
+      "shirt": "ae8560",
+      "pants": "4b524f",
+      "skin": "cb916b",
+      "hair": "48423b",
+      "kind": "father",
+      "root": [
+        {
+          "verb": "turn",
+          "start": 7.15,
+          "end": 8.3,
+          "yaw": -180
+        }
+      ],
+      "look": [
+        {
+          "start": 4.75,
+          "end": 7.15,
+          "target": "technician",
+          "weight": 0.9
+        },
+        {
+          "start": 9.6,
+          "end": 10.6,
+          "target": "technician",
+          "weight": 0.85
+        },
+        {
+          "start": 10.6,
+          "end": 11.5,
+          "target": "sea",
+          "weight": 0.8
+        }
+      ]
+    }
+  },
+  "props": {
+    "lantern": {
+      "initial": {
+        "position": [
+          -2.05,
+          1.185,
+          0.91
+        ],
+        "yaw": 180,
+        "owner": "stand"
+      },
+      "anchors": {
+        "technician_grip": [
+          -0.12,
+          0,
+          0.23
+        ],
+        "keeper_grip": [
+          0.12,
+          0,
+          0.23
+        ]
+      },
+      "motion": [
+        {
+          "verb": "move",
+          "start": 0.7,
+          "end": 0.88,
+          "position": [
+            -2.05,
+            1.185,
+            1.015
+          ],
+          "yaw": 180,
+          "owner": "technician"
+        },
+        {
+          "verb": "move",
+          "start": 0.88,
+          "end": 1.1,
+          "position": [
+            -2.05,
+            0.88,
+            1.015
+          ],
+          "yaw": 180,
+          "owner": "technician"
+        },
+        {
+          "verb": "follow",
+          "start": 1.1,
+          "end": 1.25,
+          "actor": "technician",
+          "offset": [
+            -0.14,
+            -0.28,
+            0.025
+          ],
+          "relative_yaw": 0,
+          "owner": "technician"
+        },
+        {
+          "verb": "follow",
+          "start": 1.25,
+          "end": 5.82,
+          "actor": "technician",
+          "offset": [
+            -0.14,
+            -0.28,
+            0.025
+          ],
+          "relative_yaw": 0,
+          "owner": "technician"
+        },
+        {
+          "verb": "move",
+          "start": 5.82,
+          "end": 6.55,
+          "position": [
+            0.525,
+            0.0,
+            0.85
+          ],
+          "yaw": 90,
+          "owner": "technician"
+        },
+        {
+          "verb": "hold",
+          "start": 6.55,
+          "end": 6.8,
+          "owner": "both"
+        },
+        {
+          "verb": "hold",
+          "start": 6.8,
+          "end": 7.15,
+          "owner": "keeper"
+        },
+        {
+          "verb": "follow",
+          "start": 7.15,
+          "end": 8.3,
+          "actor": "keeper",
+          "offset": [
+            -0.15,
+            -0.32,
+            0.12
+          ],
+          "relative_yaw": 180,
+          "owner": "keeper"
+        },
+        {
+          "verb": "move",
+          "start": 8.3,
+          "end": 8.83,
+          "position": [
+            1.17,
+            0.52,
+            0.925
+          ],
+          "yaw": 0,
+          "owner": "keeper"
+        },
+        {
+          "verb": "move",
+          "start": 8.83,
+          "end": 9.15,
+          "position": [
+            1.17,
+            0.52,
+            0.82
+          ],
+          "yaw": 0,
+          "owner": "keeper"
+        },
+        {
+          "verb": "hold",
+          "start": 9.15,
+          "end": 11.5,
+          "owner": "pedestal"
+        }
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "actor": "technician",
+      "arm": 0,
+      "prop": "lantern",
+      "anchor": "technician_grip",
+      "approach": 0.05,
+      "acquire": 0.7,
+      "release": 6.8,
+      "withdraw": 7.15
+    },
+    {
+      "actor": "keeper",
+      "arm": 0,
+      "prop": "lantern",
+      "anchor": "keeper_grip",
+      "approach": 6.02,
+      "acquire": 6.55,
+      "release": 9.35,
+      "withdraw": 9.9
+    }
+  ],
+  "events": [
+    {
+      "time": 9.15,
+      "verb": "switch_on",
+      "prop": "lantern",
+      "requires_owner": "pedestal"
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.02,
+      "name": "spare lamp",
+      "yaw": -38,
+      "pitch": 25,
+      "center": [
+        -1.85,
+        0.7,
+        0.9
+      ],
+      "scale": 340
+    },
+    {
+      "start": 2.02,
+      "end": 5.82,
+      "name": "route around obstruction",
+      "yaw": -20,
+      "pitch": 37,
+      "center": [
+        -0.5,
+        0.0,
+        0.8
+      ],
+      "scale": 210
+    },
+    {
+      "start": 5.82,
+      "end": 7.15,
+      "name": "hand to hand",
+      "yaw": -20,
+      "pitch": 22,
+      "center": [
+        0.53,
+        0.03,
+        1.08
+      ],
+      "scale": 495
+    },
+    {
+      "start": 7.15,
+      "end": 9.15,
+      "name": "seat lamp",
+      "yaw": -43,
+      "pitch": 26,
+      "center": [
+        0.84,
+        0.3,
+        0.94
+      ],
+      "scale": 390
+    },
+    {
+      "start": 9.15,
+      "end": 11.5,
+      "name": "light restored",
+      "yaw": -65,
+      "pitch": 40,
+      "center": [
+        0.67,
+        0.3,
+        0.85
+      ],
+      "scale": 305
+    }
+  ]
+}

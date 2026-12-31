@@ -87,3 +87,7 @@ This project demonstrates what can be achieved through sustained collaboration b
 - Original JavaScript CPU3D (alparn): https://alparn.github.io/cpu3d/
 
 - **December 31, 2026 — Hybrid v2.2.** The project director approved optional adaptive motion after limb-envelope, seated foot/hand, dormant-limb, floor-mug, cane and three-layout combined experiments. Preserve v2.1 spatial assembly, v2.0 IK and renderer; add exact per-rig dependency caching, cheap radial reach, checked route preparation and selective contact-aware action guidance. 33.5% fewer limb evaluations in the combined fixtures; timing savings varied. No autonomous action or physics claim.
+
+## CPU3D Hybrid v2.3 — digital puppeteer (December 31, 2026)
+
+The director approved B as the everyday acting layer (focus, breath, motivated stillness) and C for selective weight/effort/expression. The story-to-beats-to-rehearsal workflow and tested local math build on v2.2, rather than replacing the motion or modeling foundation. The Keep the Light benchmark and the production release distinguish pose overhead from variable render timing; the authored cue-player fixture remains research, not a universal parser. The original engine is unchanged.

@@ -1,0 +1,35 @@
+{
+  "name": "Digital Puppeteer",
+  "comparison": {"A":"Original lighthouse","B":"Focus, breath and intentional stillness","C":"B + expressive timing, anticipation and apparent weight"},
+  "focus": {
+    "technician":[
+      [0.0,"neutral"],[0.16,"lantern"],[1.12,"lantern"],[1.44,"route_entry"],[2.02,"route_entry"],[2.24,"path"],[5.20,"path"],[5.60,"keeper"],[5.92,"keeper"],[6.22,"lantern"],[6.94,"lantern"],[7.24,"keeper"],[7.56,"lantern"],[9.34,"lantern"],[9.68,"keeper"],[10.42,"keeper"],[10.80,"sea"],[11.5,"sea"]
+    ],
+    "keeper":[
+      [0.0,"pedestal"],[2.55,"pedestal"],[2.95,"technician"],[5.85,"technician"],[6.10,"lantern"],[6.92,"lantern"],[7.23,"pedestal"],[8.25,"pedestal"],[8.58,"lantern"],[9.39,"lantern"],[9.72,"technician"],[10.42,"technician"],[10.80,"sea"],[11.5,"sea"]
+    ]
+  },
+  "breath": {
+    "technician":{"period_s":2.65,"phase_rad":0.0,"lateral_fraction":0.012,"depth_fraction":0.034},
+    "keeper":{"period_s":3.35,"phase_rad":1.5,"lateral_fraction":0.012,"depth_fraction":0.034}
+  },
+  "approach_start":{"technician":0.18,"keeper":6.05},
+  "weight_posture": {
+    "technician":[
+      {"times":[0.20,0.62,0.87,1.25],"dip_m":0.023,"lean_deg":7.0},
+      {"times":[2.02,2.30,5.42,5.82],"dip_m":0.0,"lean_deg":2.0},
+      {"times":[5.82,6.42,6.78,7.15],"dip_m":0.012,"lean_deg":4.0}
+    ],
+    "keeper":[
+      {"times":[6.05,6.45,6.8,7.15],"dip_m":0.012,"lean_deg":4.5},
+      {"times":[8.30,8.77,9.15,9.85],"dip_m":0.020,"lean_deg":6.0}
+    ]
+  },
+  "effort_moves":[
+    {"start":0.7,"power":0.78,"style":"decisive lift"},
+    {"start":0.88,"power":0.88,"style":"withdraw deliberately"},
+    {"start":5.82,"power":1.18,"style":"present and wait"},
+    {"start":8.3,"power":0.85,"style":"move over support"},
+    {"start":8.83,"power":1.45,"style":"controlled seating"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "A": {
+    "pickup_mean_deg": 38.587701849276854,
+    "handoff_mean_deg": 44.342409748514115,
+    "placement_mean_deg": 42.979518122020444
+  },
+  "B": {
+    "pickup_mean_deg": 6.9068231843060905,
+    "handoff_mean_deg": 13.527977520593991,
+    "placement_mean_deg": 9.03586151012503
+  },
+  "C": {
+    "pickup_mean_deg": 3.8841156336821565,
+    "handoff_mean_deg": 10.827036216928839,
+    "placement_mean_deg": 4.748163589468618
+  }
+}

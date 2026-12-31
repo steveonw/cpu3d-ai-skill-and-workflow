@@ -1,0 +1,1 @@
+Scene assembly: hash/exhaustive, placement, route, failed endpoint, anchor and support checks passed. {'tests': 12954, 'reason': 'detour', 'nodes': 661} {'tests': 2474, 'reason': 'detour', 'nodes': 661}
