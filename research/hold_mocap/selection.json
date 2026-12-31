@@ -1,0 +1,89 @@
+{
+  "dataset": "Humanoid Omniskill Loco-manipulation Dataset (HOLD)",
+  "authors": "RAI Institute and Boston Dynamics",
+  "performer": "Jonathan Foster",
+  "source": "https://github.com/rai-opensource/hold",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "revision": "f80b04d384d4ec8922c88deada878c88597a3cf9",
+  "status": "Seven original, full-scale files fetched for local research; SHA-256 and size verified against upstream LFS pointers. No source motion files are bundled in CPU3D; no retargeting or release yet.",
+  "selection": [
+    {
+      "path": "data/bvh/100_percent_scale/S0_normal_walk_0.bvh",
+      "name": "S0_normal_walk_0.bvh",
+      "hash": "eeb5177978352827450be7f8612c039cfad2b36a1d3bb054136a91b8fbbb762b",
+      "size": 8354756,
+      "frames": 10472,
+      "frame_time_s": 0.008333,
+      "duration_s": 87.25,
+      "description": "Normal walking (multiple steps and directions)",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "path": "data/bvh/100_percent_scale/normal_sidestep.bvh",
+      "name": "normal_sidestep.bvh",
+      "hash": "2ee0b6a6771d9d7ecfac76dc94fd4c618ae395f76d2f8b61bace9038dddb31a6",
+      "size": 5022234,
+      "frames": 6300,
+      "frame_time_s": 0.008333,
+      "duration_s": 52.49,
+      "description": "Sidestep / confined-space locomotion",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "path": "data/bvh/100_percent_scale/shuffle_turn_in_place.bvh",
+      "name": "shuffle_turn_in_place.bvh",
+      "hash": "7087b1c65a9686fcadc2468b471756bb2486e708c75a4ecb9777005e180b401e",
+      "size": 18685545,
+      "frames": 23168,
+      "frame_time_s": 0.008333,
+      "duration_s": 193.05,
+      "description": "Turn in place / shuffle",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "path": "data/bvh/100_percent_scale/natural_reach_1st_depth_right_side_07.bvh",
+      "name": "natural_reach_1st_depth_right_side_07.bvh",
+      "hash": "0bd0225c9de2945d291f8d45e04811149672db1de8965e0f9e29994154e21577",
+      "size": 10659057,
+      "frames": 13250,
+      "frame_time_s": 0.008333,
+      "duration_s": 110.4,
+      "description": "Natural reaching; depth and side encoded in source filename (do not infer handedness from filename)",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "name": "E1.bvh",
+      "path": "data/bvh/100_percent_scale/E1.bvh",
+      "hash": "1acd3e21201c577a182d2ac144d3f513ee5e6cb7e7510e3dfbce991a21817b63",
+      "size": 1822859,
+      "frames": 1696,
+      "frame_time_s": 0.008342,
+      "duration_s": 14.14,
+      "description": "Chair sit/stand; Chair prop and eight corner markers present, sampled poses show chair-height seated interval",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "name": "J1.bvh",
+      "path": "data/bvh/100_percent_scale/J1.bvh",
+      "hash": "a899d5f41b9fde38954df8361ec219200f1830581152a589b5c093e29c8263c9",
+      "size": 1226434,
+      "frames": 1140,
+      "frame_time_s": 0.008342,
+      "duration_s": 9.5,
+      "description": "Large-box interaction; Box_Large prop and corner markers",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    },
+    {
+      "name": "L1.bvh",
+      "path": "data/bvh/100_percent_scale/L1.bvh",
+      "hash": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "size": 1547225,
+      "frames": 1440,
+      "frame_time_s": 0.008342,
+      "duration_s": 12.0,
+      "description": "Box interaction; Box prop and corner markers; sampled deep crouch",
+      "modifications": "None; original full-scale file acquired and verified. Forward kinematics evaluated for research observation only."
+    }
+  ],
+  "total_bytes": 47318110
+}

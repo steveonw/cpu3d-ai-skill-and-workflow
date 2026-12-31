@@ -20,6 +20,10 @@ Suggested credit for outputs that actually use HOLD:
 
 Carnegie Mellon University Graphics Lab Motion Capture Database (https://mocap.cs.cmu.edu/), created with support from NSF EIA-0196217. The project's published terms permit commercial use but forbid direct resale of motion data, even in converted form. For this project, use CMU as an observation/research reference only: study movement quality and independently author procedural improvements, do not retain, bundle, distribute or build a reusable CMU clip library. The earlier review inspected two public BVH file headers/metadata; no CMU motion files were saved in the project. Credit the source in relevant research notes. Do not treat mirror labels as overriding CMU's own terms.
 
+## First acquisition
+
+Seven original full-scale HOLD BVH files were acquired for local research and checked against upstream SHA-256 and byte counts; 47.3 MB in total. The [selection and provenance records](../research/hold_mocap/README.md) identify their exact source paths and revision. Sampled poses were inspected via forward kinematics. No raw motion files were put in the repository, and no production motion was changed. The CMU supplementary comparison inspected four files in memory; no CMU motion data was retained.
+
 ## Research and release boundary
 
 Motion templates, retargeting and compact representations are experiments, not production features. Keep them isolated until visually reviewed, benchmarked against the existing CPU3D tools under matched conditions, and approved by the project director. Preserve v2.3 B-default / C-selective acting, physical contacts, geometry, and existing rendering methods. This note changes documentation only.
