@@ -16,6 +16,22 @@ Suggested credit for outputs that actually use HOLD:
 
 > Motion data: RAI Institute and Boston Dynamics, Humanoid Omniskill Loco-manipulation Dataset (HOLD), 2026 (https://github.com/rai-opensource/hold), licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Adapted for CPU3D; see the accompanying clip provenance for changes.
 
+## Second approved source: ACCAD Open Motion Project
+
+Added December 31, 2026, for the experimental 30-move pilot. Ohio State University's Advanced Computing Center for the Arts and Design (ACCAD) publishes its Open Motion Project under [CC BY 3.0 Unported](https://creativecommons.org/licenses/by/3.0/). See the [official dataset and license page](https://accad.osu.edu/research/motion-lab/mocap-system-and-data).
+
+- Credit: Open Motion Project by ACCAD/The Ohio State University.
+- `Female1_bvh.zip`: 81 BVH entries; received for local research, with 16 movement types proposed for extraction. The received archive is 5,171,377 bytes; SHA-256 `84543297a24fe9900449675837b5b7758c5208d0f56b699d10a3eb362a46530a` (local archive identity, not a verified upstream checksum).
+- `Male2_bvh.zip`: two proposed movement types (bow and cheer); acquisition and clip inspection pending. Do not claim these recipes have been created or used yet.
+- Expected adaptations: selected time windows, skeleton mapping, coordinate/unit conversion, body-relative normalization, contact metadata, compression and retargeting. Record actual changes and exact clip ranges in the per-recipe manifest.
+- The pilot currently has 12 HOLD-derived recipes; the 18 ACCAD additions are proposed, not integrated. Keep the existing scene-led V2 player and original research boundary. No raw or derived motion data is included in this documentation update.
+
+Suggested credit for outputs that actually use ACCAD:
+
+> Motion data: Open Motion Project by ACCAD/The Ohio State University (https://accad.osu.edu/research/motion-lab/mocap-system-and-data), CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/). Adapted for CPU3D; see accompanying clip provenance for changes.
+
+Keep source credits separate, and carry a `MOTION_SOURCES.md` register alongside the compact recipe library and any future distributed library. Record each new source before import; maintain per-recipe dataset, creator/performer where known, source URL, license link, revision or archive hash, exact file and time interval, and actual modifications. CMU remains observation-only.
+
 ## Supplementary reference: CMU
 
 Carnegie Mellon University Graphics Lab Motion Capture Database (https://mocap.cs.cmu.edu/), created with support from NSF EIA-0196217. The project's published terms permit commercial use but forbid direct resale of motion data, even in converted form. For this project, use CMU as an observation/research reference only: study movement quality and independently author procedural improvements, do not retain, bundle, distribute or build a reusable CMU clip library. The earlier review inspected two public BVH file headers/metadata; no CMU motion files were saved in the project. Credit the source in relevant research notes. Do not treat mirror labels as overriding CMU's own terms.
