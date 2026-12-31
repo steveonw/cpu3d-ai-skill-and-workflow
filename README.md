@@ -8,7 +8,7 @@ A human-directed, AI-assisted workflow for creating real, editable 3D models and
 
 ## Motion-capture research and credit
 
-Our planned motion-capture experiments use the RAI Institute/Boston Dynamics HOLD dataset (CC BY 4.0); CMU is supplementary observation/reference only. See [motion data provenance and attribution](docs/MOTION_DATA_PROVENANCE.md) for credits, license terms, clip provenance and the research boundary. No motion files are bundled in this documentation update.
+The experimental motion library uses the [HOLD dataset](https://github.com/rai-opensource/hold) (RAI Institute/Boston Dynamics, CC BY 4.0; 12 existing recipes). The [ACCAD Open Motion Project](https://accad.osu.edu/research/motion-lab/mocap-system-and-data) (The Ohio State University, CC BY 3.0) is approved for the next 18 proposed recipes; conversion and integration are pending. CMU is supplementary observation/reference only. See [motion data provenance and attribution](docs/MOTION_DATA_PROVENANCE.md) for credits, license terms, clip provenance and the research boundary. A source register must accompany the library. No motion files are bundled in this documentation update.
 
 ## Added in v2.4 — optional reusable floor maps
 
