@@ -1,0 +1,142 @@
+{
+  "status": "v2.5 scoped production selection; candidate exclusions remain archived only",
+  "player": "original scene-led V2 player",
+  "default": "existing procedural control or recorded regional recipes as needed",
+  "overrides": {
+    "walk.start": {
+      "knee_guidance": "procedural_forward"
+    },
+    "walk.stop": {
+      "knee_guidance": "procedural_forward"
+    },
+    "walk.turn90": {
+      "knee_guidance": "procedural_forward"
+    },
+    "walk.turn180": {
+      "knee_guidance": "procedural_forward"
+    },
+    "walk.back": {
+      "knee_guidance": "procedural_forward"
+    }
+  },
+  "notes": "Keep the recorded upper body, pelvis, authored root path and exact foot targets/contact schedule. The procedural pole is the original baseline's world-space actor-forward direction. No clip changes. Sidestep retained as recorded; run/leap remain provisional; floor moves archived. See leg_repair/deliver/leg-wobble-results.json.",
+  "retained_from_60": [
+    "push.walk",
+    "step.up",
+    "step.down",
+    "carry.one_hand",
+    "chair.pull",
+    "sit.lean_in",
+    "sit.turn_talk",
+    "sit.reach_side",
+    "give",
+    "hand.to_face",
+    "walk.slow",
+    "step.over",
+    "turn.in_place",
+    "side.shuffle"
+  ],
+  "selective_regions": {
+    "sit.approach": {
+      "recorded": "upper body and seated settling cues as useful",
+      "procedural": "approach footsteps, turnaround, seat placement"
+    },
+    "duck": {
+      "recorded": "torso/head cues as useful",
+      "procedural": "head clearance, stance and foot targets"
+    },
+    "balance.back": {
+      "recorded": "reaction gesture/style only",
+      "procedural": "disturbance, recovery path, support"
+    },
+    "walk.to_crouch": {
+      "recorded": "torso/arms as useful",
+      "procedural": "leg depth/foot contacts"
+    },
+    "crouch.to_walk": {
+      "recorded": "torso/arms as useful",
+      "procedural": "leg depth/foot contacts"
+    },
+    "jog": {
+      "recorded": "upper-body style only where visually useful",
+      "procedural": "grounding, gait trajectory and leg/contact control; do not treat airborne dynamics as validated"
+    },
+    "run.start": {
+      "recorded": "upper-body style only where visually useful",
+      "procedural": "grounding, gait trajectory and leg/contact control; do not treat airborne dynamics as validated"
+    },
+    "run.stop": {
+      "recorded": "upper-body style only where visually useful",
+      "procedural": "grounding, gait trajectory and leg/contact control; do not treat airborne dynamics as validated"
+    },
+    "hop": {
+      "recorded": "upper-body style only where visually useful",
+      "procedural": "grounding, gait trajectory and leg/contact control; do not treat airborne dynamics as validated"
+    }
+  },
+  "hold_recordings_use_existing_procedural_if_scene_supports": [
+    "pick.squat",
+    "place.high",
+    "take.high",
+    "door.pull"
+  ],
+  "defer_unsupported_contact_actions": [
+    "place.knee_boost",
+    "box.tip",
+    "push.shoulder"
+  ],
+  "selection_notes": "Retained is not a blanket validation of chair/table collisions, arbitrary geometry, or autonomous action planning. Scene owns targets. Use procedural control for any region whose recording looks wrong, and do not substitute a failed contact test as validated. Forward procedural knee guidance was used in 60-move tests. Original binary and archive unchanged. See test60_repaired/CPU3D-60-test-notes.md. Experimental selection only; no production changes.",
+  "recorded": [
+    "bow",
+    "box.carry",
+    "box.crouch",
+    "box.lift",
+    "box.lower",
+    "box.stand",
+    "cheer",
+    "hand.to_face",
+    "push.walk",
+    "reach.floor_side",
+    "reach.low",
+    "reach.table",
+    "side.shuffle",
+    "sit.down",
+    "sit.rise",
+    "sit.still",
+    "stand.hips",
+    "stand.look",
+    "stand.sway",
+    "stand.wait",
+    "step.down",
+    "step.over",
+    "step.up",
+    "talk.gesture",
+    "turn.in_place",
+    "walk.back",
+    "walk.cycle",
+    "walk.side",
+    "walk.slow",
+    "walk.start",
+    "walk.stop",
+    "walk.turn180",
+    "walk.turn90"
+  ],
+  "mix_only": [
+    "talk.offer"
+  ],
+  "mixes": [
+    "carry.one_hand",
+    "chair.pull",
+    "sit.lean_in",
+    "sit.turn_talk",
+    "sit.reach_side",
+    "give"
+  ],
+  "unshipped_provisional": [
+    "run",
+    "leap",
+    "lie.down",
+    "get.up",
+    "crawl"
+  ]
+}

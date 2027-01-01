@@ -1,0 +1,131 @@
+{
+  "dataset": "HOLD",
+  "authors": "RAI Institute and Boston Dynamics",
+  "performer": "Jonathan Foster",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://github.com/rai-opensource/hold",
+  "revision": "f80b04d384d4ec8922c88deada878c88597a3cf9",
+  "cuts": {
+    "walk.cycle": {
+      "source": "S0_normal_walk_0.bvh",
+      "sha256": "eeb5177978352827450be7f8612c039cfad2b36a1d3bb054136a91b8fbbb762b",
+      "frame_time": 0.008333,
+      "frames": 131,
+      "source_s": [
+        32.023719,
+        33.107009
+      ]
+    },
+    "sit.down": {
+      "source": "E1.bvh",
+      "sha256": "1acd3e21201c577a182d2ac144d3f513ee5e6cb7e7510e3dfbce991a21817b63",
+      "frame_time": 0.008342,
+      "frames": 157,
+      "source_s": [
+        6.498418,
+        7.7997700000000005
+      ]
+    },
+    "sit.still": {
+      "source": "E1.bvh",
+      "sha256": "1acd3e21201c577a182d2ac144d3f513ee5e6cb7e7510e3dfbce991a21817b63",
+      "frame_time": 0.008342,
+      "frames": 181,
+      "source_s": [
+        8.400394,
+        9.901954
+      ]
+    },
+    "sit.rise": {
+      "source": "E1.bvh",
+      "sha256": "1acd3e21201c577a182d2ac144d3f513ee5e6cb7e7510e3dfbce991a21817b63",
+      "frame_time": 0.008342,
+      "frames": 193,
+      "source_s": [
+        10.402474,
+        12.004138000000001
+      ]
+    },
+    "reach.table": {
+      "source": "natural_reach_1st_depth_right_side_07.bvh",
+      "sha256": "0bd0225c9de2945d291f8d45e04811149672db1de8965e0f9e29994154e21577",
+      "frame_time": 0.008333,
+      "frames": 152,
+      "source_s": [
+        37.798488,
+        39.056771
+      ]
+    },
+    "reach.low": {
+      "source": "natural_reach_1st_depth_right_side_07.bvh",
+      "sha256": "0bd0225c9de2945d291f8d45e04811149672db1de8965e0f9e29994154e21577",
+      "frame_time": 0.008333,
+      "frames": 193,
+      "source_s": [
+        72.097116,
+        73.697052
+      ]
+    },
+    "reach.floor_side": {
+      "source": "natural_reach_1st_depth_right_side_07.bvh",
+      "sha256": "0bd0225c9de2945d291f8d45e04811149672db1de8965e0f9e29994154e21577",
+      "frame_time": 0.008333,
+      "frames": 199,
+      "source_s": [
+        102.445902,
+        104.095836
+      ]
+    },
+    "box.crouch": {
+      "source": "L1.bvh",
+      "sha256": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "frame_time": 0.008342,
+      "frames": 171,
+      "source_s": [
+        1.201248,
+        2.6193880000000003
+      ]
+    },
+    "box.lift": {
+      "source": "L1.bvh",
+      "sha256": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "frame_time": 0.008342,
+      "frames": 167,
+      "source_s": [
+        2.6193880000000003,
+        4.004160000000001
+      ]
+    },
+    "box.carry": {
+      "source": "L1.bvh",
+      "sha256": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "frame_time": 0.008342,
+      "frames": 133,
+      "source_s": [
+        4.9968580000000005,
+        6.098002
+      ]
+    },
+    "box.lower": {
+      "source": "L1.bvh",
+      "sha256": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "frame_time": 0.008342,
+      "frames": 151,
+      "source_s": [
+        7.299250000000001,
+        8.550550000000001
+      ]
+    },
+    "box.stand": {
+      "source": "L1.bvh",
+      "sha256": "58df502b3da4b4f09d24ed65f6c171ecc97351d15fa73b291da84efcd0606f0c",
+      "frame_time": 0.008342,
+      "frames": 115,
+      "source_s": [
+        8.550550000000001,
+        9.501538
+      ]
+    }
+  },
+  "changes": "Trimmed shared windows, normalized body-relative channels, compressed PCHIP, retargeted to CPU3D rigs"
+}

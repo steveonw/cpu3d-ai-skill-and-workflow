@@ -1,5 +1,7 @@
 # Motion data provenance and attribution
 
+**v2.5 production update (2026-12-31).** The director approved the curated optional library after isolated tests and integrated films. See [exact shipped inventory, credit and modification records](../assets/motion/MOTION_SOURCES.md), [selection](../assets/motion/selection.json) and [release scope](CPU3D_HYBRID_V2_5.md). The release uses selected HOLD (CC BY 4.0) and ACCAD Open Motion Project (CC BY 3.0) regional cuts and derived feature fits; original twelve HOLD bytes retained. Historical experiment manifests include excluded cuts, not a second approved inventory. CMU remains observation only. No raw BVH. The initial intake policy below is preserved as historical context.
+
 Established December 31, 2026, before the HOLD motion-data experiments. This policy records intended sources and credit; the existing v2.3 release was authored procedurally, not derived from HOLD, and no HOLD or CMU motion files are bundled by this documentation-only commit.
 
 ## Primary motion source: HOLD

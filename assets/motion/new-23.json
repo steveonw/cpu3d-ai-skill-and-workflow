@@ -1,0 +1,1284 @@
+{
+ "credit": {
+  "ACCAD": "Motion: Open Motion Project by ACCAD/The Ohio State University, https://accad.osu.edu/research/motion-lab/system-data , CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Changed: cut, capture-floor slope removed, converted to body-relative parts and compressed.",
+  "HOLD": "Motion: HOLD, RAI Institute and Boston Dynamics, performer Jonathan Foster, https://github.com/rai-opensource/hold revision f80b04d384d4ec8922c88deada878c88597a3cf9, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . Changed: cut, feet levelled, converted to body-relative parts and compressed."
+ },
+ "status": "experiment, not in the production skill",
+ "recipe_sha256": "b149c55797173e7a3df9b8b7ae12c79f7da0fe42d6740882f2dd62a11002abaf",
+ "source_sha256": {
+  "Female1_A06_LiftBox.bvh": "ef02cc12a50dd445d1ffd55661bb28f4fa7d00f0c542d11e0efe2d9fac1fea05",
+  "Female1_A06_LiftBoxT2.bvh": "9e72c91b24b218fefa5f4e3fb2424c2e1646ee239211f38e09938ebbd46fb775",
+  "Female1_A05_PickUpBox.bvh": "f1f8d3415d9540f2e0137064a963068b7fcf4fc53475f60f2abbfd6552fd3026",
+  "Male2_E21_DuckLeft.bvh": "6ed6da46bbedea16d69cb84fc3f1c9b08bc397a7dc7260eae3b2425a1bafa9d0",
+  "Female1_B24_WalkToCrouch.bvh": "176a965c406458367862d149ac857ecfb6708594538157223bf8d6c48812d24a",
+  "Female1_B25_CrouchToWalk.bvh": "c2688d72907239ca658e8dca04aa5cbb898da5febae890d265a6363d89b78236",
+  "Female1_C05_WalkToRun.bvh": "fea16616e263897a193fbf0aa6c7c1749778704cdbb74222d0cc6cdc09373edb",
+  "Female1_C02_RunToStand.bvh": "471db4d65fe7f4c2015be84f79d360a32ecce657c4e1ebe321b94949affe72cd",
+  "Female1_B17_WalkToHopToWalk1.bvh": "49c9e9fef685a9111ea7991a46cafb4e182e6a785fd98b840c14fc4031ead61a",
+  "Female1_D1_Urban.bvh": "bf948f0550734de70f7e5ae251c42600e3a267060a7b78cc84e35c7327742807",
+  "Female1_B21_PutDownBoxToWalk.bvh": "3091e8b15a589f53bd52e71e9dfa6916aab577a3e2f09156c0c4263b2ffeaf73",
+  "E1.bvh": "1acd3e21201c577a182d2ac144d3f513ee5e6cb7e7510e3dfbce991a21817b63",
+  "shuffle_turn_in_place.bvh": "7087b1c65a9686fcadc2468b471756bb2486e708c75a4ecb9777005e180b401e",
+  "J1.bvh": "a899d5f41b9fde38954df8361ec219200f1830581152a589b5c093e29c8263c9",
+  "J1_Shoulder_Push.bvh": "48369ba5adb4f722e210ab782403157883892fad6b784cb6c3e210a048b0749b",
+  "I1.bvh": "6c142f727195139961a2358d636986e90723cbfa34e4c0657378cdf9196234d1",
+  "I2.bvh": "5a37494d185d613f5d0d762780314a99495661a3dc2a97565267caf3c7a66243",
+  "M1.bvh": "32ec047250fb1c96398d4ca52e7f05fa8d4dc30b5d066875b4f8c420807b1305",
+  "K4.bvh": "3fb4380a03366f31de2e30cd3ebd3218e2c9f906f65c60fdb641fdf49f0107cf",
+  "push_recover_from_stand.bvh": "52283f223f36a88a6866aea51adefab0ac0584d7dab6e3090ca778f0ade554f0",
+  "slow_sidestep.bvh": "8db3e4d17eed55948041fe9927bd8d70724ae471bad84afa13346dd8aafa307b",
+  "S0_slow_walk_0.bvh": "c8cf693c1090213c70edc0089b6b85c1a01e6ab0590df46999e9227afc774798",
+  "s0_jog_000.bvh": "28fe8eef43325c64af43749eaad8a03b60ab8133d227b8e2bbc61dcfe8aa3d63"
+ },
+ "moves": [
+  {
+   "name": "place.high",
+   "what": "both hands from the waist to 1.8 m, onto a shelf",
+   "source_file": "Female1_A06_LiftBox.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    1.2,
+    3.3
+   ],
+   "length_s": 2.1,
+   "loop": false,
+   "bytes": 921,
+   "reuse_alone": [
+    "armR+armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": -2,
+    "forward": 5
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 87,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      2.1
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      2.1
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.8,
+   "worst_joint_error_mm": 7.6
+  },
+  {
+   "name": "take.high",
+   "what": "both hands from 1.8 m down to the waist",
+   "source_file": "Female1_A06_LiftBoxT2.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    4.5,
+    6.0
+   ],
+   "length_s": 1.5,
+   "loop": false,
+   "bytes": 934,
+   "reuse_alone": [
+    "armR+armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 5,
+    "forward": -3
+   },
+   "hip_height_cm": {
+    "start": 86,
+    "end": 85,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.5
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      1.5
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.3,
+   "worst_joint_error_mm": 6.2
+  },
+  {
+   "name": "pick.squat",
+   "what": "squats, takes a box from the floor, stands",
+   "source_file": "Female1_A05_PickUpBox.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    1.2,
+    4.5
+   ],
+   "length_s": 3.3,
+   "loop": false,
+   "bytes": 2382,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -3,
+   "travel_cm": {
+    "left": -4,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 28
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.4,
+   "worst_joint_error_mm": 8.3
+  },
+  {
+   "name": "duck",
+   "what": "quick dip under something. Fists are up: use your own arms",
+   "source_file": "Male2_E21_DuckLeft.bvh",
+   "performer": "Male2",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    0.6,
+    1.8
+   ],
+   "length_s": 1.2,
+   "loop": false,
+   "bytes": 1392,
+   "reuse_alone": [
+    "legs+back"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -11,
+   "travel_cm": {
+    "left": 31,
+    "forward": 53
+   },
+   "hip_height_cm": {
+    "start": 90,
+    "end": 90,
+    "low": 70
+   },
+   "leg_length_cm": 86,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.77
+     ],
+     [
+      1.17,
+      1.2
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.47
+     ],
+     [
+      0.83,
+      1.2
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 3.0,
+   "worst_joint_error_mm": 24.9
+  },
+  {
+   "name": "walk.to_crouch",
+   "what": "last step of a walk into a low crouch",
+   "source_file": "Female1_B24_WalkToCrouch.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    3.6,
+    5.0
+   ],
+   "length_s": 1.4,
+   "loop": false,
+   "bytes": 1496,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 5,
+   "travel_cm": {
+    "left": 18,
+    "forward": 64
+   },
+   "hip_height_cm": {
+    "start": 84,
+    "end": 30,
+    "low": 30
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.37,
+      1.4
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      0.83,
+      1.4
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.9,
+   "worst_joint_error_mm": 5.9
+  },
+  {
+   "name": "crouch.to_walk",
+   "what": "rises from a crouch straight into a walk",
+   "source_file": "Female1_B25_CrouchToWalk.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    1.4,
+    3.1
+   ],
+   "length_s": 1.7,
+   "loop": false,
+   "bytes": 1766,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 5,
+   "travel_cm": {
+    "left": -28,
+    "forward": 94
+   },
+   "hip_height_cm": {
+    "start": 29,
+    "end": 83,
+    "low": 29
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.27
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.6
+     ],
+     [
+      1.23,
+      1.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.4,
+   "worst_joint_error_mm": 6.3
+  },
+  {
+   "name": "run.start",
+   "what": "walk breaks into a run",
+   "source_file": "Female1_C05_WalkToRun.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    3.3,
+    4.7
+   ],
+   "length_s": 1.4,
+   "loop": false,
+   "bytes": 2096,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 5,
+   "travel_cm": {
+    "left": 52,
+    "forward": 342
+   },
+   "hip_height_cm": {
+    "start": 84,
+    "end": 76,
+    "low": 71
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.4,
+      0.73
+     ],
+     [
+      1.37,
+      1.4
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.43
+     ],
+     [
+      0.97,
+      1.13
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 2.8,
+   "worst_joint_error_mm": 6.3,
+   "feet_note": "running steps are short: planted times judged mostly by height"
+  },
+  {
+   "name": "run.stop",
+   "what": "run slows to standing",
+   "source_file": "Female1_C02_RunToStand.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    0.4,
+    2.4
+   ],
+   "length_s": 2.0,
+   "loop": false,
+   "bytes": 2507,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 18,
+   "travel_cm": {
+    "left": 72,
+    "forward": 255
+   },
+   "hip_height_cm": {
+    "start": 80,
+    "end": 86,
+    "low": 73
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.43,
+      0.77
+     ],
+     [
+      1.2,
+      2.0
+     ]
+    ],
+    "left": [
+     [
+      0.07,
+      0.2
+     ],
+     [
+      0.8,
+      2.0
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 9.3,
+   "worst_joint_error_mm": 5.3,
+   "feet_note": "running steps are short: planted times judged mostly by height"
+  },
+  {
+   "name": "hop",
+   "what": "one-footed hop in a walk",
+   "source_file": "Female1_B17_WalkToHopToWalk1.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    2.6,
+    4.0
+   ],
+   "length_s": 1.4,
+   "loop": false,
+   "bytes": 1958,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 10,
+   "travel_cm": {
+    "left": 2,
+    "forward": 244
+   },
+   "hip_height_cm": {
+    "start": 80,
+    "end": 81,
+    "low": 75
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.17,
+      0.43
+     ],
+     [
+      1.27,
+      1.4
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.07
+     ],
+     [
+      0.8,
+      1.2
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.2,
+   "worst_joint_error_mm": 7.9
+  },
+  {
+   "name": "hand.to_face",
+   "what": "right hand to the face and down: wipe brow, sip, eat",
+   "source_file": "Female1_D1_Urban.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    0.8,
+    2.5
+   ],
+   "length_s": 1.7,
+   "loop": false,
+   "bytes": 1581,
+   "reuse_alone": [
+    "armR",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 1,
+   "travel_cm": {
+    "left": -4,
+    "forward": 3
+   },
+   "hip_height_cm": {
+    "start": 86,
+    "end": 85,
+    "low": 83
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.27
+     ],
+     [
+      0.47,
+      1.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      1.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.3,
+   "worst_joint_error_mm": 5.2
+  },
+  {
+   "name": "step.over",
+   "what": "steps over a box, both feet rise about 25 cm",
+   "source_file": "Female1_B21_PutDownBoxToWalk.bvh",
+   "performer": "Female1",
+   "source": "ACCAD",
+   "licence": "CC BY 3.0",
+   "seconds": [
+    5.0,
+    6.9
+   ],
+   "length_s": 1.9,
+   "loop": false,
+   "bytes": 1487,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -11,
+   "travel_cm": {
+    "left": -10,
+    "forward": 117
+   },
+   "hip_height_cm": {
+    "start": 83,
+    "end": 77,
+    "low": 77
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.27
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.27
+     ],
+     [
+      1.13,
+      1.9
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 3.1,
+   "worst_joint_error_mm": 6.5
+  },
+  {
+   "name": "sit.approach",
+   "what": "walks up, turns round, sits",
+   "source_file": "E1.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    4.5,
+    8.0
+   ],
+   "length_s": 3.5,
+   "loop": false,
+   "bytes": 2520,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 205,
+   "travel_cm": {
+    "left": 18,
+    "forward": 180
+   },
+   "hip_height_cm": {
+    "start": 96,
+    "end": 49,
+    "low": 49
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.11,
+      0.71
+     ],
+     [
+      1.3,
+      2.01
+     ],
+     [
+      2.2,
+      3.5
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.11
+     ],
+     [
+      0.7,
+      1.39
+     ],
+     [
+      1.88,
+      3.5
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 5.6,
+   "worst_joint_error_mm": 6.2
+  },
+  {
+   "name": "turn.in_place",
+   "what": "turns on the spot with small steps",
+   "source_file": "shuffle_turn_in_place.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    92.6,
+    97.6
+   ],
+   "length_s": 5.0,
+   "loop": false,
+   "bytes": 1168,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL",
+    "head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 70,
+   "travel_cm": {
+    "left": -8,
+    "forward": 7
+   },
+   "hip_height_cm": {
+    "start": 94,
+    "end": 94,
+    "low": 94
+   },
+   "leg_length_cm": 87,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.57
+     ],
+     [
+      1.75,
+      3.66
+     ],
+     [
+      3.87,
+      5.0
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      2.57
+     ],
+     [
+      2.82,
+      4.81
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.4,
+   "worst_joint_error_mm": 5.4
+  },
+  {
+   "name": "push.walk",
+   "what": "walks a box along, both hands on it, leaning in",
+   "source_file": "J1.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    3.579,
+    4.655
+   ],
+   "length_s": 1.08,
+   "loop": true,
+   "bytes": 995,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 0,
+    "forward": 112
+   },
+   "hip_height_cm": {
+    "start": 97,
+    "end": 96,
+    "low": 94
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.15
+     ],
+     [
+      0.65,
+      1.08
+     ]
+    ],
+    "left": [
+     [
+      0.13,
+      0.66
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 5.2,
+   "worst_joint_error_mm": 6.2,
+   "loop_seam": 0.1
+  },
+  {
+   "name": "push.shoulder",
+   "what": "heavy push with the shoulder",
+   "source_file": "J1_Shoulder_Push.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    4.663,
+    5.814
+   ],
+   "length_s": 1.15,
+   "loop": true,
+   "bytes": 991,
+   "reuse_alone": [
+    "legs",
+    "back"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -8,
+   "travel_cm": {
+    "left": 0,
+    "forward": 103
+   },
+   "hip_height_cm": {
+    "start": 96,
+    "end": 97,
+    "low": 95
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.06,
+      0.73
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.14
+     ],
+     [
+      0.72,
+      1.15
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 5.5,
+   "worst_joint_error_mm": 5.5,
+   "loop_seam": 0.12
+  },
+  {
+   "name": "step.up",
+   "what": "steps up onto a 54 cm crate",
+   "source_file": "I1.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    6.6,
+    8.6
+   ],
+   "length_s": 2.0,
+   "loop": false,
+   "bytes": 1620,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 9,
+    "forward": 105
+   },
+   "hip_height_cm": {
+    "start": 96,
+    "end": 152,
+    "low": 91
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.1
+     ],
+     [
+      0.8,
+      1.99
+     ]
+    ],
+    "left": [
+     [
+      0.1,
+      0.97
+     ],
+     [
+      1.71,
+      2.0
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 4.2,
+   "worst_joint_error_mm": 9.3,
+   "feet_note": "planted counts on the floor and on the 54 cm crate"
+  },
+  {
+   "name": "step.down",
+   "what": "steps down from a 54 cm crate",
+   "source_file": "I2.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    4.4,
+    6.0
+   ],
+   "length_s": 1.6,
+   "loop": false,
+   "bytes": 1618,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -3,
+   "travel_cm": {
+    "left": 10,
+    "forward": 129
+   },
+   "hip_height_cm": {
+    "start": 147,
+    "end": 96,
+    "low": 92
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.78,
+      1.44
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.85
+     ],
+     [
+      1.46,
+      1.6
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 6.1,
+   "worst_joint_error_mm": 5.9,
+   "feet_note": "planted counts on the floor and on the 54 cm crate"
+  },
+  {
+   "name": "place.knee_boost",
+   "what": "heavy box: knee under it, turns left, puts it up high",
+   "source_file": "M1.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    5.7,
+    8.9
+   ],
+   "length_s": 3.2,
+   "loop": false,
+   "bytes": 2175,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 54,
+   "travel_cm": {
+    "left": 8,
+    "forward": 37
+   },
+   "hip_height_cm": {
+    "start": 96,
+    "end": 96,
+    "low": 95
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.37
+     ],
+     [
+      1.74,
+      3.2
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.07
+     ],
+     [
+      0.25,
+      1.89
+     ],
+     [
+      1.99,
+      3.2
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 3.5,
+   "worst_joint_error_mm": 9.2
+  },
+  {
+   "name": "box.tip",
+   "what": "gets low and heaves a big box over onto its side",
+   "source_file": "K4.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    6.3,
+    8.4
+   ],
+   "length_s": 2.1,
+   "loop": false,
+   "bytes": 1722,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 17,
+   "travel_cm": {
+    "left": 59,
+    "forward": 1
+   },
+   "hip_height_cm": {
+    "start": 91,
+    "end": 93,
+    "low": 87
+   },
+   "leg_length_cm": 90,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.39
+     ],
+     [
+      1.74,
+      2.1
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.09
+     ],
+     [
+      0.34,
+      1.73
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.8,
+   "worst_joint_error_mm": 6.9
+  },
+  {
+   "name": "balance.back",
+   "what": "shoved backwards, steps back, settles",
+   "source_file": "push_recover_from_stand.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    96.9,
+    99.2
+   ],
+   "length_s": 2.3,
+   "loop": false,
+   "bytes": 1537,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": -1,
+    "forward": -56
+   },
+   "hip_height_cm": {
+    "start": 92,
+    "end": 92,
+    "low": 89
+   },
+   "leg_length_cm": 85,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.37
+     ],
+     [
+      0.62,
+      1.08
+     ],
+     [
+      1.27,
+      2.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.66
+     ],
+     [
+      1.0,
+      2.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.2,
+   "worst_joint_error_mm": 10.5
+  },
+  {
+   "name": "side.shuffle",
+   "what": "small sideways steps, body square",
+   "source_file": "slow_sidestep.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    18.216,
+    20.041
+   ],
+   "length_s": 1.82,
+   "loop": true,
+   "bytes": 638,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL",
+    "head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 15,
+    "forward": 2
+   },
+   "hip_height_cm": {
+    "start": 94,
+    "end": 93,
+    "low": 93
+   },
+   "leg_length_cm": 87,
+   "feet_planted": {
+    "right": [
+     [
+      0.18,
+      1.74
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.72
+     ],
+     [
+      0.99,
+      1.82
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.8,
+   "worst_joint_error_mm": 5.2,
+   "loop_seam": 0.02
+  },
+  {
+   "name": "walk.slow",
+   "what": "slow walk",
+   "source_file": "S0_slow_walk_0.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    5.783,
+    7.091
+   ],
+   "length_s": 1.31,
+   "loop": true,
+   "bytes": 1088,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL",
+    "head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 1,
+   "travel_cm": {
+    "left": 0,
+    "forward": 106
+   },
+   "hip_height_cm": {
+    "start": 93,
+    "end": 93,
+    "low": 92
+   },
+   "leg_length_cm": 85,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.58
+     ],
+     [
+      1.17,
+      1.31
+     ]
+    ],
+    "left": [
+     [
+      0.52,
+      1.24
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 5.0,
+   "worst_joint_error_mm": 4.3,
+   "loop_seam": 0.04
+  },
+  {
+   "name": "jog",
+   "what": "easy jog",
+   "source_file": "s0_jog_000.bvh",
+   "performer": "Jonathan Foster",
+   "source": "HOLD",
+   "licence": "CC BY 4.0",
+   "seconds": [
+    8.408,
+    9.116
+   ],
+   "length_s": 0.71,
+   "loop": true,
+   "bytes": 1333,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -1,
+   "travel_cm": {
+    "left": 0,
+    "forward": 212
+   },
+   "hip_height_cm": {
+    "start": 91,
+    "end": 90,
+    "low": 88
+   },
+   "leg_length_cm": 86,
+   "feet_planted": {
+    "right": [
+     [
+      0.3,
+      0.54
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.17
+     ],
+     [
+      0.64,
+      0.71
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 5.4,
+   "worst_joint_error_mm": 4.5,
+   "feet_note": "running steps are short: planted times judged mostly by height",
+   "loop_seam": 0.12
+  }
+ ]
+}

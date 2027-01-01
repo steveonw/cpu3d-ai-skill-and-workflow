@@ -1,0 +1,541 @@
+{
+ "credit": "Motion: Open Motion Project by ACCAD/The Ohio State University, https://accad.osu.edu/research/motion-lab/system-data , CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Changed: cut, capture-floor slope removed, converted to body-relative parts and compressed.",
+ "licence": "CC BY 3.0",
+ "status": "experiment, not in the production skill",
+ "recipe_sha256": "123bfdfaacdaacd904f6457c89e1f0b7a76426e93aba9a47ebb1308a0fb88832",
+ "source_sha256": {
+  "Female1_A04_Look.bvh": "615c8f53eebd89f12b3ca30fcbb0c5c472679383f92a58405f7b1ad1fb7f5bbf",
+  "Female1_D2_Wait.bvh": "8084ba7e67dd1e5c7188ab3ec6b1bc9935818aefb65fff6bf44587a20acf23bc",
+  "Female1_D3_ConversationGestures.bvh": "e04a5dfb68f58ef0d47bbbe062c7e021965b53d7d84c32fd43e7f0251256df66",
+  "Female1_B22_SideStepLeft.bvh": "2a9fb8426852c85b897fe4d4578dae805485b7ba5e426b31e76f16e0b31037c2",
+  "Female1_A07_Crouch.bvh": "a1639e579ed0948f6d5c1fb30e916bfa643baa426db4ee4c1fc1a51af2c72b85",
+  "Male2_D9_Victory1.bvh": "2e5af601c9aab4c514638410d388b5756e90d192dadf805212797e0c0b90e216"
+ },
+ "moves": [
+  {
+   "name": "stand.look.up_down",
+   "what": "looks up, then down",
+   "source_file": "Female1_A04_Look.bvh",
+   "performer": "Female1",
+   "seconds": [
+    7.5,
+    13.0
+   ],
+   "length_s": 5.5,
+   "loop": false,
+   "bytes": 1195,
+   "reuse_alone": [
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 0,
+    "forward": -1
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      5.5
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      5.5
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.1,
+   "worst_joint_error_mm": 8.6
+  },
+  {
+   "name": "wait.droop",
+   "what": "sags to one side, bored",
+   "source_file": "Female1_D2_Wait.bvh",
+   "performer": "Female1",
+   "seconds": [
+    2.0,
+    5.7
+   ],
+   "length_s": 3.7,
+   "loop": false,
+   "bytes": 1701,
+   "reuse_alone": [
+    "back+head",
+    "legs"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 10,
+   "travel_cm": {
+    "left": 1,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 86,
+    "low": 81
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.7,
+   "worst_joint_error_mm": 8.3
+  },
+  {
+   "name": "wait.think",
+   "what": "right hand up near the face",
+   "source_file": "Female1_D2_Wait.bvh",
+   "performer": "Female1",
+   "seconds": [
+    30.2,
+    33.5
+   ],
+   "length_s": 3.3,
+   "loop": false,
+   "bytes": 1607,
+   "reuse_alone": [
+    "armR",
+    "back+head",
+    "legs"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -2,
+   "travel_cm": {
+    "left": -5,
+    "forward": 4
+   },
+   "hip_height_cm": {
+    "start": 86,
+    "end": 84,
+    "low": 82
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.9,
+   "worst_joint_error_mm": 6.4
+  },
+  {
+   "name": "wait.toe_touch",
+   "what": "bends right over and comes back up; also picking something up",
+   "source_file": "Female1_D2_Wait.bvh",
+   "performer": "Female1",
+   "seconds": [
+    21.0,
+    24.9
+   ],
+   "length_s": 3.9,
+   "loop": false,
+   "bytes": 2425,
+   "reuse_alone": [
+    "back+head+armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 1,
+   "travel_cm": {
+    "left": 0,
+    "forward": 9
+   },
+   "hip_height_cm": {
+    "start": 86,
+    "end": 85,
+    "low": 81
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.9
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.9
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.3,
+   "worst_joint_error_mm": 5.7
+  },
+  {
+   "name": "talk.offer",
+   "what": "left hand held out",
+   "source_file": "Female1_D3_ConversationGestures.bvh",
+   "performer": "Female1",
+   "seconds": [
+    28.0,
+    32.3
+   ],
+   "length_s": 4.3,
+   "loop": false,
+   "bytes": 1966,
+   "reuse_alone": [
+    "armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -2,
+   "travel_cm": {
+    "left": 2,
+    "forward": -3
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      4.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      4.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.4,
+   "worst_joint_error_mm": 8.3
+  },
+  {
+   "name": "talk.lean_in",
+   "what": "leans in with the right hand up",
+   "source_file": "Female1_D3_ConversationGestures.bvh",
+   "performer": "Female1",
+   "seconds": [
+    24.8,
+    27.9
+   ],
+   "length_s": 3.1,
+   "loop": false,
+   "bytes": 1388,
+   "reuse_alone": [
+    "armR",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -2,
+   "travel_cm": {
+    "left": -2,
+    "forward": -1
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 84
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.1
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.1
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.1,
+   "worst_joint_error_mm": 5.9
+  },
+  {
+   "name": "talk.small_shrug",
+   "what": "small open-hands gesture",
+   "source_file": "Female1_D3_ConversationGestures.bvh",
+   "performer": "Female1",
+   "seconds": [
+    4.7,
+    6.7
+   ],
+   "length_s": 2.0,
+   "loop": false,
+   "bytes": 1047,
+   "reuse_alone": [
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": 0,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      2.0
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      2.0
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.2,
+   "worst_joint_error_mm": 4.5
+  },
+  {
+   "name": "talk.over_there",
+   "what": "left arm thrown to the side with a turn of the body",
+   "source_file": "Female1_D3_ConversationGestures.bvh",
+   "performer": "Female1",
+   "seconds": [
+    37.0,
+    39.7
+   ],
+   "length_s": 2.7,
+   "loop": false,
+   "bytes": 1642,
+   "reuse_alone": [
+    "armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -4,
+   "travel_cm": {
+    "left": 1,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 84,
+    "low": 82
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      2.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      2.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.9,
+   "worst_joint_error_mm": 6.4
+  },
+  {
+   "name": "side.cross",
+   "what": "moves left with crossing steps",
+   "source_file": "Female1_B22_SideStepLeft.bvh",
+   "performer": "Female1",
+   "seconds": [
+    6.7,
+    8.1
+   ],
+   "length_s": 1.4,
+   "loop": true,
+   "bytes": 1564,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 2,
+   "travel_cm": {
+    "left": 116,
+    "forward": 74
+   },
+   "hip_height_cm": {
+    "start": 82,
+    "end": 81,
+    "low": 72
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.43
+     ],
+     [
+      1.17,
+      1.4
+     ]
+    ],
+    "left": [
+     [
+      0.47,
+      1.13
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.1,
+   "worst_joint_error_mm": 6.1,
+   "loop_seam": 0.11
+  },
+  {
+   "name": "crouch.down",
+   "what": "standing to a low crouch. Goes before lie.down; play it backwards after get.up",
+   "source_file": "Female1_A07_Crouch.bvh",
+   "performer": "Female1",
+   "seconds": [
+    1.6,
+    3.4
+   ],
+   "length_s": 1.8,
+   "loop": false,
+   "bytes": 1264,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": -4,
+    "forward": -19
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 25,
+    "low": 25
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.8
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      1.8
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.9,
+   "worst_joint_error_mm": 6.0
+  },
+  {
+   "name": "victory.pose",
+   "what": "low martial-arts victory pose",
+   "source_file": "Male2_D9_Victory1.bvh",
+   "performer": "Male2",
+   "seconds": [
+    0.7,
+    5.0
+   ],
+   "length_s": 4.3,
+   "loop": false,
+   "bytes": 4452,
+   "reuse_alone": [
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 0,
+   "travel_cm": {
+    "left": -24,
+    "forward": 6
+   },
+   "hip_height_cm": {
+    "start": 88,
+    "end": 89,
+    "low": 37
+   },
+   "leg_length_cm": 86,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.37
+     ],
+     [
+      0.57,
+      1.77
+     ],
+     [
+      1.9,
+      4.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.97
+     ],
+     [
+      1.8,
+      3.6
+     ],
+     [
+      4.2,
+      4.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 7.0,
+   "worst_joint_error_mm": 25.2
+  }
+ ]
+}

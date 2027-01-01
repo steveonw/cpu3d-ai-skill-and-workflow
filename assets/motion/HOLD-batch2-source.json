@@ -1,0 +1,122 @@
+{
+  "dataset": "Humanoid Omniskill Loco-manipulation Dataset (HOLD)",
+  "authors": "RAI Institute and Boston Dynamics",
+  "performer": "Jonathan Foster",
+  "source": "https://github.com/rai-opensource/hold",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "revision": "f80b04d384d4ec8922c88deada878c88597a3cf9",
+  "scale": "100_percent_scale",
+  "selection": [
+    {
+      "name": "J1.bvh",
+      "path": "data/bvh/100_percent_scale/J1.bvh",
+      "sha256": "a899d5f41b9fde38954df8361ec219200f1830581152a589b5c093e29c8263c9",
+      "bytes": 1226434,
+      "frames": 1140,
+      "frame_time_s": 0.008342,
+      "acquisition": "reused verified original",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "J1_Shoulder_Push.bvh",
+      "path": "data/bvh/100_percent_scale/J1_Shoulder_Push.bvh",
+      "sha256": "48369ba5adb4f722e210ab782403157883892fad6b784cb6c3e210a048b0749b",
+      "bytes": 1370671,
+      "frames": 1272,
+      "frame_time_s": 0.008342,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "I1.bvh",
+      "path": "data/bvh/100_percent_scale/I1.bvh",
+      "sha256": "6c142f727195139961a2358d636986e90723cbfa34e4c0657378cdf9196234d1",
+      "bytes": 1415679,
+      "frames": 1316,
+      "frame_time_s": 0.008342,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "I2.bvh",
+      "path": "data/bvh/100_percent_scale/I2.bvh",
+      "sha256": "5a37494d185d613f5d0d762780314a99495661a3dc2a97565267caf3c7a66243",
+      "bytes": 1407134,
+      "frames": 1312,
+      "frame_time_s": 0.008342,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "M1.bvh",
+      "path": "data/bvh/100_percent_scale/M1.bvh",
+      "sha256": "32ec047250fb1c96398d4ca52e7f05fa8d4dc30b5d066875b4f8c420807b1305",
+      "bytes": 3092707,
+      "frames": 2340,
+      "frame_time_s": 0.008342,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "K4.bvh",
+      "path": "data/bvh/100_percent_scale/K4.bvh",
+      "sha256": "3fb4380a03366f31de2e30cd3ebd3218e2c9f906f65c60fdb641fdf49f0107cf",
+      "bytes": 2343984,
+      "frames": 2184,
+      "frame_time_s": 0.008342,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "push_recover_from_stand.bvh",
+      "path": "data/bvh/100_percent_scale/push_recover_from_stand.bvh",
+      "sha256": "52283f223f36a88a6866aea51adefab0ac0584d7dab6e3090ca778f0ade554f0",
+      "bytes": 14561184,
+      "frames": 18052,
+      "frame_time_s": 0.008333,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "slow_sidestep.bvh",
+      "path": "data/bvh/100_percent_scale/slow_sidestep.bvh",
+      "sha256": "8db3e4d17eed55948041fe9927bd8d70724ae471bad84afa13346dd8aafa307b",
+      "bytes": 10654403,
+      "frames": 13372,
+      "frame_time_s": 0.008333,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "S0_slow_walk_0.bvh",
+      "path": "data/bvh/100_percent_scale/S0_slow_walk_0.bvh",
+      "sha256": "c8cf693c1090213c70edc0089b6b85c1a01e6ab0590df46999e9227afc774798",
+      "bytes": 12367709,
+      "frames": 15520,
+      "frame_time_s": 0.008333,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    },
+    {
+      "name": "s0_jog_000.bvh",
+      "path": "data/bvh/100_percent_scale/s0_jog_000.bvh",
+      "sha256": "28fe8eef43325c64af43749eaad8a03b60ab8133d227b8e2bbc61dcfe8aa3d63",
+      "bytes": 2113170,
+      "frames": 2641,
+      "frame_time_s": 0.008333,
+      "acquisition": "downloaded",
+      "modifications": "None; original full-scale source file.",
+      "verified_against": "GitHub LFS pointer at f80b04d384d4ec8922c88deada878c88597a3cf9"
+    }
+  ],
+  "total_bytes": 50553075
+}

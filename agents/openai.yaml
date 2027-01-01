@@ -1,6 +1,6 @@
 interface:
-  display_name: CPU3D Hybrid v2.4
-  short_description: Four-method CPU 3D, navigation and adaptive acting
+  display_name: CPU3D Hybrid v2.5
+  short_description: Four-method CPU 3D, compact motion and scene directing
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
     a master reference, choose suitable construction templates, refine geometry and
     materials, and inspect the actual export.

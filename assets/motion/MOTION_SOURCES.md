@@ -1,0 +1,12 @@
+# CPU3D v2.5 motion data — attribution and selection
+
+Optional data, not a mandatory player or a new dependency for static modeling.
+Each source retains its own license; CPU3D code and third-party motion data are separate. No endorsement implied. Retain this notice and the applicable credits in downstream motion assets and films.
+
+- **HOLD**, RAI Institute and Boston Dynamics; performer Jonathan Foster. [Dataset](https://github.com/rai-opensource/hold), revision `f80b04d384d4ec8922c88deada878c88597a3cf9`. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Original twelve cuts were trimmed, converted to body-relative channels and quantized/compressed; selected additional HOLD cuts also received capture-floor leveling. The old twelve payloads remain byte-identical to the original v2 recipes.
+- **Open Motion Project, ACCAD / The Ohio State University**. [Motion capture system and data](https://accad.osu.edu/research/motion-lab/system-data). [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Trimmed, capture-floor slope removed, converted to body-relative channels and compressed.
+- Claude contributed the recorded-region codec and conversion/mixing research; Chat and Steve selected, tested and integrated these data with the existing CPU3D player. Primitive B/C coefficients are mathematical fits to selected HOLD and ACCAD regional curves; they inherit those source credits, not an independent license-free motion claim.
+
+`regional-recipes.bin` contains 33 selectable recorded clips and the single internal ACCAD ingredient `talk.offer` for the six mix presets (39 public choices). It preserves exact compressed clip payloads from the experimental intake. The header gives each source file, cut interval, frame interval, original segment sizes, credit, offset and role. `selection.json` is the supported selection and region overrides. The five accompanying JSON provenance manifests preserve the original experiment cut hashes, acquisition and source records; they also describe clips **not** shipped here. Do not interpret those historical manifests as the release inventory. No raw BVH is included. B/C files are 1,836/3,018 bytes and the recorded-region file is 47,151 bytes (52,005 bytes total payload).
+
+Do not redistribute unverified source data. CMU is observation/reference only under the project decision; no CMU motion payload included. Other approved or discussed libraries (100STYLE, Quaternius, MPI motion data) are not imported here. Inspect source/license before future intake.

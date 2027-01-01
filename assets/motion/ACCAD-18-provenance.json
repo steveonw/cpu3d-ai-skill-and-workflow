@@ -1,0 +1,1092 @@
+{
+ "credit": "Motion: Open Motion Project by ACCAD/The Ohio State University, https://accad.osu.edu/research/motion-lab/system-data , CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Changed: cut, capture-floor slope removed, converted to body-relative parts and compressed.",
+ "licence": "CC BY 3.0",
+ "status": "experiment, not in the production skill",
+ "recipe_sha256": "62222aa6d82dab12c59d8adf8912310e07bf74fe9b1bb0f41cb0408494f252cc",
+ "source_sha256": {
+  "Female1_A02_Sway.bvh": "3204542c265fc479993137407deaf0418a46e0d01ac99fc679a7536dd77c991e",
+  "Female1_A02_SwayT2.bvh": "65555d3750f85fd76613143f0c3a6db5e6618b5942b6926bb69ccd191dc822ab",
+  "Female1_A04_Look.bvh": "615c8f53eebd89f12b3ca30fcbb0c5c472679383f92a58405f7b1ad1fb7f5bbf",
+  "Female1_D2_Wait.bvh": "8084ba7e67dd1e5c7188ab3ec6b1bc9935818aefb65fff6bf44587a20acf23bc",
+  "Female1_D3_ConversationGestures.bvh": "e04a5dfb68f58ef0d47bbbe062c7e021965b53d7d84c32fd43e7f0251256df66",
+  "Male2_D7_WalkToBow.bvh": "4799a559b2360b0fd010918faa9ad9abc20042d5f4516ea6ef9e038c5bdf36a8",
+  "Female1_B01_StandToWalk.bvh": "457380654d973564439a1fb356d0d9b3b40b7fef050e9acee7335c5a6fe9ca99",
+  "Female1_B02_WalkToStandT2.bvh": "39860644791f5731aaf8ab5613a4aae642f6c0a0bafe472bb3786d41be038e10",
+  "Female1_B09_WalkTurnLeft90.bvh": "9930bf3df5f800fae554d235c9f077cb6427b6e06e18197a95b2e74c662f2b92",
+  "Female1_B15_WalkTurnAround180.bvh": "850f4a24e5aae2c8d6a22f4d03319c00a968858e63b53651ee3cd3209417e8d0",
+  "Female1_B22_SideStepLeft.bvh": "2a9fb8426852c85b897fe4d4578dae805485b7ba5e426b31e76f16e0b31037c2",
+  "Female1_B05_WalkBackwards.bvh": "b60e407af42c758d7dee611796ff2de2d5904d0765bd60e343cd5f64a0e8efb5",
+  "Female1_C03_Run.bvh": "5d7cc9d93b44eccd6082f53a487b977d82c8fa8e3018a145d10480f3cad012c0",
+  "Female1_B18_WalkToLeapToWalk.bvh": "95fb1252517c17a23ebed20b8d2df619c01f85ea4da5590731ebde3dc7783915",
+  "Female1_A08_CrouchToLie.bvh": "5a889b714e9c91800c60c8cb4fd64a2935f0a72fb2a47737ebf2694e8d286fc8",
+  "Female1_A10_LieToCrouch.bvh": "2bfeba5e4904feb107f154861de8558f574f02be4aea8d875df7f85233e09fd0",
+  "Female1_A11_CrawlForward.bvh": "696771079cc0e9600605ad9f505e9456ef98fee345144a6578e684fdfa0df5e3"
+ },
+ "moves": [
+  {
+   "name": "stand.sway",
+   "what": "shifts weight side to side",
+   "source_file": "Female1_A02_Sway.bvh",
+   "performer": "Female1",
+   "seconds": [
+    5.5,
+    9.833
+   ],
+   "length_s": 4.33,
+   "loop": true,
+   "bytes": 1446,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "head",
+    "armR",
+    "armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -6,
+   "travel_cm": {
+    "left": 0,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 82
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      4.33
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      4.33
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.1,
+   "worst_joint_error_mm": 8.9,
+   "loop_seam": 0.07
+  },
+  {
+   "name": "stand.hips",
+   "what": "puts both hands on hips, sways, lets go",
+   "source_file": "Female1_A02_SwayT2.bvh",
+   "performer": "Female1",
+   "seconds": [
+    7.4,
+    13.7
+   ],
+   "length_s": 6.3,
+   "loop": false,
+   "bytes": 2785,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "head",
+    "armR",
+    "armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 8,
+   "travel_cm": {
+    "left": -1,
+    "forward": -5
+   },
+   "hip_height_cm": {
+    "start": 83,
+    "end": 84,
+    "low": 82
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      6.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      6.3
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.6,
+   "worst_joint_error_mm": 6.9
+  },
+  {
+   "name": "stand.look",
+   "what": "looks left, then right, then ahead",
+   "source_file": "Female1_A04_Look.bvh",
+   "performer": "Female1",
+   "seconds": [
+    1.1,
+    6.8
+   ],
+   "length_s": 5.7,
+   "loop": false,
+   "bytes": 1244,
+   "reuse_alone": [
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 1,
+   "travel_cm": {
+    "left": 0,
+    "forward": 0
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 85
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      5.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      5.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.2,
+   "worst_joint_error_mm": 5.9
+  },
+  {
+   "name": "stand.wait",
+   "what": "raises the left forearm as if checking a watch",
+   "source_file": "Female1_D2_Wait.bvh",
+   "performer": "Female1",
+   "seconds": [
+    7.2,
+    11.0
+   ],
+   "length_s": 3.8,
+   "loop": false,
+   "bytes": 1647,
+   "reuse_alone": [
+    "back+head",
+    "armL",
+    "legs"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 8,
+   "travel_cm": {
+    "left": 6,
+    "forward": -4
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 82
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.8
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.8
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.1,
+   "worst_joint_error_mm": 6.8
+  },
+  {
+   "name": "talk.gesture",
+   "what": "opens both arms wide, a big shrug",
+   "source_file": "Female1_D3_ConversationGestures.bvh",
+   "performer": "Female1",
+   "seconds": [
+    32.9,
+    36.6
+   ],
+   "length_s": 3.7,
+   "loop": false,
+   "bytes": 1445,
+   "reuse_alone": [
+    "armR+armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 2,
+   "travel_cm": {
+    "left": 0,
+    "forward": -2
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 86,
+    "low": 83
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.3,
+   "worst_joint_error_mm": 6.9
+  },
+  {
+   "name": "bow",
+   "what": "martial-arts bow, hands together at the chest",
+   "source_file": "Male2_D7_WalkToBow.bvh",
+   "performer": "Male2",
+   "seconds": [
+    2.6,
+    5.3
+   ],
+   "length_s": 2.7,
+   "loop": false,
+   "bytes": 1569,
+   "reuse_alone": [
+    "back+head",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -1,
+   "travel_cm": {
+    "left": 3,
+    "forward": 11
+   },
+   "hip_height_cm": {
+    "start": 90,
+    "end": 92,
+    "low": 90
+   },
+   "leg_length_cm": 86,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      2.7
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      2.7
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.8,
+   "worst_joint_error_mm": 24.4
+  },
+  {
+   "name": "cheer",
+   "what": "both arms high, looks up. Recorded as a stretch; play it faster for a cheer",
+   "source_file": "Female1_D2_Wait.bvh",
+   "performer": "Female1",
+   "seconds": [
+    25.9,
+    29.0
+   ],
+   "length_s": 3.1,
+   "loop": false,
+   "bytes": 1824,
+   "reuse_alone": [
+    "armR+armL",
+    "back+head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -3,
+   "travel_cm": {
+    "left": 3,
+    "forward": -3
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 86,
+    "low": 84
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      3.1
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      3.1
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 0.3,
+   "worst_joint_error_mm": 7.3
+  },
+  {
+   "name": "walk.start",
+   "what": "from standing into a walk",
+   "source_file": "Female1_B01_StandToWalk.bvh",
+   "performer": "Female1",
+   "seconds": [
+    0.8,
+    3.2
+   ],
+   "length_s": 2.4,
+   "loop": false,
+   "bytes": 1854,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -6,
+   "travel_cm": {
+    "left": -18,
+    "forward": 138
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 81,
+    "low": 80
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.7,
+      2.4
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.4
+     ],
+     [
+      0.93,
+      1.73
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.9,
+   "worst_joint_error_mm": 6.5
+  },
+  {
+   "name": "walk.stop",
+   "what": "last steps, feet come together",
+   "source_file": "Female1_B02_WalkToStandT2.bvh",
+   "performer": "Female1",
+   "seconds": [
+    2.4,
+    4.9
+   ],
+   "length_s": 2.5,
+   "loop": false,
+   "bytes": 1917,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -11,
+   "travel_cm": {
+    "left": 0,
+    "forward": 118
+   },
+   "hip_height_cm": {
+    "start": 84,
+    "end": 85,
+    "low": 79
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.3
+     ],
+     [
+      0.93,
+      2.5
+     ]
+    ],
+    "left": [
+     [
+      0.3,
+      1.03
+     ],
+     [
+      1.53,
+      2.5
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.2,
+   "worst_joint_error_mm": 5.9
+  },
+  {
+   "name": "walk.turn90",
+   "what": "turns left while walking",
+   "source_file": "Female1_B09_WalkTurnLeft90.bvh",
+   "performer": "Female1",
+   "seconds": [
+    3.0,
+    5.0
+   ],
+   "length_s": 2.0,
+   "loop": false,
+   "bytes": 1981,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL",
+    "head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 90,
+   "travel_cm": {
+    "left": 84,
+    "forward": 109
+   },
+   "hip_height_cm": {
+    "start": 80,
+    "end": 79,
+    "low": 79
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.07,
+      0.73
+     ],
+     [
+      1.43,
+      2.0
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.07
+     ],
+     [
+      0.7,
+      1.4
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.6,
+   "worst_joint_error_mm": 7.3
+  },
+  {
+   "name": "walk.turn180",
+   "what": "turns around to the left while walking",
+   "source_file": "Female1_B15_WalkTurnAround180.bvh",
+   "performer": "Female1",
+   "seconds": [
+    4.6,
+    7.0
+   ],
+   "length_s": 2.4,
+   "loop": false,
+   "bytes": 2104,
+   "reuse_alone": [
+    "legs+back",
+    "armR+armL",
+    "head"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 172,
+   "travel_cm": {
+    "left": 35,
+    "forward": 15
+   },
+   "hip_height_cm": {
+    "start": 84,
+    "end": 83,
+    "low": 81
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.57
+     ],
+     [
+      1.37,
+      2.27
+     ]
+    ],
+    "left": [
+     [
+      0.47,
+      1.47
+     ],
+     [
+      2.13,
+      2.4
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 2.4,
+   "worst_joint_error_mm": 6.2
+  },
+  {
+   "name": "walk.side",
+   "what": "one long step to the left, feet come together",
+   "source_file": "Female1_B22_SideStepLeft.bvh",
+   "performer": "Female1",
+   "seconds": [
+    1.0,
+    3.2
+   ],
+   "length_s": 2.2,
+   "loop": false,
+   "bytes": 1628,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": 6,
+   "travel_cm": {
+    "left": 72,
+    "forward": -8
+   },
+   "hip_height_cm": {
+    "start": 85,
+    "end": 85,
+    "low": 69
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.57,
+      2.2
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.1
+     ],
+     [
+      0.93,
+      2.2
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.4,
+   "worst_joint_error_mm": 7.7
+  },
+  {
+   "name": "walk.back",
+   "what": "walks backwards",
+   "source_file": "Female1_B05_WalkBackwards.bvh",
+   "performer": "Female1",
+   "seconds": [
+    9.6,
+    10.933
+   ],
+   "length_s": 1.33,
+   "loop": true,
+   "bytes": 1366,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -6,
+   "travel_cm": {
+    "left": 0,
+    "forward": -124
+   },
+   "hip_height_cm": {
+    "start": 84,
+    "end": 83,
+    "low": 78
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.37
+     ],
+     [
+      1.07,
+      1.33
+     ]
+    ],
+    "left": [
+     [
+      0.4,
+      1.07
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 1.1,
+   "worst_joint_error_mm": 5.1,
+   "loop_seam": 0.09
+  },
+  {
+   "name": "run",
+   "what": "fast run",
+   "source_file": "Female1_C03_Run.bvh",
+   "performer": "Female1",
+   "seconds": [
+    0.367,
+    1.1
+   ],
+   "length_s": 0.73,
+   "loop": true,
+   "bytes": 1424,
+   "reuse_alone": [
+    "legs",
+    "back",
+    "armR+armL"
+   ],
+   "keep_whole": false,
+   "turn_degrees": -3,
+   "travel_cm": {
+    "left": 0,
+    "forward": 343
+   },
+   "hip_height_cm": {
+    "start": 80,
+    "end": 80,
+    "low": 79
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.23,
+      0.37
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.03
+     ],
+     [
+      0.6,
+      0.73
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 2.6,
+   "worst_joint_error_mm": 5.7,
+   "feet_note": "about 0.1 s per step at 30 fps, judged mostly by height: good to one frame at best",
+   "loop_seam": 0.31
+  },
+  {
+   "name": "leap",
+   "what": "two-footed jump forward with a deep landing",
+   "source_file": "Female1_B18_WalkToLeapToWalk.bvh",
+   "performer": "Female1",
+   "seconds": [
+    1.8,
+    4.1
+   ],
+   "length_s": 2.3,
+   "loop": false,
+   "bytes": 3470,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 17,
+   "travel_cm": {
+    "left": 20,
+    "forward": 389
+   },
+   "hip_height_cm": {
+    "start": 74,
+    "end": 81,
+    "low": 51
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.63,
+      0.87
+     ],
+     [
+      1.43,
+      1.67
+     ],
+     [
+      2.17,
+      2.3
+     ]
+    ],
+    "left": [
+     [
+      0.03,
+      0.23
+     ],
+     [
+      0.7,
+      0.83
+     ],
+     [
+      1.47,
+      2.1
+     ]
+    ]
+   },
+   "feet_reliable": true,
+   "source_foot_slide_cm": 3.6,
+   "worst_joint_error_mm": 8.4
+  },
+  {
+   "name": "lie.down",
+   "what": "from a crouch to face down, hands by the chest, head up",
+   "source_file": "Female1_A08_CrouchToLie.bvh",
+   "performer": "Female1",
+   "seconds": [
+    1.4,
+    4.3
+   ],
+   "length_s": 2.9,
+   "loop": false,
+   "bytes": 2631,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": 2,
+   "travel_cm": {
+    "left": 0,
+    "forward": 26
+   },
+   "hip_height_cm": {
+    "start": 23,
+    "end": 5,
+    "low": 5
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      1.3
+     ],
+     [
+      1.83,
+      2.9
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.73
+     ],
+     [
+      1.2,
+      2.9
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 5.6,
+   "worst_joint_error_mm": 6.3,
+   "feet_note": "lying down the toes point back, so planted times are only a guide",
+   "body_on_floor": {
+    "hand_right": [
+     [
+      0.0,
+      0.07
+     ],
+     [
+      0.87,
+      1.47
+     ],
+     [
+      1.73,
+      2.9
+     ]
+    ],
+    "hand_left": [
+     [
+      1.17,
+      1.33
+     ],
+     [
+      1.57,
+      2.9
+     ]
+    ],
+    "elbow_right": [],
+    "elbow_left": [],
+    "knee_right": [
+     [
+      2.07,
+      2.9
+     ]
+    ],
+    "knee_left": [
+     [
+      2.0,
+      2.9
+     ]
+    ]
+   },
+   "body_note": "height and speed estimates, not markers"
+  },
+  {
+   "name": "get.up",
+   "what": "from face down to a crouch",
+   "source_file": "Female1_A10_LieToCrouch.bvh",
+   "performer": "Female1",
+   "seconds": [
+    0.9,
+    3.2
+   ],
+   "length_s": 2.3,
+   "loop": false,
+   "bytes": 2344,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": -12,
+   "travel_cm": {
+    "left": 12,
+    "forward": -47
+   },
+   "hip_height_cm": {
+    "start": 4,
+    "end": 34,
+    "low": 4
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [
+     [
+      0.0,
+      0.7
+     ],
+     [
+      1.17,
+      2.3
+     ]
+    ],
+    "left": [
+     [
+      0.0,
+      0.73
+     ],
+     [
+      1.17,
+      2.3
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 6.2,
+   "worst_joint_error_mm": 8.1,
+   "feet_note": "lying down the toes point back, so planted times are only a guide",
+   "body_on_floor": {
+    "hand_right": [
+     [
+      0.0,
+      0.2
+     ],
+     [
+      0.3,
+      0.9
+     ],
+     [
+      1.07,
+      1.13
+     ],
+     [
+      1.5,
+      1.53
+     ]
+    ],
+    "hand_left": [
+     [
+      0.0,
+      0.87
+     ]
+    ],
+    "elbow_right": [],
+    "elbow_left": [],
+    "knee_right": [
+     [
+      0.0,
+      0.57
+     ]
+    ],
+    "knee_left": [
+     [
+      0.0,
+      0.57
+     ]
+    ]
+   },
+   "body_note": "height and speed estimates, not markers"
+  },
+  {
+   "name": "crawl",
+   "what": "low belly crawl",
+   "source_file": "Female1_A11_CrawlForward.bvh",
+   "performer": "Female1",
+   "seconds": [
+    10.733,
+    13.7
+   ],
+   "length_s": 2.97,
+   "loop": true,
+   "bytes": 2897,
+   "reuse_alone": [],
+   "keep_whole": true,
+   "turn_degrees": -3,
+   "travel_cm": {
+    "left": 0,
+    "forward": 53
+   },
+   "hip_height_cm": {
+    "start": 24,
+    "end": 25,
+    "low": 19
+   },
+   "leg_length_cm": 80,
+   "feet_planted": {
+    "right": [],
+    "left": [
+     [
+      0.0,
+      0.73
+     ],
+     [
+      0.97,
+      1.3
+     ],
+     [
+      1.8,
+      2.97
+     ]
+    ]
+   },
+   "feet_reliable": false,
+   "source_foot_slide_cm": 2.2,
+   "worst_joint_error_mm": 9.3,
+   "feet_note": "lying down the toes point back, so planted times are only a guide",
+   "body_on_floor": {
+    "hand_right": [
+     [
+      0.0,
+      0.63
+     ],
+     [
+      1.33,
+      2.97
+     ]
+    ],
+    "hand_left": [
+     [
+      0.0,
+      1.07
+     ],
+     [
+      2.8,
+      2.97
+     ]
+    ],
+    "elbow_right": [
+     [
+      0.0,
+      0.67
+     ],
+     [
+      2.1,
+      2.97
+     ]
+    ],
+    "elbow_left": [
+     [
+      0.0,
+      0.03
+     ],
+     [
+      0.1,
+      2.1
+     ],
+     [
+      2.93,
+      2.97
+     ]
+    ],
+    "knee_right": [
+     [
+      0.43,
+      2.53
+     ]
+    ],
+    "knee_left": [
+     [
+      0.0,
+      1.17
+     ],
+     [
+      1.83,
+      2.97
+     ]
+    ]
+   },
+   "body_note": "height and speed estimates, not markers",
+   "loop_seam": 0.1
+  }
+ ]
+}
