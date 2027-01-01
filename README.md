@@ -1,6 +1,6 @@
 # CPU3D AI Skill & Workflow
 
-**CPU3D Hybrid v2.5 — stable artistic production and optional directed CPU studio motion (2026-12-31)**
+**CPU3D Hybrid v2.6 — stable artistic production, directed studio and optional Virtual Film Set (2027-01-01)**
 
 A human-directed, AI-assisted workflow for creating real, editable 3D models and scenes from prompts or visual references. Geometry construction and the standard preview renderer run on an ordinary CPU; no specialized neural 3D generator or 3D-model training is required. An AI assistant interprets references and authors geometry using the supplied utilities. Image generation, if used, is a separate service and is not claimed to be CPU-only.
 
@@ -9,6 +9,12 @@ A human-directed, AI-assisted workflow for creating real, editable 3D models and
 ## Motion data and attribution
 
 The optional library contains 33 recorded recipes plus six reusable mixes using the original player. Its 52,005-byte motion payload (including one internal mix ingredient and two fitted primitive sets) is based on [HOLD](https://github.com/rai-opensource/hold), RAI Institute and Boston Dynamics, performer Jonathan Foster, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the [Open Motion Project, ACCAD / The Ohio State University](https://accad.osu.edu/research/motion-lab/system-data), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Trimmed, retargeting-relative regional conversion, applicable capture-floor leveling, compression, mixes and derived feature fits. Original twelve HOLD cut payloads unchanged. Credits, source checksums and selection: [data folder](assets/motion/MOTION_SOURCES.md) · [provenance policy](docs/MOTION_DATA_PROVENANCE.md). No raw BVH, CMU motion or alternate player shipped.
+
+## Added in v2.6 — optional Virtual Film Set
+
+[Virtual Film Set guide](references/virtual-film-set.md) · [v2.6 release and evidence](docs/CPU3D_HYBRID_V2_6.md) · [current continuation handoff](docs/AI_HANDOFF.md).
+
+Separate complete world and recorded performance from camera submission. Keep editable walls and contacts, hide the facing wall/roof only for an intentional cutaway, reject conservative bounds outside the view before meshing, and selectively reuse an actual opaque depth mask in a matching rigid camera-local room. Invalidate on door/wall/camera/geometry changes; fail open on uncertainty or indirect visibility. The 100-walker train test measured 55.4% lower submission+render CPU with frustum filtering; cached opaque visibility gave a further 9.8% in a separate six-angle sample. Actual matched baseline pixels were unchanged by these filters. Not a new renderer or player, and not a full-pipeline speed claim. Run `python scripts/stable/smoke_visibility_map.py`.
 
 ## Added in v2.5 — optional directed studio
 

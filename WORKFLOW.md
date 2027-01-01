@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.5 workflow
+# CPU3D Hybrid v2.6 workflow
+
+**Virtual Film Set (v2.6, optional).** Keep the complete scene, animation and contact state independent of the camera. Use explicit per-shot masks for cutaway walls, conservative frustum filtering before expensive mesh construction, and optional depth cache of actual retained opaque blockers in a matching rigid local camera frame. If the camera, door, geometry or visibility state changes, rebuild or fail open; never cull required shadow/reflection geometry. Frustum first, cached occlusion selectively; compare identical raw renders and inspect the video. No new renderer/player. [Guide](references/virtual-film-set.md) · [release evidence](docs/CPU3D_HYBRID_V2_6.md).
 
 **Directed studio (v2.5, optional).** Story and script first, then explicit goals, guarded state transitions, named contacts, finite routes/footfalls, cheap ghost rehearsal and causal reaction cues. Keep the original scene-led player; use curated optional regional recipes and compositions, shared family primitive curves with selective residuals, and procedural fallback for any bad region. Delay interchangeable resource decisions until commitment, preserve safe active paths and repair only changed suffixes. Direct cameras separately, inspect actual animation and contacts, benchmark equivalent work. No autonomous parser, general physics or new rasterizer. [Directed studio](references/directed-studio.md) · [release](docs/CPU3D_HYBRID_V2_5.md) · [source attribution](assets/motion/MOTION_SOURCES.md).
 

@@ -1,5 +1,7 @@
 # Checking a model with cameras: single-load Studio and optional CPU3D engine
 
+For directed large scenes, optionally use [Virtual Film Set](virtual-film-set.md) to remove an explicitly selected camera-facing wall only from the render pass, frustum-filter geometry before construction, and reuse conservative opaque depth from a matching local camera and fixed blockers. Keep physical world/contact state and the original model complete. This helper does not replace actual model inspection or the existing renderer.
+
 For ordinary multi-angle and focused orthographic checks without the separate engine, use `multi_camera.py` (one GLB load and original Studio rasterizer). See [hard-surface and inspection](hard-surface-and-inspection.md) for exact camera/overlay usage. Use `inspect_views.py` for perspective, interior/free cameras and visibility diagnostics.
 
 `preview.py` orbits the whole model for the standard hero/side/rear/turntable. It cannot move the camera to a spot,
