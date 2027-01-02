@@ -1,8 +1,8 @@
 interface:
-  display_name: CPU3D Hybrid v2.6
-  short_description: Four-method CPU 3D, motion and virtual film sets
+  display_name: CPU3D Hybrid v2.7
+  short_description: CPU 3D modeling, unified planning and motion
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
-    a master reference, choose suitable construction templates, refine geometry and
+    a master reference, plan construction and fit relationships, refine geometry and
     materials, and inspect the actual export.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
