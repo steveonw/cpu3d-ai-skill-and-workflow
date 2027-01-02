@@ -1,4 +1,4 @@
-# Unified modeling planning layer (v2.7)
+# Unified modeling planning layer (v2.8)
 
 The visual storyboard and construction graph are **one living model plan**, not two tools or a new geometry engine. Scale its detail to the job: a mug may need only a few notes and named parts; complex characters, clothing, machinery and buildings benefit from a full plan. No compulsory format or separate gate.
 
@@ -62,3 +62,31 @@ changes() compares exact keys and exact authored placements, so unchanged finali
 ## What the experiments established
 
 The desk lamp showed named attachment repair and placement-only edits; ordinary selective cache control was comparably fast. A clothed mechanic used a locked front master and targeted side/rear/head/pouch sheet: the storyboard identified missing information, graph retained relationships, and two focused repairs improved the result. Regional fit signatures eliminated redundant vest/pocket/cuff rebuilds: 18→8 of 43 modules, 855→315 ms median build + GLB export, 63.2% less CPU vs whole graph. A stylized tank combined several edits: 29→8 of 30 modules, 602→156 ms, 74.0% less. All matched full builds exactly. Eight workers, paired timings; not AI authoring time, rendering, or a universal speed guarantee. Small wrist-only edit slightly slower overall; widening a track rebuilt the same four necessary components. Sleeve/cuff positive-control inspection caught a missing fit edge despite passing anchor/radial checks. Keep visual inspection and fallback; authored fit values are not a universal collision/garment solver.
+
+
+## Optional immutable mesh reuse (v2.8)
+
+Use this only when repeated geometry or selective repairs warrant it. The existing graph is unchanged. A recipe revision plus exact intrinsic parameters/declared fit dependencies determines a local mesh key, not the asset name or scene location. Reuse the same authored recipe and module-role IDs across separately scoped model plans; ordinary dependency keys still include provider IDs. Do not canonicalize unrelated dependencies or share unknown inputs. A different local shape or baked appearance needs a different key; independent placement, positive scale and uniform material color do not. Keep the bank bounded to the current project; clear it on recipe/code/source changes, and prune removed named placed instances.
+
+```python
+from construction_reuse import Mesh, ReuseBank, Instance, export_shared
+bank = ReuseBank()
+sig, frames = plan.signatures(), plan.solve()
+instances = []
+for name in plan.shape_order:
+    # constructor returns the existing parts.add local buffers (P,F,N,C)
+    # or omit C for independent uniform material color.
+    def build(name=name):
+        P,F,N,C = construct_local_mesh(plan, name)
+        return Mesh(P,F,N,C)
+    instances.append(bank.instance(plan, name, build,
+        signatures=sig, frames=frames))
+# If exported with the existing parts.py, bake per independent model namespace:
+for instance in instances:
+    P,F,N,C = bank.bake("model-A", instance)
+    # append validated finalized arrays to named parts groups, then parts.export
+# Or, for ordinary static untextured RGB geometry:
+export_shared("asset.glb", instances)
+```
+
+Mesh stores author-space positions, face indices, unit normals and optional baked 0..255 sRGB per vertex; buffers are immutable and locally owned. Instance takes a named mesh, proper world rotation, translation, strictly positive scale and optional uniform sRGB color (white if baked RGB present). Both geometry and placement are independently editable via new records; do not mutate cached data. Build signatures and frames from the same plan snapshot. Fit-aware scaling must be expressed in the plan/recipe; external presentation scale is safe only when it does not change required fits. For repeated same-role assemblies, give scene instances distinct fully qualified names when combining plans. Use explicit independent namespaces for bank.bake. No arbitrary nested assembly compiler, persistent asset database, UV/textures, skinning, animations, transparency, arbitrary PBR or renderer-level instancing is added. Export shares ordinary mesh/accessor data, not render work; unchanged CPU renderer expands it. Use the established parts/textured export if the compact exporter is unsuitable. Compare with a full rebuild and inspect actual fit; exact output alone does not prove physical contact. Test with smoke_construction_reuse.py.

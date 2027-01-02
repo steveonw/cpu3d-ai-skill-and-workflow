@@ -1,0 +1,282 @@
+{
+  "platform": {
+    "instances": 276,
+    "initial_templates": 27,
+    "new_templates": 1,
+    "independent_template_calls": 276,
+    "same_geometry_instances": 275,
+    "other_instances_unchanged": true,
+    "base_glb": {
+      "nodes": 276,
+      "geometry_sets": 27,
+      "mesh_records": 29,
+      "materials": 11,
+      "glb_bytes": 149120
+    },
+    "duplicate_glb": {
+      "nodes": 276,
+      "geometry_sets": 276,
+      "mesh_records": 276,
+      "materials": 11,
+      "glb_bytes": 1006484
+    },
+    "final_glb": {
+      "nodes": 276,
+      "geometry_sets": 28,
+      "mesh_records": 36,
+      "materials": 12,
+      "glb_bytes": 160108
+    },
+    "full_glb": {
+      "nodes": 276,
+      "geometry_sets": 276,
+      "mesh_records": 276,
+      "materials": 12,
+      "glb_bytes": 1006576
+    },
+    "exact_world_and_four_rgb": true,
+    "build_cpu": 0.1416952629999999,
+    "edit_cpu": 0.11872671199999996
+  },
+  "platform_benchmark": {
+    "workers": 8,
+    "repetitions": 3,
+    "scope": "fresh independent full rebuild and export; fresh exact-key shared rebuild/export; warm exact-key reuse from base plan; full new GLB each time. Per-process CPU incl planning, excludes prior warm state construction and rendering. Same model; exact export-load and RGB parity separately validated.",
+    "summary": {
+      "separate": {
+        "build_cpu": 0.699559806,
+        "export_cpu": 0.08430398500000003,
+        "total_cpu": 0.726051535,
+        "calls": 276,
+        "bytes": 1006576
+      },
+      "cold": {
+        "build_cpu": 0.46144625899999997,
+        "export_cpu": 0.01725822199999999,
+        "total_cpu": 0.493034752,
+        "calls": 28,
+        "bytes": 160108
+      },
+      "warm": {
+        "build_cpu": 0.11412376499999999,
+        "export_cpu": 0.019837161999999964,
+        "total_cpu": 0.13396092699999995,
+        "calls": 1,
+        "bytes": 160108
+      }
+    },
+    "runs": [
+      {
+        "mode": "warm",
+        "rep": 2,
+        "build_cpu": 0.29323721,
+        "export_cpu": 0.02298454399999994,
+        "total_cpu": 0.31622175399999997,
+        "calls": 1,
+        "bytes": 160108
+      },
+      {
+        "mode": "cold",
+        "rep": 2,
+        "build_cpu": 0.46144625899999997,
+        "export_cpu": 0.045128553000000016,
+        "total_cpu": 0.506574812,
+        "calls": 28,
+        "bytes": 160108
+      },
+      {
+        "mode": "warm",
+        "rep": 0,
+        "build_cpu": 0.10430986899999994,
+        "export_cpu": 0.01698451699999992,
+        "total_cpu": 0.12129438599999987,
+        "calls": 1,
+        "bytes": 160108
+      },
+      {
+        "mode": "separate",
+        "rep": 2,
+        "build_cpu": 0.842726586,
+        "export_cpu": 0.09131789499999998,
+        "total_cpu": 0.934044481,
+        "calls": 276,
+        "bytes": 1006576
+      },
+      {
+        "mode": "cold",
+        "rep": 0,
+        "build_cpu": 0.450099977,
+        "export_cpu": 0.01725822199999999,
+        "total_cpu": 0.467358199,
+        "calls": 28,
+        "bytes": 160108
+      },
+      {
+        "mode": "warm",
+        "rep": 1,
+        "build_cpu": 0.11412376499999999,
+        "export_cpu": 0.019837161999999964,
+        "total_cpu": 0.13396092699999995,
+        "calls": 1,
+        "bytes": 160108
+      },
+      {
+        "mode": "cold",
+        "rep": 1,
+        "build_cpu": 0.47660890300000003,
+        "export_cpu": 0.016425848999999992,
+        "total_cpu": 0.493034752,
+        "calls": 28,
+        "bytes": 160108
+      },
+      {
+        "mode": "separate",
+        "rep": 1,
+        "build_cpu": 0.699559806,
+        "export_cpu": 0.026491728999999964,
+        "total_cpu": 0.726051535,
+        "calls": 276,
+        "bytes": 1006576
+      },
+      {
+        "mode": "separate",
+        "rep": 0,
+        "build_cpu": 0.35461463099999996,
+        "export_cpu": 0.08430398500000003,
+        "total_cpu": 0.438918616,
+        "calls": 276,
+        "bytes": 1006576
+      }
+    ]
+  },
+  "replay": {
+    "market": {
+      "instances": 5399,
+      "initial_templates": 18,
+      "shared": {
+        "nodes": 5399,
+        "geometry_sets": 18,
+        "mesh_records": 237,
+        "materials": 111,
+        "glb_bytes": 1325324
+      },
+      "duplicate": {
+        "glb_bytes": 30181600,
+        "geometry_sets": 5399
+      },
+      "exact_world_and_three_rgb": true,
+      "one_table_changed": true
+    },
+    "portfolio": {
+      "base": {
+        "templates": 92,
+        "placements": 236
+      },
+      "length": {
+        "templates": 1,
+        "placements": 26
+      },
+      "radius": {
+        "templates": 4,
+        "placements": 12
+      },
+      "local": {
+        "templates": 1,
+        "placements": 11
+      }
+    },
+    "portfolio_actual_export_matches_within_float32": true
+  },
+  "regressions": [
+    {
+      "test": "smoke_construction_plan",
+      "exit": 0,
+      "wall_s": 1.0279731919999904
+    },
+    {
+      "test": "smoke_directed_studio",
+      "exit": 0,
+      "wall_s": 1.2772208860005776
+    },
+    {
+      "test": "smoke_construction_reuse",
+      "exit": 0,
+      "wall_s": 1.5861930020000727
+    },
+    {
+      "test": "smoke_adaptive_motion",
+      "exit": 0,
+      "wall_s": 1.9071971510002186
+    },
+    {
+      "test": "smoke_floor_map",
+      "exit": 0,
+      "wall_s": 2.727182004000497
+    },
+    {
+      "test": "smoke",
+      "exit": 0,
+      "wall_s": 3.9514689150000777
+    },
+    {
+      "test": "smoke_four_methods",
+      "exit": 0,
+      "wall_s": 3.424323748999086
+    },
+    {
+      "test": "smoke_puppeteer",
+      "exit": 0,
+      "wall_s": 0.9259039540011145
+    },
+    {
+      "test": "smoke_motion",
+      "exit": 0,
+      "wall_s": 3.2692438579997543
+    },
+    {
+      "test": "smoke_scene_assembly",
+      "exit": 0,
+      "wall_s": 1.3015356979994976
+    },
+    {
+      "test": "smoke_texture_multiview",
+      "exit": 0,
+      "wall_s": 1.4317474880008376
+    },
+    {
+      "test": "smoke_visibility_map",
+      "exit": 0,
+      "wall_s": 0.9599365789999865
+    },
+    {
+      "test": "smoke_hard_surface",
+      "exit": 0,
+      "wall_s": 5.878813958001047
+    },
+    {
+      "test": "smoke_skin_join",
+      "exit": 0,
+      "wall_s": 7.582719361000272
+    },
+    {
+      "test": "smoke_finish",
+      "exit": 0,
+      "wall_s": 16.408792779999203
+    },
+    {
+      "test": "smoke_photo_check",
+      "exit": 0,
+      "wall_s": 22.99342816999888
+    },
+    {
+      "test": "smoke_lettering",
+      "exit": 0,
+      "wall_s": 27.104952284998944
+    },
+    {
+      "test": "smoke_cover_landmarks",
+      "exit": 0,
+      "wall_s": 75.20646304600086
+    }
+  ]
+}

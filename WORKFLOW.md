@@ -1,6 +1,8 @@
-# CPU3D Hybrid v2.7 workflow
+# CPU3D Hybrid v2.8 workflow
 
 **Unified modeling plan (v2.7).** Use one living plan for locked master, visual questions and accepted supplementary evidence, named geometry, constructor choice, frames, contacts, actual fitting dependencies and inspection targets. For complex assets use optional construction_plan.py; simple assets need no elaborate graph. Keep intrinsic geometry and rigid placement separate, narrow explicitly understood regional fit relationships only, otherwise fall back to whole components. Inspect actual models, correct missing dependencies and repair only affected geometry. [Guide](references/construction-planning.md) · [release evidence](docs/CPU3D_HYBRID_V2_7.md).
+
+**Optional graph reuse (v2.8).** Use one bounded ReuseBank when exact local geometry repeats; keep per-instance transforms, names, colors and edits independent. Declared fit relationships determine invalidation. Retain original exports or optionally share ordinary static RGB glTF meshes/accessors; no renderer-level instancing. Compare repairs against full rebuilds. [Guide](references/construction-planning.md) · [release evidence](docs/CPU3D_HYBRID_V2_8.md).
 
 **Virtual Film Set (v2.6, optional).** Keep the complete scene, animation and contact state independent of the camera. Use explicit per-shot masks for cutaway walls, conservative frustum filtering before expensive mesh construction, and optional depth cache of actual retained opaque blockers in a matching rigid local camera frame. If the camera, door, geometry or visibility state changes, rebuild or fail open; never cull required shadow/reflection geometry. Frustum first, cached occlusion selectively; compare identical raw renders and inspect the video. No new renderer/player. [Guide](references/virtual-film-set.md) · [release evidence](docs/CPU3D_HYBRID_V2_6.md).
 
