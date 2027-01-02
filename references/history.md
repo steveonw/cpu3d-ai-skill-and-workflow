@@ -116,3 +116,18 @@ trials yielded usable outputs in both conditions; the corrected Atlas helped
 tool discovery but did not prove a universal time, visual-quality or CPU
 advantage. Maintain the Atlas with source review. Asset shelving is the next
 separate experiment, not part of this release.
+
+## January 2, 2027 — v2.10 optional workshop pocket notes lock
+
+The director chose transferable craftsmanship over a stock-asset shelf. Keep a
+550-word optional set of problem-first techniques (down from 1,595 words):
+changing sections, genuine openings, complete-carrier fit, selective organic
+joins, local bend, orientation, safe reuse and repair, camera diagnosis, detail
+and braid patterns. Use the existing tools and original designs; no mandatory
+reading or recipe. The sewing-machine and horse A/B trials yielded usable
+models in both conditions. In the horse pair, elapsed time was 341 vs 338 s,
+build/export CPU 82.96 vs 62.15 s, both used two repair rounds, and the notes
+model had 26.7% more triangles. Mixed tradeoffs are not causal performance
+proof. The graph, Tool Atlas and pocket notes are distinct complementary
+layers; no engine, renderer, motion or dependency changes. Detailed research
+remains separate; no universal asset shelf or renderer instancing promoted.

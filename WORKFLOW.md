@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.9 workflow
+# CPU3D Hybrid v2.10 workflow
+
+**Optional workshop pocket notes (v2.10).** Glance at the [short craft notes](references/workshop-notes.md) for a relevant construction, fitting or inspection problem. Borrow the technique, not the design; skip when the route is clear. The graph organizes parts and fit, the Atlas discovers tools, and the notes share reusable craftsmanship. No new workflow gate or stock-asset dependency. [Release evidence](docs/CPU3D_HYBRID_V2_10.md).
 
 **Optional Tool Atlas (v2.9).** Peek in the [toolbox](references/tool-atlas/TOOL_ATLAS.md) if unsure, working on an unfamiliar operation, or considering a new helper. Open only useful individual cards; combine tools freely and skip discovery when the route is clear. Existing skill checks still apply. For maintainers, run `python references/tool-atlas/verify_atlas.py --skill .` before release; [review actual source drift](references/tool-atlas/MAINTENANCE.md).
 
