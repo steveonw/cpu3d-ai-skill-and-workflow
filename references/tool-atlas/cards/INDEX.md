@@ -45,3 +45,4 @@ Read only what the task requires. The atlas is optional, and the stable skill is
 - [native](native.md) — Internal original native raster interface; reuse loaded renderer as appropriate.
 - [soft_raster](soft_raster.md) — Software fallback for drawing/texture without compiled backend.
 - [construction_reuse](construction_reuse.md) — Cache immutable local meshes by complete geometry keys, independently vary proper transform and uniform material color, share buffer/accessor payloads in normal static GLB.
+- [spatial_inspect](spatial_inspect.md) — Reject disjoint world bounds, sample actual posed source geometry into reusable local closed Carrier fields, refine overlapping triangle regions under a budget, or support a panel from nearby actual carrier samples.

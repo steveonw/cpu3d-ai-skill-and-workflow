@@ -22,5 +22,5 @@ CLI example from skill root:
 python scripts/stable/multi_camera.py model.glb --out inspect
 ```
 
-**Adjacent candidates:** `construction_reuse`, `finish`, `inspect_views`, `native`, `parts`, `portable`, `preview`, `preview_uv`, `reference_fit`, `textured`, `visibility_map`.
+**Adjacent candidates:** `construction_reuse`, `cover`, `finish`, `garment_drape`, `inspect_views`, `native`, `parts`, `portable`, `preview`, `preview_uv`, `reference_fit`, `spatial_inspect`, `textured`, `visibility_map`.
 

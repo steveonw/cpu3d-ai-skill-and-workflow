@@ -13,5 +13,5 @@ build_drape(support, theta, z, minimum_radius, clearance=0.01, thickness=0.0015,
 check_drape(support, inner)
 ```
 
-**Adjacent candidates:** `character_refine`, `cover`, `face_kit`, `fit_points`, `hair_locks`, `skin_join`.
+**Adjacent candidates:** `character_refine`, `cover`, `face_kit`, `fit_points`, `hair_locks`, `multi_camera`, `skin_join`, `spatial_inspect`.
 

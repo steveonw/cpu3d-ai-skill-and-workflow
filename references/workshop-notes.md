@@ -15,6 +15,7 @@ master; the Toolbox/Atlas and existing guides explain the actual APIs.
 | T09 • Something looks missing or wrong | Move camera close, behind, underneath; use clay for shape and per-pixel preview for fine paint. | Don't remodel a lighting/visibility artifact or silently remove blockers. |
 | T10 • Tempted to add surface detail | Large silhouette, actual openings and contacts first. Use fine painted/colored detail at relevant scale; geometry for shape/contact. | Never let color hide broken geometry. |
 | T11 • Need woven hair or ornament | Phased strands along a centerline can read as a braid. | Inspect crossing/overlap; decorative weave isn't a nonintersecting mechanical cable. |
+| T12 • Hidden fit or moving contact | Reject separated bounds; use sparse then adaptive probes in a reusable local closed field. For a panel over changing geometry, fit to sampled actual carrier support before rebuilding fields. | Inspect witnesses; indeterminate is not clear. Escalate consequential cases, not every frame. |
 
 **Evidence trail (not universal guarantees):** geometry workshop (T01/02);
 refinement workshop and character repairs (T03/04/05/11);
@@ -22,4 +23,5 @@ lamp, pouch and tram (T06); marketplace/linkage (T07);
 tank/human graph edits (T08); camera/label and timer/fan (T09/10).
 Elephant transfer: complete-carrier lid 0/3,400 sampled intrusions vs 1,287;
 same annular rim target direct profile 1.76 ms vs local SDF 31.52 ms.
+Spatial tests: workshop head/table and apron/thigh repair; 5/5 adaptive vs 4/5 sparse injected faults; query CPU only, not field build. [Guide](spatial-inspection.md).
 Long-form evidence and parked animation tips remain in the separate research records.

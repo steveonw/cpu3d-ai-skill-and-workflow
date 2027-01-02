@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.10 workflow
+# CPU3D Hybrid v2.11 workflow
+
+**Optional selective spatial inspection (v2.11).** Investigate relevant suspected intersections with actual named mesh pairs: disjoint bounds first, sparse samples, then bounded refinement; use reusable local fields and geometry-aware support for panel fitting. Inspect witnesses and unresolved contacts; skip when unnecessary. [Guide](references/spatial-inspection.md).
 
 **Optional workshop pocket notes (v2.10).** Glance at the [short craft notes](references/workshop-notes.md) for a relevant construction, fitting or inspection problem. Borrow the technique, not the design; skip when the route is clear. The graph organizes parts and fit, the Atlas discovers tools, and the notes share reusable craftsmanship. No new workflow gate or stock-asset dependency. [Release evidence](docs/CPU3D_HYBRID_V2_10.md).
 

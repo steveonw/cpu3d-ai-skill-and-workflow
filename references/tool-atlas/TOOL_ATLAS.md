@@ -1,4 +1,4 @@
-# CPU3D v2.9 — Tool Atlas
+# CPU3D v2.11 — Tool Atlas
 
 **Discover capabilities, not categories.** The atlas is a compact map to the existing workshop. It does not add runtime code, a server, a mandatory pipeline, a replacement player/renderer or a new construction method. Read the stable SKILL.md for the actual task and applicable required checks. Use the atlas when the next problem is unclear; skip it when you already know what to do. For simple tasks with an obvious existing skill route, do not reread equivalent guides and cards just to use the atlas. The artist/AI is free to combine tools in ways not listed.
 
@@ -15,6 +15,7 @@ Open only the linked individual cards needed for the next operation. Each includ
 ## Find an operation
 | I need to… | Existing candidates (select, combine, or skip) | How to choose |
 |---|---|---|
+| Suspected hidden intersection, hinge travel or changing panel support | [`spatial_inspect`](cards/spatial_inspect.md), [`cover`](cards/cover.md), [`garment_drape`](cards/garment_drape.md), [`multi_camera`](cards/multi_camera.md) | Bounds first; refine selected actual mesh pairs, reuse closed local fields, fit panels to actual posed supports. Indeterminate is not clear. |
 | Build discrete parts, sweep a tube, make a named assembly | [`parts`](cards/parts.md), [`hard_surface_kit`](cards/hard_surface_kit.md), [`loft`](cards/loft.md) | Use simplest adequate shape; keep editable names and axes. |
 | Continuous sections, changing cross section or smoothly rounded edges | [`loft`](cards/loft.md), [`parts`](cards/parts.md), [`hard_surface_kit`](cards/hard_surface_kit.md), [`ring_fit`](cards/ring_fit.md) | Use registered rings; distinguish a cheap single chamfer from sampled curved fillets; split branching shapes. |
 | Planar profile, real hole, slot or recess | [`fastcut`](cards/fastcut.md), [`hard_surface_kit`](cards/hard_surface_kit.md), [`lettering`](cards/lettering.md) | Choose depth-labelled profiles, not full 3D carving for a planar plate. |
@@ -66,6 +67,7 @@ Open only the linked individual cards needed for the next operation. Each includ
 | Movement | Height-band map let small cart pass under beam while tall cart detoured; identical local arm pose reused across moving frames | Model constraints once in appropriate local space; keep state distinct |
 | Cameras | Under-roof shot revealed previously hidden vendor; putting camera inside table failed until moved; matched seven static shots reused geometry/shadow preparation | Camera clearance and actual visibility; no need to remove solid geometry |
 | Appearance | Vertex preview hid label on 12-triangle box; per-pixel viewer showed it | Pick renderer before changing the geometry |
+| Spatial inspection | Actual workshop: 5/5 adaptive vs 4/5 sparse injected faults; 85.5% less query CPU than dense, excluding field construction | Refine locally; defer costly dynamic fields; inspect unresolved results |
 | Lantern tram | 548 named pieces / 217 templates; shared GLB 60.1% smaller with exactly equal expanded geometry; crate rigid, lamp pendulum, camera carried with cabin | Separate shape, relation and rotation policy; adapt methods creatively |
 
-These are workshop evidence, not proof that all models or all CPUs behave the same. See archived workshop notes for conditions. No new runtime code to load in the skill; this atlas is documentation with optional examples and a maintenance validator. Draft for human review, not locked down.
+These are workshop evidence, not proof that all models or all CPUs behave the same. See archived workshop notes for conditions. The Atlas remains optional documentation with examples and a maintenance validator; v2.11 adds only the separate optional spatial inspection helper. No new mandatory runtime stage.

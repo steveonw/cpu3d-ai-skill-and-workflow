@@ -1,10 +1,14 @@
-# CPU3D continuation handoff — Hybrid v2.10
+# CPU3D continuation handoff — Hybrid v2.11
 
 ## Current production direction
 
 Model first, film second. Use the existing four geometry constructors and the stable CPU renderer and player. The approved modeling planning layer combines the reference storyboard, named component graph and regional fitting relationships. It is one plan, scaled to the asset's complexity, not three mandatory tools.
 
 Read [the skill](../SKILL.md), [workflow](../WORKFLOW.md), [construction planning guide](../references/construction-planning.md), [optional Tool Atlas](../references/tool-atlas/TOOL_ATLAS.md), [optional workshop pocket notes](../references/workshop-notes.md), [v2.10 release](CPU3D_HYBRID_V2_10.md), [v2.9 release](CPU3D_HYBRID_V2_9.md) and [v2.7 release](CPU3D_HYBRID_V2_7.md). Use the prior handoff and release history in Git for earlier decisions. Preserve source credits, the approved motion library and the earlier directed studio and Virtual Film Set capabilities.
+
+## January 2, 2027 — selective spatial inspection lock (v2.11)
+
+Director approved optional spatial inspection after Tidekeeper/glass and workshop experiments. Added `spatial_inspect.py`, a smoke, targeted guide and toolbox card. Use named actual mesh pairs, reject disjoint world bounds, then sparse and bounded adaptive probes into reusable local closed Carrier fields. HIT is sampled penetration, CLEAR_BY_BOUNDS disjoint bounds, INDETERMINATE everything else. Do not recalculate deforming fields every frame or call a near-contact result a pass. Use `support_panel` for selected geometry-aware support envelopes; no cloth solver. Workshop: repaired 3 head/table and 8 apron/thigh sampled collisions; adaptive caught all five injected faults (sparse 4) using 85.5% less query CPU than dense in that matched 16-case test. 12 apron cases remained indeterminate. Field creation is extra, expensive on deforming surfaces. See [v2.11 release and full scoped evidence](CPU3D_HYBRID_V2_11.md) and [guide](../references/spatial-inspection.md). Keep the private experiment artifacts separate. No original constructor, player, renderer or motion changes; no change to the separate private Movie Studio edition. Next direction: model first, film second; use the new helper selectively, no new research mandate.
 
 ## January 2, 2027 graph, Tool Atlas and workshop notes locks
 

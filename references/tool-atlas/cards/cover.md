@@ -15,5 +15,5 @@ drop(carrier, sheet, pinned=None, thick=0.004, steps=260, floor=0.0, rub=0.6, st
 pokes(inner, outer, base=None, limit=0.0005, look=0.03)
 ```
 
-**Adjacent candidates:** `fastcut`, `fit_points`, `garment_drape`, `loft`.
+**Adjacent candidates:** `fastcut`, `fit_points`, `garment_drape`, `loft`, `multi_camera`, `spatial_inspect`.
 
