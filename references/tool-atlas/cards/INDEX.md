@@ -1,0 +1,47 @@
+# CPU3D individual tool cards
+
+Read only what the task requires. The atlas is optional, and the stable skill is authoritative.
+
+- [portable](portable.md) — Check dependencies and choose an existing render/video fallback; stream rendered frames to a video encoder or GIF.
+- [construction_plan](construction_plan.md) — Represent named local geometry, visual questions, anchors, world rotations and scoped dependencies. Diff snapshots and isolate shape rebuilds from pose changes.
+- [orientation](orientation.md) — Find proper rigid transform between explicit non-collinear O/F/U frames; transform point sets or GLB node transforms; convert axis conventions explicitly.
+- [parts](parts.md) — Accumulate named editable meshes, flat or vertex normals, colored pieces, sweep tubes, ellipsoids and rods; export GLB with one axis conversion.
+- [loft](loft.md) — Interpolate registered radial or elliptical cross sections; generate surfaces or evaluate the same profile as an implicit stock field.
+- [fastcut](fastcut.md) — Create explicit 2.5D profile stock minus depth-labelled outline regions, or sample a closed curved panel between two single-valued depth functions.
+- [carve](carve.md) — Evaluate padded bounded fields and subtract volumetric cutters to extract a local isosurface.
+- [hard_surface_kit](hard_surface_kit.md) — Generate parameterized explicit box/bevel, axisymmetric profiles, torus, planar cut prism, angled section hull and template wheels.
+- [ring_fit](ring_fit.md) — Register cross-section outline constraints from multiple known axes and compare reserved silhouette views.
+- [character_refine](character_refine.md) — Local anatomically motivated fields/patches for feature roots, facial relief, hand transition and wrist twist.
+- [face_kit](face_kit.md) — Construct parameterized facial feature geometry and corresponding local surface/texture resources.
+- [hair_locks](hair_locks.md) — Construct strand groups, locks, broad hair volume, braid geometry and optional filler; visually inspect gaps.
+- [garment_drape](garment_drape.md) — Sample supported open cloth-like radial panels over a carrier, respecting radial outline and supported region.
+- [skin_join](skin_join.md) — Join selected closed overlapping solids into one smooth outer skin; retain original source arrays.
+- [cover](cover.md) — Fit a shell or thick covering to the complete closed carrier assembly; drop a sheet with stated obstacles/anchors; diagnose sampled penetrations.
+- [fit_points](fit_points.md) — Fit parameter values or local vertex displacements from named correspondence observations. Lock reference frame; reserve checks; protect unaffected region.
+- [lettering](lettering.md) — Build real text geometry or texture, from authored content or readable reference crop; map wrapped or engraved markings.
+- [finish](finish.md) — Assign named material behavior and optionally inspect transparency or loose groups. Look supplies approximate transparent preview.
+- [textured](textured.md) — Export named mesh groups plus UV charts/images in a GLB; track texture coverage and intended wrap.
+- [uv_local](uv_local.md) — Use compatible landmark correspondences to warp a local chart.
+- [texture_multiview](texture_multiview.md) — Project multiple registered references onto existing unique static UV charts with visibility/confidence handling.
+- [photo_check](photo_check.md) — Conditional photo-match plan, rough alignment and final marking verification across actual rendered model and supplied photo.
+- [reference_fit](reference_fit.md) — Project into a locked orthographic or perspective camera and overlay reference observations on geometry.
+- [preview](preview.md) — Draw actual GLB vertex colors via original cheap CPU orbit rasterizer.
+- [multi_camera](multi_camera.md) — Single-loaded actual GLB orthographic named-angle and focus inspection; clay, unlit, shaded or mask modes, matched scale.
+- [inspect_views](inspect_views.md) — Read static GLB world meshes and use optional CPU3D perspective engine to frame named parts, inspect visibility and place arbitrary interior/low/rolled cameras.
+- [preview_uv](preview_uv.md) — Read actual embedded base-color textures per pixel; use matched projection where testing lettering or paint.
+- [scene_assembly](scene_assembly.md) — Place named bounded objects, plan static footprint routes, solve translation for coincident child/parent anchors or lowest support.
+- [floor_map](floor_map.md) — Rasterize static 2D collision occupancy over an explicit vertical band; reuse signed map and route with conservative radius.
+- [contact_steps](contact_steps.md) — Create finite timed, local step/paw contact targets and phases along prechecked flat route; no full skeleton motion.
+- [motion_adaptive](motion_adaptive.md) — Cache exact pure subproblems, preserve still components, gate simple reach, and sample prepared paths.
+- [motion_math](motion_math.md) — Analytic two-bone IK with lengths, pole and limits; small math for interpolation, proper rotation and normals.
+- [motion_frames](motion_frames.md) — Compile/evaluate explicit weighted local-frame deformation; preserve bind offsets and topology.
+- [motion_rig](motion_rig.md) — Evaluate explicit authored procedural rig records and pose named components via original player.
+- [motion_rings](motion_rings.md) — Pose controlled ring grids, structured normals, and rigid rolling support; require topology and physical hypotheses.
+- [motion_follow](motion_follow.md) — Cheap sparse secondary follower for authored cloth accessory and replayable trace.
+- [motion_puppeteer](motion_puppeteer.md) — Apply local acting cues to motivated focus, breath and stillness; selective bounded timing/posture.
+- [motion_recipes](motion_recipes.md) — Load recorded compact regional moves in trusted library and existing player, blend body regions selectively with procedural fallback.
+- [motion_primitives](motion_primitives.md) — Retrieve normalized scalar phase-feature motifs and search authored guarded transitions.
+- [visibility_map](visibility_map.md) — Conservatively skip camera-frustum invisible submissions and exact reusable rigid-local opaque depth maps with validity checks.
+- [native](native.md) — Internal original native raster interface; reuse loaded renderer as appropriate.
+- [soft_raster](soft_raster.md) — Software fallback for drawing/texture without compiled backend.
+- [construction_reuse](construction_reuse.md) — Cache immutable local meshes by complete geometry keys, independently vary proper transform and uniform material color, share buffer/accessor payloads in normal static GLB.

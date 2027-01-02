@@ -1,0 +1,802 @@
+{
+  "status": "experimental; not promoted",
+  "skill_version": "CPU3D Hybrid v2.7",
+  "validation": "Source inventory, selected callable existence, signatures and guide paths verified statically; no runtime/suitability certification.",
+  "tasks": {
+    "Build a vehicle or machine": [
+      "construction_plan",
+      "parts",
+      "hard_surface_kit",
+      "fastcut",
+      "carve",
+      "multi_camera"
+    ],
+    "Build a human or animal": [
+      "construction_plan",
+      "loft",
+      "ring_fit",
+      "character_refine",
+      "face_kit",
+      "skin_join",
+      "multi_camera"
+    ],
+    "Clothes intersect the body": [
+      "cover",
+      "garment_drape",
+      "fit_points",
+      "multi_camera",
+      "inspect_views"
+    ],
+    "Part is floating, misaligned or detached": [
+      "finish",
+      "orientation",
+      "scene_assembly",
+      "multi_camera"
+    ],
+    "Match supplied photo/drawing": [
+      "photo_check",
+      "fit_points",
+      "reference_fit",
+      "multi_camera",
+      "lettering"
+    ],
+    "Markings or detailed surface color": [
+      "lettering",
+      "textured",
+      "uv_local",
+      "texture_multiview",
+      "preview_uv"
+    ],
+    "Walk around irregular furniture": [
+      "scene_assembly",
+      "floor_map",
+      "contact_steps",
+      "motion_math",
+      "motion_adaptive",
+      "motion_rig"
+    ],
+    "Pick up or release a cup": [
+      "scene_assembly",
+      "motion_math",
+      "motion_recipes",
+      "motion_puppeteer",
+      "motion_adaptive"
+    ],
+    "Many actors inside a moving set": [
+      "scene_assembly",
+      "floor_map",
+      "contact_steps",
+      "motion_recipes",
+      "motion_primitives",
+      "motion_adaptive",
+      "visibility_map"
+    ],
+    "Inspect an interior or hidden contact": [
+      "inspect_views",
+      "multi_camera",
+      "preview"
+    ],
+    "Repair only affected geometry": [
+      "construction_plan",
+      "motion_adaptive",
+      "orientation",
+      "multi_camera"
+    ],
+    "Deliver real editable model and video": [
+      "parts",
+      "textured",
+      "finish",
+      "preview",
+      "multi_camera",
+      "portable"
+    ]
+  },
+  "tools": [
+    {
+      "module": "portable",
+      "stage": "Setup",
+      "role": "operator",
+      "use_when": "Check optional dependencies and rendering availability",
+      "source": "scripts/stable/portable.py",
+      "entrypoints": [
+        "main()",
+        "video(path, frames, size, rate)"
+      ],
+      "outputs": "Environment report; MP4/GIF",
+      "limits_and_fallback": "NumPy/SciPy/Pillow required; compiler optional; fallback GIF and simpler geometry when appropriate",
+      "guide": "references/production-patterns.md",
+      "cli_example": "python scripts/stable/portable.py"
+    },
+    {
+      "module": "construction_plan",
+      "stage": "Planning",
+      "role": "optional",
+      "use_when": "Record named parts and meaningful visual questions; scope repairs to affected fit dependencies",
+      "source": "scripts/stable/construction_plan.py",
+      "entrypoints": [
+        "ConstructionPlan.signatures(self, mode='scoped')",
+        "ConstructionPlan.changes(self, previous, mode='scoped')",
+        "ConstructionPlan.sidecar(self, frames=None)",
+        "SignatureGraph.key(self, id)"
+      ],
+      "outputs": "Exact keys, change/pose/keep information, sidecar",
+      "limits_and_fallback": "Complete exact inputs; whole-key fallback; no automatic geometry, physical fit or clearance",
+      "guide": "references/construction-planning.md",
+      "cli_example": null
+    },
+    {
+      "module": "orientation",
+      "stage": "Planning",
+      "role": "optional",
+      "use_when": "Align parts from known origin/front/up anchors",
+      "source": "scripts/stable/orientation.py",
+      "entrypoints": [
+        "frame(origin, front=(0, 0, 1), up=(0, 1, 0), span=0.12)",
+        "rigid_transform(source, target)",
+        "transform_points(points, r, t)"
+      ],
+      "outputs": "Rigid transform and transformed points",
+      "limits_and_fallback": "Noncollinear anchors; preserve handedness; simple known transform if adequate",
+      "guide": "references/three-point-orientation.md",
+      "cli_example": null
+    },
+    {
+      "module": "parts",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Build named discrete meshes, mechanical parts and assemblies",
+      "source": "scripts/stable/parts.py",
+      "entrypoints": [
+        "grp(name)",
+        "add(p, f, c, cat='part', flat=False)",
+        "ellipsoid(cen, r, c, cat='organic', N=28, M=18, rot=None, jitter=0, colorfun=None, flat=False, seed=1)",
+        "rod(a, b, r, c, cat='branch', N=10)",
+        "export(path, glossy_modules=())"
+      ],
+      "outputs": "Vertex-color geometry and GLB",
+      "limits_and_fallback": "Z-up authorship, one export conversion; no global remeshing",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null
+    },
+    {
+      "module": "loft",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Build continuous tapered/organic forms, hulls or necks",
+      "source": "scripts/stable/loft.py",
+      "entrypoints": [
+        "Profile(self, z, center, radius)",
+        "Sweep.skin(self, rows=64, angles=32, ripple=0)",
+        "build_loft(profile, rows=48, n=48)"
+      ],
+      "outputs": "Section or sweep mesh",
+      "limits_and_fallback": "Single star-shaped profile; split branches; local carving for concavity",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null
+    },
+    {
+      "module": "fastcut",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Make planar through-holes, panels, recesses and repeated profiles",
+      "source": "scripts/stable/fastcut.py",
+      "entrypoints": [
+        "row_shell(z, widths, field, nx)",
+        "layered_profiles(outer, cut_layers, bottom, top)"
+      ],
+      "outputs": "2.5D mesh",
+      "limits_and_fallback": "Layered profiles need GEOS >=3.10; row shells or parts/carve otherwise; not arbitrary 3D CSG",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null
+    },
+    {
+      "module": "carve",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Make genuinely complex local sockets or organic transitions",
+      "source": "scripts/stable/carve.py",
+      "entrypoints": [
+        "grid(bounds, step)",
+        "carve(stock, cutters, axes, smooth=0.52)",
+        "smooth_union(a, b, k)"
+      ],
+      "outputs": "Local SDF mesh",
+      "limits_and_fallback": "VTK; positive-inside padded bounded stock; no whole-model carving by default",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null
+    },
+    {
+      "module": "hard_surface_kit",
+      "stage": "Geometry",
+      "role": "optional",
+      "use_when": "Reuse parameterized wheels, rings, boxes, and crisp profiles",
+      "source": "scripts/stable/hard_surface_kit.py",
+      "entrypoints": [
+        "wheel_template(radius, width, segments=44, lugs=28, lug_count=6, colors=None)",
+        "place_template(template, name, center=(0, 0, 0), rot=None)",
+        "add_box(center, size, color, cat='box', rot=None, bevel=0.0)",
+        "add_prism(outer, low, high, color, plane='xz', cuts=(), cat='panel', bevel=0.0)",
+        "padded_grid(stock_bounds, step, border_voxels=3)"
+      ],
+      "outputs": "Reusable local meshes or named parts",
+      "limits_and_fallback": "Existing four constructors underneath; use simplest sufficient method",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": null
+    },
+    {
+      "module": "ring_fit",
+      "stage": "Geometry",
+      "role": "optional",
+      "use_when": "Register front/profile/oblique silhouette sections",
+      "source": "scripts/stable/ring_fit.py",
+      "entrypoints": [
+        "Rings(self, rows, z, front_exp, back_exp)",
+        "Rings.profile(self, nstations=81, n=180)",
+        "fit(rows, observations, *, base=2.18, soft=True, regularization=0.02, control_supports=None)"
+      ],
+      "outputs": "Local ring observations and loft profiles",
+      "limits_and_fallback": "Require registered camera/axis; reject contradictory evidence; simple loft fallback",
+      "guide": "references/multi-view-rings.md",
+      "cli_example": null
+    },
+    {
+      "module": "character_refine",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Refine palm, digit-root, face relief and wrist",
+      "source": "scripts/stable/character_refine.py",
+      "entrypoints": [
+        "front_relief(theta, z, features)",
+        "digit_root_union(palm, digits, xyz)",
+        "wrist_roll(points, angle_deg)",
+        "feathered_face(rgb, mask, x, y, base, angular_weight=1.0, shade_correction=0.0, feather_px=16.0, blur_px=15.0)"
+      ],
+      "outputs": "Local shape, field or face surface refinement",
+      "limits_and_fallback": "Inspect seams and anatomy; no auto-rigging",
+      "guide": "references/character-anatomy-and-drape.md",
+      "cli_example": null
+    },
+    {
+      "module": "face_kit",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Build parameterized stock face and facial features",
+      "source": "scripts/stable/face_kit.py",
+      "entrypoints": [
+        "build(F, look, T=None, scale=0.12, at=(0, 0, 0), name='')",
+        "Face(s, **k)",
+        "ear(F, g)",
+        "eye_picture(iris, size, pupil, n=768, white=(248, 246, 240))"
+      ],
+      "outputs": "Head/feature geometry and texture resources",
+      "limits_and_fallback": "Stock topology; local sculpt/donor fallback",
+      "guide": "references/face-hybrid.md",
+      "cli_example": null
+    },
+    {
+      "module": "hair_locks",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Create broad hair volume, locks and woven braids",
+      "source": "scripts/stable/hair_locks.py",
+      "entrypoints": [
+        "HairVolume(self, rows, power=2.25)",
+        "lock(volume, points, width, profile=(0.4, 0.7, 0.9, 1, 1, 1, 0.9, 0.7, 0.3), depth=0.55, lift=0.0, flat_start=0.3, ridges=5, ridge=0.05, out=None, sides=48, step=0.0022, texture_length=0.12)",
+        "braid(centre, half_width, spacing=1.0, side=(1, 0, 0), phase=0.6, ridges=5, ridge=0.05, sides=48, step=0.0016, texture_length=0.12)",
+        "filling(pieces, scalp, keep, bounds, step=0.0024, join=0.008)",
+        "gaps(volume, pieces, keep, reach=0.007, count=6000)"
+      ],
+      "outputs": "Hair meshes and surface resources",
+      "limits_and_fallback": "Filling needs VTK; no strand simulation",
+      "guide": "references/hair-and-braids.md",
+      "cli_example": null
+    },
+    {
+      "module": "garment_drape",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Drape supported garment panels over shoulders or waist",
+      "source": "scripts/stable/garment_drape.py",
+      "entrypoints": [
+        "RadialSupport(self, vertices, faces, center=(0, 0))",
+        "build_drape(support, theta, z, minimum_radius, clearance=0.01, thickness=0.0015, inward_relax=0.006, fold_amplitude=0.006, fold_count=12, smoothing=(1.2, 1.6), passes=5)",
+        "check_drape(support, inner)"
+      ],
+      "outputs": "Garment panels and diagnostic information",
+      "limits_and_fallback": "VTK; geometric supported drape, not cloth dynamics; inspect carrier",
+      "guide": "references/character-anatomy-and-drape.md",
+      "cli_example": null
+    },
+    {
+      "module": "skin_join",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Blend selected overlapping closed parts into continuous skin",
+      "source": "scripts/stable/skin_join.py",
+      "entrypoints": [
+        "join(pieces, blend=0.006, step=None, triangles=60000)",
+        "join_group(name, color, blend=0.006, step=None, triangles=60000, *, source_path)"
+      ],
+      "outputs": "Joined mesh and optionally preserved source",
+      "limits_and_fallback": "VTK; preserve source before UV, keep parts separate if not needed",
+      "guide": "references/skin-join.md",
+      "cli_example": null
+    },
+    {
+      "module": "cover",
+      "stage": "Fitting",
+      "role": "optional",
+      "use_when": "Fit thick armor, clothes, padding or cloth over carrier",
+      "source": "scripts/stable/cover.py",
+      "entrypoints": [
+        "Carrier(s, meshes, step=0.002, band=0.03, box=None, pad=None)",
+        "Carrier.cover(s, where, gap=0.001, thick=0.003, bridge=0.0, edge=None, round=0.5, triangles=None, smooth=0.8)",
+        "Carrier.add(s, *meshes)",
+        "drop(carrier, sheet, pinned=None, thick=0.004, steps=260, floor=0.0, rub=0.6, stiff=0.25, settle=3, film=None, small=8)",
+        "pokes(inner, outer, base=None, limit=0.0005, look=0.03)"
+      ],
+      "outputs": "Cover meshes, dropped cloth, poke checks",
+      "limits_and_fallback": "Validated closed carriers, VTK; inspect actual clearance; use loft when adequate",
+      "guide": "references/cover-and-landmarks.md",
+      "cli_example": null
+    },
+    {
+      "module": "fit_points",
+      "stage": "Fitting",
+      "role": "optional",
+      "use_when": "Fit authored settings to corresponding visible named landmarks",
+      "source": "scripts/stable/fit_points.py",
+      "entrypoints": [
+        "View(s, name, size, pixels, yaw=0.0, pitch=5.0, yaw_free=25.0, flat=False, weight=1.0, pitch_free=12.0)",
+        "fit(points, start, limits, views, fixed=None, loose=0.35, tolerance=2.0, tries=5, seed=1, focal=1.6, extra=None)",
+        "project(c, P, size, flat=False)",
+        "Result.report(s)"
+      ],
+      "outputs": "Fitted settings and residual/camera information",
+      "limits_and_fallback": "Reserved points, locked camera, known/assumed scale; no metric reconstruction; lift/bend/fit_slow experimental",
+      "guide": "references/cover-and-landmarks.md",
+      "cli_example": null
+    },
+    {
+      "module": "lettering",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Add genuine lettering from photo box, wrapped or engraved",
+      "source": "scripts/stable/lettering.py",
+      "entrypoints": [
+        "from_photo(text, box, camera, surface, side, fallback=None, **k)",
+        "add_text(text, color, **k)",
+        "add_engraved(text, color, fill=None, *, panel_width, panel_height, thickness, cut, **k)",
+        "label_image(text, width, height, color, background, pixels_per_unit=600, margin=0.08, border=0.0, **k)"
+      ],
+      "outputs": "Text mesh or texture label",
+      "limits_and_fallback": "Read actual text; never invent unreadable characters",
+      "guide": "references/lettering.md",
+      "cli_example": null
+    },
+    {
+      "module": "finish",
+      "stage": "Appearance/QC",
+      "role": "optional",
+      "use_when": "Assign materials, bevel edges or identify floating parts",
+      "source": "scripts/stable/finish.py",
+      "entrypoints": [
+        "apply(path, materials=None, cats=None, sizes=None)",
+        "export(path, materials=None, textured=None)",
+        "loose(path, ignore=(), cells=260, smallest=0.01, anchor='ground')"
+      ],
+      "outputs": "Finished GLB and advisory gap checks",
+      "limits_and_fallback": "Inspect intentional overlap; no global watertightness guarantee",
+      "guide": "references/finishing.md",
+      "cli_example": "python scripts/stable/finish.py model.glb --out look"
+    },
+    {
+      "module": "textured",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Combine embedded UV texture charts with named colored parts",
+      "source": "scripts/stable/textured.py",
+      "entrypoints": [
+        "Textured.image(s, key, picture, wrap='repeat')",
+        "Textured.add(s, name, p, f, uv, image, n=None, rough=0.8, metal=0.0, tint=(255, 255, 255))",
+        "Textured.export(s, path, groups=None)",
+        "uv_report(p, f, uv, pixels, repeat=True)"
+      ],
+      "outputs": "Embedded-texture GLB",
+      "limits_and_fallback": "Unique clamp charts for labels; repeat only as intended",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": null
+    },
+    {
+      "module": "uv_local",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Warp a local texture chart with compatible landmarks",
+      "source": "scripts/stable/uv_local.py",
+      "entrypoints": [
+        "warp_map(U, V, uv, xy)",
+        "texture_chart(rgb, uv, xy, mask, base, width=640, height=640, feather=18)"
+      ],
+      "outputs": "Local texture chart",
+      "limits_and_fallback": "Visible corresponding landmarks; no global unwrap",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": null
+    },
+    {
+      "module": "texture_multiview",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Project reference views onto existing unique static UV charts",
+      "source": "scripts/stable/texture_multiview.py",
+      "entrypoints": [
+        "run(model, plan, output, landmarks=False)",
+        "choose_registration(control, target, size)"
+      ],
+      "outputs": "Textured GLB and projection diagnostics",
+      "limits_and_fallback": "Mask visibility; direct projection first; keep source; no geometry edits",
+      "guide": "references/multi-view-texture.md",
+      "cli_example": "python scripts/stable/texture_multiview.py model.glb plan.json --out projected.glb"
+    },
+    {
+      "module": "photo_check",
+      "stage": "Inspection",
+      "role": "conditional required",
+      "use_when": "Match size, photo and exact markings on non-character object build",
+      "source": "scripts/stable/photo_check.py",
+      "entrypoints": [
+        "main()",
+        "run(model, photo, plan_path, out, final=False)"
+      ],
+      "outputs": "Plan, contact sheet, SIZE/PHOTO/TEXT checks",
+      "limits_and_fallback": "Before geometry, rough and final checks per skill; character diagnostic optional; inspect sheet",
+      "guide": "references/photo-check.md",
+      "cli_example": "python scripts/stable/photo_check.py --start photo.png --out check"
+    },
+    {
+      "module": "reference_fit",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Overlay actual GLB on locked drawing/photo camera",
+      "source": "scripts/stable/reference_fit.py",
+      "entrypoints": [
+        "solve_camera(model_points, pixels, size, center, extent, principal=None, focal_px=None, yaw=None, weights=None, tolerance=4.0)",
+        "fit_overlay(source, image, config, out, mask_path=None)",
+        "Perspective.record(self)"
+      ],
+      "outputs": "Overlay and camera record",
+      "limits_and_fallback": "No metric certification; lock camera and inspect image",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": "python scripts/stable/reference_fit.py model.glb master.png camera.json --out fit"
+    },
+    {
+      "module": "preview",
+      "stage": "Inspection",
+      "role": "core",
+      "use_when": "Render actual GLB stills and orbit with CPU raster",
+      "source": "scripts/stable/preview.py",
+      "entrypoints": [
+        "main()",
+        "read_glb(src)"
+      ],
+      "outputs": "Stills and video",
+      "limits_and_fallback": "Default vertex-color raster; NumPy fallback; not full PBR",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": "python scripts/stable/preview.py model.glb --out preview --frames 72"
+    },
+    {
+      "module": "multi_camera",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect multiple orthographic views, clay and closeups from one load",
+      "source": "scripts/stable/multi_camera.py",
+      "entrypoints": [
+        "Camera.draw(self, yaw, pitch, scale, center=None, size=(960, 640), mode='shaded', pixel_origin=None)",
+        "Camera.stats(self)",
+        "contact_sheet(images, title='Studio CPU inspection', tile=(420, 280), cols=3)"
+      ],
+      "outputs": "Named views and contact sheet",
+      "limits_and_fallback": "For perspective/interiors, use inspect_views if available",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": "python scripts/stable/multi_camera.py model.glb --out inspect"
+    },
+    {
+      "module": "inspect_views",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect actual GLB from interior, perspective or arbitrary camera",
+      "source": "scripts/stable/inspect_views.py",
+      "entrypoints": [
+        "main()",
+        "whole_view(lo, hi, side, aspect, fov=35, fill=1.1)",
+        "rooms(parts, eye)"
+      ],
+      "outputs": "Views and visibility diagnostics",
+      "limits_and_fallback": "Optional separate CPU3D Python engine; use multi_camera/preview otherwise",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": "python scripts/stable/inspect_views.py model.glb --out inspect_free --checks character --engine /path/to/cpu3d-phyon"
+    },
+    {
+      "module": "preview_uv",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect embedded texture detail per pixel",
+      "source": "scripts/stable/preview_uv.py",
+      "entrypoints": [
+        "main()",
+        "Scene.draw(s, yaw, pitch, w, h, mode='shaded', ss=2, zoom=1.0, focus=(0, 0, 0))"
+      ],
+      "outputs": "Per-pixel previews",
+      "limits_and_fallback": "Label alternate renderer; NumPy fallback",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": "python scripts/stable/preview_uv.py model.glb --out preview --frames 72"
+    },
+    {
+      "module": "scene_assembly",
+      "stage": "Scene planning",
+      "role": "optional",
+      "use_when": "Place named objects; plan flat routes and align contact/support",
+      "source": "scripts/stable/scene_assembly.py",
+      "entrypoints": [
+        "BoxIndex.place_near(self, name, local_box, preferred, domain, step=0.1, maxring=10, method='hash', exclude=())",
+        "FootprintRouter.plan(self, start, goal, radius=0.3, step=0.12, method='hash', sample=0.045, max_nodes=50000)",
+        "attached_translation(parent_R, parent_t, parent_anchor, child_R, child_anchor)",
+        "support_translation(vertices, R, xy, height)"
+      ],
+      "outputs": "Placement, static route and contact translation",
+      "limits_and_fallback": "Named proxies, broad phase/2D; no dynamic physics",
+      "guide": "references/scene-assembly.md",
+      "cli_example": null
+    },
+    {
+      "module": "floor_map",
+      "stage": "Scene planning",
+      "role": "optional",
+      "use_when": "Plan repeated routes around complex static meshes",
+      "source": "scripts/stable/floor_map.py",
+      "entrypoints": [
+        "FloorMap(self, meshes, bounds, cell=0.05, low=0.1, high=1.75, fast=True)",
+        "FloorMap.route(self, start, goal, *, radius=0.29, step=0.14, sample=0.035, corner=0.08, snap_goal=False, max_nodes=16000)",
+        "FloorMap.save(self, path)",
+        "FloorMap.load(cls, path, expected_signature, fast=True)"
+      ],
+      "outputs": "Reusable flat floor map and route",
+      "limits_and_fallback": "One flat floor; stale signature rejection; simple router when sufficient",
+      "guide": "references/floor-maps.md",
+      "cli_example": null
+    },
+    {
+      "module": "contact_steps",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Schedule finite human or quadruped foot/paw anchors",
+      "source": "scripts/stable/contact_steps.py",
+      "entrypoints": [
+        "Steps(self, arc, a, b, off, cycle, phases, swing, lift)",
+        "Steps.anchor(self, s, i)",
+        "Steps.state(self, s, i)"
+      ],
+      "outputs": "Contact targets and phase state",
+      "limits_and_fallback": "Prechecked flat route, rig-specific offset; no dynamic balance/gallop",
+      "guide": "references/directed-studio.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_adaptive",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Reuse exact components; bound reach or prepare routes",
+      "source": "scripts/stable/motion_adaptive.py",
+      "entrypoints": [
+        "ComponentCache.evaluate(self, name, dependencies, compute, counts=None, counter=None)",
+        "dependency_key(*values)",
+        "check_reach(root, target, l1, l2, flex_max=math.pi, reserve=0.0, tol=1e-09)",
+        "prepare_route(router, start, goal, stage=None, *, radius=0.57, clearance=None, step=0.1, sample=0.025, corner=0.24, start_heading=None, end_heading=None, max_nodes=50000)"
+      ],
+      "outputs": "Cache, reach diagnostics and route samples",
+      "limits_and_fallback": "Full exact keys; reevaluate planted limb if parent moves; no collision certificate",
+      "guide": "references/adaptive-motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_math",
+      "stage": "Motion",
+      "role": "operator helper",
+      "use_when": "Analytic two-bone IK and mesh normal calculation",
+      "source": "scripts/stable/motion_math.py",
+      "entrypoints": [
+        "solve2(o, t, l1, l2, pole, state=None, dt=1 / 30, flex_max=np.pi)",
+        "limb_pose(root, target, l1, l2, pole)",
+        "normals(p, f)"
+      ],
+      "outputs": "Joint/end/bend state diagnostics and mesh arrays",
+      "limits_and_fallback": "Authored pole, appropriate joint limits and contacts; no arbitrary loops",
+      "guide": "references/motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_frames",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Evaluate authored weighted local frame deformation",
+      "source": "scripts/stable/motion_frames.py",
+      "entrypoints": [
+        "Kernel.frame(self, name)",
+        "Kernel.compile(self)",
+        "Kernel.set(self, name, R, t)",
+        "Kernel.pose(self, T=None)"
+      ],
+      "outputs": "Posed vertex buffers",
+      "limits_and_fallback": "Bind compensation; weights nonnegative sum to one; not imported-mesh auto-rig",
+      "guide": "references/motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_rig",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Load/evaluate authored procedural rig for existing player",
+      "source": "scripts/stable/motion_rig.py",
+      "entrypoints": [
+        "Rig(self, d, L=DefaultMath)",
+        "Rig.pose(self, act, t)",
+        "load(path, L=DefaultMath)"
+      ],
+      "outputs": "Named posed geometry and diagnostics",
+      "limits_and_fallback": "Authored rig JSON; no generic imported GLB auto-rig",
+      "guide": "references/motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_rings",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Controlled ring pose, exact structured normals, rigid rolling",
+      "source": "scripts/stable/motion_rings.py",
+      "entrypoints": [
+        "ControlledLimb.pose(self, root, target, pole, adaptive=False)",
+        "RingNormals(self, nr, na, faces, loft=M.loft, slow=M.normals)",
+        "support_roll(points, angles)"
+      ],
+      "outputs": "Ring poses/normals or rolling transforms",
+      "limits_and_fallback": "Known topology; generic normals fallback; deep bend can intersect; no force simulation",
+      "guide": "references/motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_follow",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Sparse cape/scarf secondary motion and replay",
+      "source": "scripts/stable/motion_follow.py",
+      "entrypoints": [
+        "ClothFollower.step(self, g)",
+        "compile_trace(trace, ranks=(2, 4, 6, 8, 10, 12, 16, 24, 32, 64, 120), rms_mm=1.0, max_mm=3.0)"
+      ],
+      "outputs": "Follower state or prepared trace",
+      "limits_and_fallback": "Authored 24fps protocol; not cloth dynamics",
+      "guide": "references/motion.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_puppeteer",
+      "stage": "Acting",
+      "role": "optional",
+      "use_when": "Apply focus, breath, motivated stillness and bounded effort",
+      "source": "scripts/stable/motion_puppeteer.py",
+      "entrypoints": [
+        "target_angles(eye, target, torso_R, yaw_deg=55.0, up_deg=13.0, down_deg=30.0)",
+        "breath_cycle(t, period, phase=0.0)",
+        "posture_window(t, times)",
+        "effort_progress(u, power=1.0)"
+      ],
+      "outputs": "Local angle, breath, effort cues",
+      "limits_and_fallback": "B normal; C selective; preserve anchors and original player",
+      "guide": "references/digital-puppeteer.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_recipes",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Use trusted compact regional recordings with original player",
+      "source": "scripts/stable/motion_recipes.py",
+      "entrypoints": [
+        "load(path=DATA / 'regional-recipes.bin')",
+        "names(lib)",
+        "sample(lib, clip, part, t)",
+        "play(lib, name, t)",
+        "recorded(lib, name, t)"
+      ],
+      "outputs": "Recorded regional features and player ingredients",
+      "limits_and_fallback": "Bundled trusted data; attribution; procedural fallback for bad region",
+      "guide": "references/directed-studio.md",
+      "cli_example": null
+    },
+    {
+      "module": "motion_primitives",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Use shared phase features and selective residual guidance",
+      "source": "scripts/stable/motion_primitives.py",
+      "entrypoints": [
+        "load(mode='B')",
+        "sample(tracks, name, phase)",
+        "graph_path(a, b, flags, graph=GRAPH)"
+      ],
+      "outputs": "Normalized feature curves and graph path",
+      "limits_and_fallback": "Not full world poses; retain contacts and existing player",
+      "guide": "references/directed-studio.md",
+      "cli_example": null
+    },
+    {
+      "module": "visibility_map",
+      "stage": "Rendering",
+      "role": "optional",
+      "use_when": "Conservatively filter geometry submission to camera and cache opaque depth",
+      "source": "scripts/stable/visibility_map.py",
+      "entrypoints": [
+        "Camera.may_see(self, b, R=_ID, t=_ZERO)",
+        "VisibilityMap.build(cls, camera, vertices, faces, *, visibility_state, raster=None)",
+        "VisibilityMap.valid_for(self, camera, current_key)",
+        "submission(camera, b, R=_ID, t=_ZERO, *, visibility=None, current_key=None, direct_opaque=False)"
+      ],
+      "outputs": "Submission decisions and optional map",
+      "limits_and_fallback": "Fail open; matching rigid camera/geometry; preserve complete world and contacts",
+      "guide": "references/virtual-film-set.md",
+      "cli_example": null
+    },
+    {
+      "module": "native",
+      "stage": "Rendering",
+      "role": "backend",
+      "use_when": "Original CPU raster wrapper",
+      "source": "scripts/stable/native.py",
+      "entrypoints": [
+        "Raster(self)"
+      ],
+      "outputs": "Raster image buffers",
+      "limits_and_fallback": "Not authoring tool; prefer preview or multi_camera",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": null
+    },
+    {
+      "module": "soft_raster",
+      "stage": "Rendering",
+      "role": "backend",
+      "use_when": "Drawing fallback without compiler",
+      "source": "scripts/stable/soft_raster.py",
+      "entrypoints": [
+        "draw(q, f, shape, colors=None)",
+        "Textures.draw(s, q, f, shape, tint, uv, tex, light, back)"
+      ],
+      "outputs": "Raster image buffers",
+      "limits_and_fallback": "Internal; prefer preview or preview_uv",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": null
+    }
+  ],
+  "smoke_tests": [
+    "scripts/stable/smoke.py",
+    "scripts/stable/smoke_adaptive_motion.py",
+    "scripts/stable/smoke_construction_plan.py",
+    "scripts/stable/smoke_cover_landmarks.py",
+    "scripts/stable/smoke_directed_studio.py",
+    "scripts/stable/smoke_finish.py",
+    "scripts/stable/smoke_floor_map.py",
+    "scripts/stable/smoke_four_methods.py",
+    "scripts/stable/smoke_hard_surface.py",
+    "scripts/stable/smoke_lettering.py",
+    "scripts/stable/smoke_motion.py",
+    "scripts/stable/smoke_photo_check.py",
+    "scripts/stable/smoke_puppeteer.py",
+    "scripts/stable/smoke_scene_assembly.py",
+    "scripts/stable/smoke_skin_join.py",
+    "scripts/stable/smoke_texture_multiview.py",
+    "scripts/stable/smoke_visibility_map.py"
+  ],
+  "cpp_backend_sources": [
+    "scripts/stable/raster.cpp",
+    "scripts/stable/raster_uv.cpp",
+    "scripts/stable/texture_atlas.cpp"
+  ]
+}

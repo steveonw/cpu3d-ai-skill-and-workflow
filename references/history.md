@@ -102,3 +102,17 @@ Claude supplied an optional original triangle-derived floor mapper in the People
 ## January 2, 2027 — v2.8 graph reuse lock
 
 Consolidated the marketplace and cross-model linkage experiments into optional immutable project-local template reuse and independent instance repair. The original plan, exact fit scopes and four geometry constructors remain unchanged. Validation replayed 100 NPCs / 5,399 named mesh instances (18 templates), and the 236-component robot/wagon/windmill portfolio. A fresh railway-platform scene demonstrated shared posts, independent lamp variation and actual-export parity. Eighteen smoke checks passed. Keep model quality first; the tool atlas is a separate next review. Arbitrary nested assemblies, persistent universal asset library and renderer-level instancing remain research, not production functionality.
+
+
+## January 2, 2027 — v2.9 optional Tool Atlas lock
+
+The director approved a gentle invitation to peek in the toolbox when unsure,
+not a prescribed construction sequence. The capability-first Atlas describes
+43 existing modules, 188 selected source-verified signatures and 26 discovery
+routes, with individual cards, four executable examples and a release-time
+drift check. It preserves creative transfer and all v2.8 modeling, planning,
+reuse, renderer and player implementations. Independent timer and fan A/B
+trials yielded usable outputs in both conditions; the corrected Atlas helped
+tool discovery but did not prove a universal time, visual-quality or CPU
+advantage. Maintain the Atlas with source review. Asset shelving is the next
+separate experiment, not part of this release.

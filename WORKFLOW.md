@@ -1,4 +1,6 @@
-# CPU3D Hybrid v2.8 workflow
+# CPU3D Hybrid v2.9 workflow
+
+**Optional Tool Atlas (v2.9).** Peek in the [toolbox](references/tool-atlas/TOOL_ATLAS.md) if unsure, working on an unfamiliar operation, or considering a new helper. Open only useful individual cards; combine tools freely and skip discovery when the route is clear. Existing skill checks still apply. For maintainers, run `python references/tool-atlas/verify_atlas.py --skill .` before release; [review actual source drift](references/tool-atlas/MAINTENANCE.md).
 
 **Unified modeling plan (v2.7).** Use one living plan for locked master, visual questions and accepted supplementary evidence, named geometry, constructor choice, frames, contacts, actual fitting dependencies and inspection targets. For complex assets use optional construction_plan.py; simple assets need no elaborate graph. Keep intrinsic geometry and rigid placement separate, narrow explicitly understood regional fit relationships only, otherwise fall back to whole components. Inspect actual models, correct missing dependencies and repair only affected geometry. [Guide](references/construction-planning.md) · [release evidence](docs/CPU3D_HYBRID_V2_7.md).
 

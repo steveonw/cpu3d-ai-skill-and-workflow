@@ -1,16 +1,18 @@
-# CPU3D continuation handoff — Hybrid v2.8
+# CPU3D continuation handoff — Hybrid v2.9
 
 ## Current production direction
 
 Model first, film second. Use the existing four geometry constructors and the stable CPU renderer and player. The approved modeling planning layer combines the reference storyboard, named component graph and regional fitting relationships. It is one plan, scaled to the asset's complexity, not three mandatory tools.
 
-Read [the skill](../SKILL.md), [workflow](../WORKFLOW.md), [construction planning guide](../references/construction-planning.md) and [v2.7 release](CPU3D_HYBRID_V2_7.md). Use the prior handoff and release history in Git for earlier decisions. Preserve source credits, the approved motion library and the earlier directed studio and Virtual Film Set capabilities.
+Read [the skill](../SKILL.md), [workflow](../WORKFLOW.md), [construction planning guide](../references/construction-planning.md), [optional Tool Atlas](../references/tool-atlas/TOOL_ATLAS.md), [v2.9 release](CPU3D_HYBRID_V2_9.md) and [v2.7 release](CPU3D_HYBRID_V2_7.md). Use the prior handoff and release history in Git for earlier decisions. Preserve source credits, the approved motion library and the earlier directed studio and Virtual Film Set capabilities.
 
-## January 2, 2027 graph lock and next step
+## January 2, 2027 graph and Tool Atlas locks
 
-Graph first, tool atlas second, shelving research third. The approved v2.8 extension keeps the v2.7 graph and adds optional immutable exact-key local geometry reuse, distinct named instances and project-bound placed-buffer caching. Static untextured RGB GLBs can share mesh/accessor buffers; the original player, renderer and other exports remain unchanged. Read [v2.8 release](CPU3D_HYBRID_V2_8.md) and the planning guide. Marketplace 100 NPCs replay: 18 templates / 5,399 mesh instances, exact shared vs duplicate output. Three-model linkage repair replay: 1/4/1 new templates for length/diameter/local edit. The fresh platform with 276 named mesh instances retained all other geometry on one lamp edit. Eighteen smoke tests passed. The prototype benchmarks are documented by scope, not universal speed claims. The AI still authors relationships and must inspect real fit.
+Graph first, tool atlas second, shelving research third. The first two are now locked. The approved v2.8 extension keeps the v2.7 graph and adds optional immutable exact-key local geometry reuse, distinct named instances and project-bound placed-buffer caching. Static untextured RGB GLBs can share mesh/accessor buffers; the original player, renderer and other exports remain unchanged. Read [v2.8 release](CPU3D_HYBRID_V2_8.md) and the planning guide. Marketplace 100 NPCs replay: 18 templates / 5,399 mesh instances, exact shared vs duplicate output. Three-model linkage repair replay: 1/4/1 new templates for length/diameter/local edit. The fresh platform with 276 named mesh instances retained all other geometry on one lamp edit. Eighteen smoke tests passed. The prototype benchmarks are documented by scope, not universal speed claims. The AI still authors relationships and must inspect real fit.
 
-**Next task:** separately review the experimental tool atlas and its unconventional-use guidance; do not mix atlas changes into this release. Keep nested assembly compiler, permanent universal asset library, renderer-level instancing and animated marketplace research shelved. Continue model-first focus and count practical visual wins, not the number of tools. Preserve the approved prior handoffs and credits. The separate text-to-3d research repository stays read-only.
+**Atlas lock:** the director approved optional capability discovery after workshops, review, timer A/B and corrected fan A/B trials. Take a peek in the toolbox if unsure or considering inventing a helper; skip when the route is clear. 43 modules, 188 selected signatures, 26 routes, individual cards, four examples and source-drift validation. No mandatory reading, server, engine or player change. Both A/B conditions produced usable outputs; mixed timing and differing geometry mean no universal performance claim. Source synchronization is a release-time maintenance step. See [v2.9 release](CPU3D_HYBRID_V2_9.md).
+
+**Next task:** separately explore a bounded asset shelf; do not expand graph or tools merely to create more tools. Keep nested assembly compiler, permanent universal asset library, renderer-level instancing and animated marketplace research shelved. Continue model-first focus, preserve credits and prior handoffs. The separate text-to-3d research repository stays read-only.
 
 ## Build and inspect
 

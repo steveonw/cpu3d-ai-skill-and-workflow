@@ -1,6 +1,6 @@
 interface:
-  display_name: CPU3D Hybrid v2.8
-  short_description: CPU 3D modeling, unified planning and motion
+  display_name: CPU3D Hybrid v2.9
+  short_description: CPU 3D modeling, planning, optional tool atlas and motion
   default_prompt: Use $cpu3d-prompt-to-model-lab to build an editable 3D model from
     a master reference, plan construction and fit relationships, refine geometry and
     materials, and inspect the actual export.

@@ -1,9 +1,9 @@
 ---
 name: cpu3d-prompt-to-model-lab
-description: CPU3D Hybrid v2.8 creates editable 3D models, characters, vehicles and scenes from prompts or master references. Unified visual/construction planning, optional regional fitting and immutable local geometry reuse;  CPU parts-first construction, cross-section lofting and registered rings, FastCut and local SDF carving, targeted research, three-point orientation, named landmarks, camera overlays, local UV/multi-view textures, anatomy repair, hair, garment drape, lettering, finishing and attachment checks. Optional spatial scene assembly, static floor maps, named contacts, CPU analytic IK, controlled-ring deformation, rigid rolling, exact ring normals, adaptive dependency reuse, clip replay, story beats, focus, breath, selective effort, compact recorded regions, phase motifs and directed rehearsal; camera-stage frustum filtering and rigid-local opaque depth reuse. Use for CPU3D, reference-to-model, hybrid modeling, animation and 3D scene/asset requests; legacy lab only for explicit evidence-led reconstruction.
+description: CPU3D Hybrid v2.9 creates editable 3D models, characters, vehicles and scenes from prompts or master references. Unified visual/construction planning, optional regional fitting and immutable local geometry reuse;  CPU parts-first construction, cross-section lofting and registered rings, FastCut and local SDF carving, targeted research, three-point orientation, named landmarks, camera overlays, local UV/multi-view textures, anatomy repair, hair, garment drape, lettering, finishing and attachment checks. Optional spatial scene assembly, static floor maps, named contacts, CPU analytic IK, controlled-ring deformation, rigid rolling, exact ring normals, adaptive dependency reuse, clip replay, story beats, focus, breath, selective effort, compact recorded regions, phase motifs and directed rehearsal; camera-stage frustum filtering and rigid-local opaque depth reuse. Use for CPU3D, reference-to-model, hybrid modeling, animation and 3D scene/asset requests; legacy lab only for explicit evidence-led reconstruction.
 ---
 
-# CPU3D Hybrid v2.8 — stable
+# CPU3D Hybrid v2.9 — stable
 
 **Goal:** visually convincing, usable, editable artistic assets, not proof of measured reconstruction. Preserve all four construction methods, original Studio CPU rasterizer, and all v1.8 character/UV/ring tools. v1.9 hard-surface helpers and camera inspection are optional conveniences, not new modeling engines or acceptance gates. Prefer useful delivery over endless perfection.
 
@@ -18,6 +18,8 @@ Required whenever the job is to match a photo or picture of an object, vehicle, 
 Paste the final SIZE, PHOTO and TEXT lines into the handoff, including any that still say FIX. A FIX does not block delivery once the repair limit is reached; hiding it does. How to fill in the plan: [photo check](references/photo-check.md).
 
 ## Task routes (read only relevant references)
+
+**Take a peek in the toolbox (optional).** If you are unsure which tool fits, facing an unfamiliar operation, or about to invent a new helper, glance at the [Tool Atlas](references/tool-atlas/TOOL_ATLAS.md). Open only relevant cards; consider unconventional combinations, and skip the atlas when the route is already clear.
 
 | Subject | Read and use when relevant |
 |---|---|

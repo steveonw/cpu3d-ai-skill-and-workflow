@@ -1,0 +1,1478 @@
+{
+  "status": "approved optional production documentation",
+  "skill_version": "CPU3D Hybrid v2.9",
+  "usage": "Capability index, not enforced workflow, service, executable schema or exhaustive selection. Existing SKILL.md and reference guides authoritative.",
+  "validation": "Source-path, guide-path, inventory and selected callable signatures checked with AST. Individual operations still need actual task validation.",
+  "routes": [
+    {
+      "need": "Build discrete parts, sweep a tube, make a named assembly",
+      "candidates": [
+        "parts",
+        "hard_surface_kit",
+        "loft"
+      ],
+      "decision": "Use simplest adequate shape; keep editable names and axes."
+    },
+    {
+      "need": "Continuous sections, changing cross section or smoothly rounded edges",
+      "candidates": [
+        "loft",
+        "parts",
+        "hard_surface_kit",
+        "ring_fit"
+      ],
+      "decision": "Use registered rings; distinguish a cheap single chamfer from sampled curved fillets; split branching shapes."
+    },
+    {
+      "need": "Planar profile, real hole, slot or recess",
+      "candidates": [
+        "fastcut",
+        "hard_surface_kit",
+        "lettering"
+      ],
+      "decision": "Choose depth-labelled profiles, not full 3D carving for a planar plate."
+    },
+    {
+      "need": "Curved thin panel or relief on known width",
+      "candidates": [
+        "fastcut",
+        "loft",
+        "cover"
+      ],
+      "decision": "Row shell is valid for single-valued depth; cover if fitting a carrier rather than drawing a panel."
+    },
+    {
+      "need": "Complex local socket/cavity or organic cut",
+      "candidates": [
+        "carve",
+        "loft",
+        "hard_surface_kit"
+      ],
+      "decision": "Bound only relevant stock/cutter; estimate grid cost. Direct geometry first."
+    },
+    {
+      "need": "Known points don't line up / proportions disagree",
+      "candidates": [
+        "fit_points",
+        "reference_fit",
+        "ring_fit",
+        "orientation"
+      ],
+      "decision": "Lock views and correspondence; determine if shape or pose should change."
+    },
+    {
+      "need": "A covering collides, or loose panel needs support",
+      "candidates": [
+        "cover",
+        "garment_drape",
+        "fit_points"
+      ],
+      "decision": "Include complete relevant carrier, inspect gaps and use only where geometry needs it."
+    },
+    {
+      "need": "Closed overlapping pieces need a smooth single outer skin",
+      "candidates": [
+        "skin_join",
+        "carve",
+        "loft"
+      ],
+      "decision": "Preserve exact unjoined source; do not destroy deliberate mechanical seams."
+    },
+    {
+      "need": "Hands, face, hair, garment detail",
+      "candidates": [
+        "character_refine",
+        "face_kit",
+        "hair_locks",
+        "garment_drape",
+        "skin_join"
+      ],
+      "decision": "Choose local helpers, not generic full character reconstruction."
+    },
+    {
+      "need": "Repeat shape but vary transform / material / size",
+      "candidates": [
+        "construction_plan",
+        "construction_reuse",
+        "hard_surface_kit",
+        "motion_adaptive"
+      ],
+      "decision": "Template keys complete; placement independent; share GLB only supported features."
+    },
+    {
+      "need": "Repair one component without rebuilding others",
+      "candidates": [
+        "construction_plan",
+        "construction_reuse",
+        "fit_points",
+        "orientation"
+      ],
+      "decision": "Scoped shape dependencies vs pose relationships; verify untouched outputs."
+    },
+    {
+      "need": "Apply real text, paint, or detail on sparse geometry",
+      "candidates": [
+        "lettering",
+        "textured",
+        "uv_local",
+        "preview_uv",
+        "texture_multiview"
+      ],
+      "decision": "Real glyph geometry is fine for short embossed text; use UV texture for fine paint and its per-pixel renderer."
+    },
+    {
+      "need": "Finish material, transparent cover, find loose parts",
+      "candidates": [
+        "finish",
+        "textured",
+        "preview_uv",
+        "multi_camera"
+      ],
+      "decision": "Inspect actual appearance, geometry and contacts independently."
+    },
+    {
+      "need": "Match specific non-character supplied reference",
+      "candidates": [
+        "photo_check",
+        "reference_fit",
+        "fit_points",
+        "lettering"
+      ],
+      "decision": "Existing conditional required rough/final checks apply."
+    },
+    {
+      "need": "Place/support or align named pivot/contact",
+      "candidates": [
+        "scene_assembly",
+        "orientation",
+        "construction_plan"
+      ],
+      "decision": "Position vs full frame vs separately solved swing; origin/front/up; contact checks."
+    },
+    {
+      "need": "Route over a static surface, under or around obstacles",
+      "candidates": [
+        "floor_map",
+        "scene_assembly",
+        "contact_steps"
+      ],
+      "decision": "Explicit height band, complete envelope, static world. Use simple router if sufficient."
+    },
+    {
+      "need": "Reach target with joint limits, move only what needs to move",
+      "candidates": [
+        "motion_math",
+        "motion_adaptive",
+        "motion_rig",
+        "motion_frames"
+      ],
+      "decision": "Two-bone solve and selected active limbs; verify poles, limits and contacts."
+    },
+    {
+      "need": "Foot/paw contact schedule or motion on a plane inside a moving frame",
+      "candidates": [
+        "contact_steps",
+        "motion_math",
+        "orientation",
+        "motion_adaptive"
+      ],
+      "decision": "Solve in local frame then transform; validate plane and rig."
+    },
+    {
+      "need": "Acting, recorded move, regional blend or procedural alternative",
+      "candidates": [
+        "motion_recipes",
+        "motion_puppeteer",
+        "motion_primitives",
+        "motion_rig"
+      ],
+      "decision": "Use trusted source, old player, contacts; natural stillness default."
+    },
+    {
+      "need": "A secondary swinging/cloth follower or rolling feature",
+      "candidates": [
+        "motion_follow",
+        "motion_rings",
+        "scene_assembly",
+        "orientation",
+        "motion_math"
+      ],
+      "decision": "Choose attachment rotation policy; rolling distance and actual support; not full physics."
+    },
+    {
+      "need": "Same local pose many independent rigid placements; replay",
+      "candidates": [
+        "motion_adaptive",
+        "motion_primitives",
+        "construction_reuse"
+      ],
+      "decision": "Only identical stateless local inputs; do not cache distinct actor state."
+    },
+    {
+      "need": "Measure geometry, silhouette or inspect changed region",
+      "candidates": [
+        "multi_camera",
+        "preview",
+        "reference_fit"
+      ],
+      "decision": "Same projection / neutral shading; inspect rear and below when useful."
+    },
+    {
+      "need": "Interior, under a roof, camera behind prop or attached to moving frame",
+      "candidates": [
+        "inspect_views",
+        "orientation",
+        "scene_assembly",
+        "visibility_map"
+      ],
+      "decision": "Real perspective camera with position/target/up; retain hidden geometry. Optional engine."
+    },
+    {
+      "need": "Texture, fine markings, transparent/material preview",
+      "candidates": [
+        "preview_uv",
+        "finish",
+        "lettering",
+        "textured"
+      ],
+      "decision": "Per-pixel or approximate transparency as required; not a full material renderer."
+    },
+    {
+      "need": "Many camera shots of same scene / moving set",
+      "candidates": [
+        "inspect_views",
+        "visibility_map",
+        "multi_camera",
+        "native"
+      ],
+      "decision": "Use cached prepared static scene where valid, preview for blocking; don't alter world state."
+    },
+    {
+      "need": "Check environment, render, export editable model or video",
+      "candidates": [
+        "portable",
+        "parts",
+        "construction_reuse",
+        "textured",
+        "finish",
+        "preview",
+        "multi_camera"
+      ],
+      "decision": "Pick supported export and renderer; preserve originals and replay where needed."
+    }
+  ],
+  "tools": [
+    {
+      "module": "portable",
+      "stage": "Setup",
+      "role": "operator",
+      "use_when": "Check optional dependencies and rendering availability",
+      "source": "scripts/stable/portable.py",
+      "entrypoints": [
+        "main()",
+        "video(path, frames, size, rate)"
+      ],
+      "outputs": "Environment report; MP4/GIF",
+      "limits_and_fallback": "NumPy/SciPy/Pillow required; compiler optional; fallback GIF and simpler geometry when appropriate",
+      "guide": "references/production-patterns.md",
+      "cli_example": "python scripts/stable/portable.py",
+      "operation": "Check dependencies and choose an existing render/video fallback; stream rendered frames to a video encoder or GIF.",
+      "transfer_ideas": "A synthetic diagnostic or an authored animation can use the same output pipeline.",
+      "practical_note": "Run python scripts/stable/portable.py once. For measured process time when /usr/bin/time is absent, use Bash time -p or Python time.perf_counter/process_time. Keep end-to-end agent time separate from build/export and renderer timings.",
+      "see_also": [
+        "construction_reuse",
+        "finish",
+        "multi_camera",
+        "parts",
+        "preview",
+        "textured"
+      ]
+    },
+    {
+      "module": "construction_plan",
+      "stage": "Planning",
+      "role": "optional",
+      "use_when": "Record named parts and meaningful visual questions; scope repairs to affected fit dependencies",
+      "source": "scripts/stable/construction_plan.py",
+      "entrypoints": [
+        "ConstructionPlan.signatures(self, mode='scoped')",
+        "ConstructionPlan.changes(self, previous, mode='scoped')",
+        "ConstructionPlan.sidecar(self, frames=None)",
+        "SignatureGraph.key(self, id)",
+        "ConstructionPlan.solve(self)",
+        "ConstructionPlan.audit(self, frames, tolerance=0.001)",
+        "ConstructionPlan.descendants(self, ids)"
+      ],
+      "outputs": "Exact keys, change/pose/keep information, sidecar",
+      "limits_and_fallback": "Complete exact inputs; whole-key fallback; no automatic geometry, physical fit or clearance",
+      "guide": "references/construction-planning.md",
+      "cli_example": null,
+      "operation": "Represent named local geometry, visual questions, anchors, world rotations and scoped dependencies. Diff snapshots and isolate shape rebuilds from pose changes.",
+      "transfer_ideas": "A limb mount, bevel plate, sliding cupboard, overhead camera mount, or a carrier layer can be a component; graph relation is not a physics solver. Audit checks declared anchors; independently check the actual mating geometry and pivot against its counterpart, because a wrong declaration can pass audit.",
+      "see_also": [
+        "construction_reuse",
+        "fit_points",
+        "hard_surface_kit",
+        "motion_adaptive",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "orientation",
+      "stage": "Planning",
+      "role": "optional",
+      "use_when": "Align parts from known origin/front/up anchors",
+      "source": "scripts/stable/orientation.py",
+      "entrypoints": [
+        "frame(origin, front=(0, 0, 1), up=(0, 1, 0), span=0.12)",
+        "rigid_transform(source, target)",
+        "transform_points(points, r, t)",
+        "node_transform(r, t)",
+        "author_to_gltf(points)",
+        "gltf_to_author(points)"
+      ],
+      "outputs": "Rigid transform and transformed points",
+      "limits_and_fallback": "Noncollinear anchors; preserve handedness; simple known transform if adequate",
+      "guide": "references/three-point-orientation.md",
+      "cli_example": null,
+      "operation": "Find proper rigid transform between explicit non-collinear O/F/U frames; transform point sets or GLB node transforms; convert axis conventions explicitly.",
+      "transfer_ideas": "Belt pouch, tire belt, tool socket, tilted camera reference, boat fitting. A swinging bag needs a separate rotation policy, not just parent rotation.",
+      "see_also": [
+        "construction_plan",
+        "construction_reuse",
+        "contact_steps",
+        "fit_points",
+        "inspect_views",
+        "motion_adaptive",
+        "motion_follow",
+        "motion_math",
+        "motion_rings",
+        "reference_fit",
+        "ring_fit",
+        "scene_assembly",
+        "visibility_map"
+      ]
+    },
+    {
+      "module": "parts",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Build named discrete meshes, mechanical parts and assemblies",
+      "source": "scripts/stable/parts.py",
+      "entrypoints": [
+        "grp(name)",
+        "add(p, f, c, cat='part', flat=False)",
+        "ellipsoid(cen, r, c, cat='organic', N=28, M=18, rot=None, jitter=0, colorfun=None, flat=False, seed=1)",
+        "rod(a, b, r, c, cat='branch', N=10)",
+        "export(path, glossy_modules=())",
+        "reset()",
+        "tube(pts, radii, c, N=16, steps=6, cat='swept part', aspect=1.0, bark=False, colorfun=None)",
+        "capsule(a, b, r1, r2, c, cat='limb', N=18)",
+        "lathe_rows(rows, N=16)"
+      ],
+      "outputs": "Vertex-color geometry and GLB",
+      "limits_and_fallback": "Z-up authorship, one export conversion; no global remeshing",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null,
+      "operation": "Accumulate named editable meshes, flat or vertex normals, colored pieces, sweep tubes, ellipsoids and rods; export GLB with one axis conversion.",
+      "transfer_ideas": "A rod can be a limb, rivet, wire, branch or camera rail; a capsule can be an organic connector or bumper.",
+      "practical_note": "lathe_rows(rows, N) joins and caps equally sized ordered 3D contours; supply distinct rings with consistent winding, not duplicate rings. Build name groups with grp; add uses author-space metres, Z up/-Y front. tube requires one radius per distinct path point and adds to the current group. For a modest part, use the existing contour and sweep tools instead of inventing a new constructor.",
+      "see_also": [
+        "construction_reuse",
+        "finish",
+        "hard_surface_kit",
+        "loft",
+        "multi_camera",
+        "portable",
+        "preview",
+        "ring_fit",
+        "textured"
+      ]
+    },
+    {
+      "module": "loft",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Build continuous tapered/organic forms, hulls or necks",
+      "source": "scripts/stable/loft.py",
+      "entrypoints": [
+        "Profile(self, z, center, radius)",
+        "Sweep.skin(self, rows=64, angles=32, ripple=0)",
+        "build_loft(profile, rows=48, n=48)",
+        "Profile.rings(self, z, n)",
+        "Profile.sdf_grid(self, axes)",
+        "closed_strip(rows)"
+      ],
+      "outputs": "Section or sweep mesh",
+      "limits_and_fallback": "Single star-shaped profile; split branches; local carving for concavity",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null,
+      "operation": "Interpolate registered radial or elliptical cross sections; generate surfaces or evaluate the same profile as an implicit stock field.",
+      "transfer_ideas": "Hull, neck, casing, eccentric grip, or bounded region to pass to local SDF; split branches and concavity.",
+      "see_also": [
+        "carve",
+        "cover",
+        "fastcut",
+        "hard_surface_kit",
+        "parts",
+        "ring_fit",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "fastcut",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Make planar through-holes, panels, recesses and repeated profiles",
+      "source": "scripts/stable/fastcut.py",
+      "entrypoints": [
+        "row_shell(z, widths, field, nx)",
+        "layered_profiles(outer, cut_layers, bottom, top)",
+        "rectangle(x0, x1, z0, z1)",
+        "circle(x, z, r, n=64)"
+      ],
+      "outputs": "2.5D mesh",
+      "limits_and_fallback": "Layered profiles need GEOS >=3.10; row shells or parts/carve otherwise; not arbitrary 3D CSG",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null,
+      "operation": "Create explicit 2.5D profile stock minus depth-labelled outline regions, or sample a closed curved panel between two single-valued depth functions.",
+      "transfer_ideas": "Barcode cutout, hinge bracket, gate, ornamental relief, armor plate, bent shell using row_shell; not whole 3D Boolean.",
+      "see_also": [
+        "cover",
+        "hard_surface_kit",
+        "lettering",
+        "loft"
+      ]
+    },
+    {
+      "module": "carve",
+      "stage": "Geometry",
+      "role": "core",
+      "use_when": "Make genuinely complex local sockets or organic transitions",
+      "source": "scripts/stable/carve.py",
+      "entrypoints": [
+        "grid(bounds, step)",
+        "carve(stock, cutters, axes, smooth=0.52)",
+        "smooth_union(a, b, k)"
+      ],
+      "outputs": "Local SDF mesh",
+      "limits_and_fallback": "VTK; positive-inside padded bounded stock; no whole-model carving by default",
+      "guide": "references/four-method-construction.md",
+      "cli_example": null,
+      "operation": "Evaluate padded bounded fields and subtract volumetric cutters to extract a local isosurface.",
+      "transfer_ideas": "Mask relief, asymmetric socket, organic grip, model defect that explicitly requires volumetric cut; expensive where fine grids not needed.",
+      "see_also": [
+        "hard_surface_kit",
+        "loft",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "hard_surface_kit",
+      "stage": "Geometry",
+      "role": "optional",
+      "use_when": "Reuse parameterized wheels, rings, boxes, and crisp profiles",
+      "source": "scripts/stable/hard_surface_kit.py",
+      "entrypoints": [
+        "wheel_template(radius, width, segments=44, lugs=28, lug_count=6, colors=None)",
+        "place_template(template, name, center=(0, 0, 0), rot=None)",
+        "add_box(center, size, color, cat='box', rot=None, bevel=0.0)",
+        "add_prism(outer, low, high, color, plane='xz', cuts=(), cat='panel', bevel=0.0)",
+        "padded_grid(stock_bounds, step, border_voxels=3)",
+        "box_geo(center, size, rot=None)",
+        "lathe_geo(profile, center=(0, 0, 0), axis='x', segments=40, closed=False)",
+        "ring_geo(center, normal, major_radius, minor_radius, segments=40, section_segments=12)",
+        "prism_geo(outer, low, high, plane='xz', cuts=())",
+        "section_loft_geo(stations)",
+        "rounded_box_geo(center, size, bevel, rot=None)",
+        "rounded_prism_geo(outer, low, high, bevel, plane='xz', cuts=())",
+        "rotation(axis, angle)",
+        "rounded_rect(cx, cy, width, height, radius, arc_segments=4)"
+      ],
+      "outputs": "Reusable local meshes or named parts",
+      "limits_and_fallback": "Existing four constructors underneath; use simplest sufficient method",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": null,
+      "operation": "Generate parameterized explicit box/bevel, axisymmetric profiles, torus, planar cut prism, angled section hull and template wheels.",
+      "transfer_ideas": "Lathe: lighthouse, lens, lantern or hinge pin; ring: braid guide, decorative cage, wrist trim; prism: trouser buckle, gear plate, model hinge.",
+      "practical_note": "rounded_box_geo is a 44-triangle single-chamfer box, not a sampled round fillet. rounded_prism_geo also uses one bevel band. For a smooth rounded enclosure, combine rounded_rect (full width/height, radius, samples per corner) with parts.lathe_rows and multiple offset sections; see smooth_enclosure.py. lathe_geo profile tuples are (radius, signed axial offset from center), axis string or vector; axis -Y is toward the author-space front. closed=True requires positive radii and no repeated endpoint. prism_geo depth cuts are ([outline1, ...], floor_or_None) entries; None is a through-cut.",
+      "see_also": [
+        "carve",
+        "construction_plan",
+        "construction_reuse",
+        "fastcut",
+        "lettering",
+        "loft",
+        "motion_adaptive",
+        "parts",
+        "ring_fit"
+      ]
+    },
+    {
+      "module": "ring_fit",
+      "stage": "Geometry",
+      "role": "optional",
+      "use_when": "Register front/profile/oblique silhouette sections",
+      "source": "scripts/stable/ring_fit.py",
+      "entrypoints": [
+        "Rings(self, rows, z, front_exp, back_exp)",
+        "Rings.profile(self, nstations=81, n=180)",
+        "fit(rows, observations, *, base=2.18, soft=True, regularization=0.02, control_supports=None)"
+      ],
+      "outputs": "Local ring observations and loft profiles",
+      "limits_and_fallback": "Require registered camera/axis; reject contradictory evidence; simple loft fallback",
+      "guide": "references/multi-view-rings.md",
+      "cli_example": null,
+      "operation": "Register cross-section outline constraints from multiple known axes and compare reserved silhouette views.",
+      "transfer_ideas": "Fit ellipsoid-like machine housing or creature trunk; preserve extent and uncertain oblique measurements.",
+      "see_also": [
+        "fit_points",
+        "hard_surface_kit",
+        "loft",
+        "orientation",
+        "parts",
+        "reference_fit"
+      ]
+    },
+    {
+      "module": "character_refine",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Refine palm, digit-root, face relief and wrist",
+      "source": "scripts/stable/character_refine.py",
+      "entrypoints": [
+        "front_relief(theta, z, features)",
+        "digit_root_union(palm, digits, xyz)",
+        "wrist_roll(points, angle_deg)",
+        "feathered_face(rgb, mask, x, y, base, angular_weight=1.0, shade_correction=0.0, feather_px=16.0, blur_px=15.0)"
+      ],
+      "outputs": "Local shape, field or face surface refinement",
+      "limits_and_fallback": "Inspect seams and anatomy; no auto-rigging",
+      "guide": "references/character-anatomy-and-drape.md",
+      "cli_example": null,
+      "operation": "Local anatomically motivated fields/patches for feature roots, facial relief, hand transition and wrist twist.",
+      "transfer_ideas": "Flexible organic mascot, glove, sleeve transition; inspect contact and protect unaffected geometry.",
+      "see_also": [
+        "face_kit",
+        "garment_drape",
+        "hair_locks",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "face_kit",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Build parameterized stock face and facial features",
+      "source": "scripts/stable/face_kit.py",
+      "entrypoints": [
+        "build(F, look, T=None, scale=0.12, at=(0, 0, 0), name='')",
+        "Face(s, **k)",
+        "ear(F, g)",
+        "eye_picture(iris, size, pupil, n=768, white=(248, 246, 240))"
+      ],
+      "outputs": "Head/feature geometry and texture resources",
+      "limits_and_fallback": "Stock topology; local sculpt/donor fallback",
+      "guide": "references/face-hybrid.md",
+      "cli_example": null,
+      "operation": "Construct parameterized facial feature geometry and corresponding local surface/texture resources.",
+      "transfer_ideas": "Use stock face for stylized human-like automaton if appropriate; don't force stock topology on an unusual creature.",
+      "see_also": [
+        "character_refine",
+        "garment_drape",
+        "hair_locks",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "hair_locks",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Create broad hair volume, locks and woven braids",
+      "source": "scripts/stable/hair_locks.py",
+      "entrypoints": [
+        "HairVolume(self, rows, power=2.25)",
+        "lock(volume, points, width, profile=(0.4, 0.7, 0.9, 1, 1, 1, 0.9, 0.7, 0.3), depth=0.55, lift=0.0, flat_start=0.3, ridges=5, ridge=0.05, out=None, sides=48, step=0.0022, texture_length=0.12)",
+        "braid(centre, half_width, spacing=1.0, side=(1, 0, 0), phase=0.6, ridges=5, ridge=0.05, sides=48, step=0.0016, texture_length=0.12)",
+        "filling(pieces, scalp, keep, bounds, step=0.0024, join=0.008)",
+        "gaps(volume, pieces, keep, reach=0.007, count=6000)"
+      ],
+      "outputs": "Hair meshes and surface resources",
+      "limits_and_fallback": "Filling needs VTK; no strand simulation",
+      "guide": "references/hair-and-braids.md",
+      "cli_example": null,
+      "operation": "Construct strand groups, locks, broad hair volume, braid geometry and optional filler; visually inspect gaps.",
+      "transfer_ideas": "Decorative rope, cloth fringe, fiber bundles if intersection acceptable. Braid may visibly approximate weaving yet strands intersect; not mechanical cable topology.",
+      "see_also": [
+        "character_refine",
+        "face_kit",
+        "garment_drape",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "garment_drape",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Drape supported garment panels over shoulders or waist",
+      "source": "scripts/stable/garment_drape.py",
+      "entrypoints": [
+        "RadialSupport(self, vertices, faces, center=(0, 0))",
+        "build_drape(support, theta, z, minimum_radius, clearance=0.01, thickness=0.0015, inward_relax=0.006, fold_amplitude=0.006, fold_count=12, smoothing=(1.2, 1.6), passes=5)",
+        "check_drape(support, inner)"
+      ],
+      "outputs": "Garment panels and diagnostic information",
+      "limits_and_fallback": "VTK; geometric supported drape, not cloth dynamics; inspect carrier",
+      "guide": "references/character-anatomy-and-drape.md",
+      "cli_example": null,
+      "operation": "Sample supported open cloth-like radial panels over a carrier, respecting radial outline and supported region.",
+      "transfer_ideas": "Loose banner draped over a curved machine, canopy shroud, apron or garment; static supported geometry not cloth dynamics.",
+      "see_also": [
+        "character_refine",
+        "cover",
+        "face_kit",
+        "fit_points",
+        "hair_locks",
+        "skin_join"
+      ]
+    },
+    {
+      "module": "skin_join",
+      "stage": "Character",
+      "role": "optional",
+      "use_when": "Blend selected overlapping closed parts into continuous skin",
+      "source": "scripts/stable/skin_join.py",
+      "entrypoints": [
+        "join(pieces, blend=0.006, step=None, triangles=60000)",
+        "join_group(name, color, blend=0.006, step=None, triangles=60000, *, source_path)"
+      ],
+      "outputs": "Joined mesh and optionally preserved source",
+      "limits_and_fallback": "VTK; preserve source before UV, keep parts separate if not needed",
+      "guide": "references/skin-join.md",
+      "cli_example": null,
+      "operation": "Join selected closed overlapping solids into one smooth outer skin; retain original source arrays.",
+      "transfer_ideas": "Blend a mascot limb root or smooth external manifold junction; not hollow bore/pressure fitting or exact sharp interface.",
+      "see_also": [
+        "carve",
+        "character_refine",
+        "face_kit",
+        "garment_drape",
+        "hair_locks",
+        "loft"
+      ]
+    },
+    {
+      "module": "cover",
+      "stage": "Fitting",
+      "role": "optional",
+      "use_when": "Fit thick armor, clothes, padding or cloth over carrier",
+      "source": "scripts/stable/cover.py",
+      "entrypoints": [
+        "Carrier(s, meshes, step=0.002, band=0.03, box=None, pad=None)",
+        "Carrier.cover(s, where, gap=0.001, thick=0.003, bridge=0.0, edge=None, round=0.5, triangles=None, smooth=0.8)",
+        "Carrier.add(s, *meshes)",
+        "drop(carrier, sheet, pinned=None, thick=0.004, steps=260, floor=0.0, rub=0.6, stiff=0.25, settle=3, film=None, small=8)",
+        "pokes(inner, outer, base=None, limit=0.0005, look=0.03)"
+      ],
+      "outputs": "Cover meshes, dropped cloth, poke checks",
+      "limits_and_fallback": "Validated closed carriers, VTK; inspect actual clearance; use loft when adequate",
+      "guide": "references/cover-and-landmarks.md",
+      "cli_example": null,
+      "operation": "Fit a shell or thick covering to the complete closed carrier assembly; drop a sheet with stated obstacles/anchors; diagnose sampled penetrations.",
+      "transfer_ideas": "Padded tire belt, robot shell, armor, clothing, case liner or supported cloth. Include every relevant protrusion; sampled checks are not global clearance guarantees.",
+      "see_also": [
+        "fastcut",
+        "fit_points",
+        "garment_drape",
+        "loft"
+      ]
+    },
+    {
+      "module": "fit_points",
+      "stage": "Fitting",
+      "role": "optional",
+      "use_when": "Fit authored settings to corresponding visible named landmarks",
+      "source": "scripts/stable/fit_points.py",
+      "entrypoints": [
+        "View(s, name, size, pixels, yaw=0.0, pitch=5.0, yaw_free=25.0, flat=False, weight=1.0, pitch_free=12.0)",
+        "fit(points, start, limits, views, fixed=None, loose=0.35, tolerance=2.0, tries=5, seed=1, focal=1.6, extra=None)",
+        "project(c, P, size, flat=False)",
+        "Result.report(s)",
+        "bend(p, source, target, reach=None, stiff=0.0)",
+        "lift(names, result, views=None, keep=0.02)",
+        "fit_slow(points, start, limits, views, rounds=3, workers=1, step=0.08, **k)"
+      ],
+      "outputs": "Fitted settings and residual/camera information",
+      "limits_and_fallback": "Reserved points, locked camera, known/assumed scale; no metric reconstruction; lift/bend/fit_slow experimental",
+      "guide": "references/cover-and-landmarks.md",
+      "cli_example": null,
+      "operation": "Fit parameter values or local vertex displacements from named correspondence observations. Lock reference frame; reserve checks; protect unaffected region.",
+      "transfer_ideas": "Align sleeve end to socket, match housing profile or mask landmarks. Point error is not whole-surface accuracy; local warp helpers experimental.",
+      "see_also": [
+        "construction_plan",
+        "construction_reuse",
+        "cover",
+        "garment_drape",
+        "lettering",
+        "orientation",
+        "photo_check",
+        "reference_fit",
+        "ring_fit"
+      ]
+    },
+    {
+      "module": "lettering",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Add genuine lettering from photo box, wrapped or engraved",
+      "source": "scripts/stable/lettering.py",
+      "entrypoints": [
+        "from_photo(text, box, camera, surface, side, fallback=None, **k)",
+        "add_text(text, color, **k)",
+        "add_engraved(text, color, fill=None, *, panel_width, panel_height, thickness, cut, **k)",
+        "label_image(text, width, height, color, background, pixels_per_unit=600, margin=0.08, border=0.0, **k)",
+        "text_geo(text, *, height=None, width=None, center=(0, 0, 0), side=None, right=None, up=None, turn=0.0, surface=None, cylinder=None, arc=None, depth=None, note=None, **look)",
+        "quad(width, height, center, offset=0.001, **place)"
+      ],
+      "outputs": "Text mesh or texture label",
+      "limits_and_fallback": "Read actual text; never invent unreadable characters",
+      "guide": "references/lettering.md",
+      "cli_example": null,
+      "operation": "Build real text geometry or texture, from authored content or readable reference crop; map wrapped or engraved markings.",
+      "transfer_ideas": "Control plate, flag, cloth tag, instrument scale, tire lettering. Use texture for cheap fine paint; don't invent illegible text.",
+      "practical_note": "For existing flat front support with known author-space surface point, add_text('WORD', (25,25,25), height=.006, center=(0,-.03,.04), side='front', exact=True) places true glyphs in the current group. surface= is for projecting onto a named carrier when needed; inspect offset/occlusion. For fine markings on sparse meshes use label_image + quad + Textured and preview_uv.",
+      "see_also": [
+        "fastcut",
+        "finish",
+        "fit_points",
+        "hard_surface_kit",
+        "photo_check",
+        "preview_uv",
+        "reference_fit",
+        "texture_multiview",
+        "textured",
+        "uv_local"
+      ]
+    },
+    {
+      "module": "finish",
+      "stage": "Appearance/QC",
+      "role": "optional",
+      "use_when": "Assign materials, bevel edges or identify floating parts",
+      "source": "scripts/stable/finish.py",
+      "entrypoints": [
+        "apply(path, materials=None, cats=None, sizes=None)",
+        "export(path, materials=None, textured=None)",
+        "loose(path, ignore=(), cells=260, smallest=0.01, anchor='ground')",
+        "Look.draw(s, yaw, pitch, size=(960, 640), zoom=1.0, ss=2)"
+      ],
+      "outputs": "Finished GLB and advisory gap checks",
+      "limits_and_fallback": "Inspect intentional overlap; no global watertightness guarantee",
+      "guide": "references/finishing.md",
+      "cli_example": "python scripts/stable/finish.py model.glb --out look",
+      "operation": "Assign named material behavior and optionally inspect transparency or loose groups. Look supplies approximate transparent preview.",
+      "transfer_ideas": "Verify a cup or clear specimen cover exposes contents; transparent visual approximation not full refraction or layered PBR.",
+      "practical_note": "finish.export(path, materials={'part-name prefix':'paint','Brass*':'metal'}) preserves names and applies materials. Match case-insensitive substring or a wildcard; inspect matched names. Original Studio preview shows approximate vertex color, not PBR reflections. finish.py model.glb gives advisory loose-part checks.",
+      "see_also": [
+        "construction_reuse",
+        "lettering",
+        "multi_camera",
+        "parts",
+        "portable",
+        "preview",
+        "preview_uv",
+        "textured"
+      ]
+    },
+    {
+      "module": "textured",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Combine embedded UV texture charts with named colored parts",
+      "source": "scripts/stable/textured.py",
+      "entrypoints": [
+        "Textured.image(s, key, picture, wrap='repeat')",
+        "Textured.add(s, name, p, f, uv, image, n=None, rough=0.8, metal=0.0, tint=(255, 255, 255))",
+        "Textured.export(s, path, groups=None)",
+        "uv_report(p, f, uv, pixels, repeat=True)",
+        "front_chart(p, f, rect, back_from=0.0, n=None)"
+      ],
+      "outputs": "Embedded-texture GLB",
+      "limits_and_fallback": "Unique clamp charts for labels; repeat only as intended",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": null,
+      "operation": "Export named mesh groups plus UV charts/images in a GLB; track texture coverage and intended wrap.",
+      "transfer_ideas": "Low-poly label, paint, grain, fabric or chart. Use existing texture-preserving exporter rather than share-only exporter for UV details.",
+      "see_also": [
+        "construction_reuse",
+        "finish",
+        "lettering",
+        "multi_camera",
+        "parts",
+        "portable",
+        "preview",
+        "preview_uv",
+        "texture_multiview",
+        "uv_local"
+      ]
+    },
+    {
+      "module": "uv_local",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Warp a local texture chart with compatible landmarks",
+      "source": "scripts/stable/uv_local.py",
+      "entrypoints": [
+        "warp_map(U, V, uv, xy)",
+        "texture_chart(rgb, uv, xy, mask, base, width=640, height=640, feather=18)"
+      ],
+      "outputs": "Local texture chart",
+      "limits_and_fallback": "Visible corresponding landmarks; no global unwrap",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": null,
+      "operation": "Use compatible landmark correspondences to warp a local chart.",
+      "transfer_ideas": "Label on a flat low-poly enclosure, picture of a painted shield, face island; not generic unwrap or metric reconstruction.",
+      "see_also": [
+        "lettering",
+        "preview_uv",
+        "texture_multiview",
+        "textured"
+      ]
+    },
+    {
+      "module": "texture_multiview",
+      "stage": "Appearance",
+      "role": "optional",
+      "use_when": "Project reference views onto existing unique static UV charts",
+      "source": "scripts/stable/texture_multiview.py",
+      "entrypoints": [
+        "run(model, plan, output, landmarks=False)",
+        "choose_registration(control, target, size)"
+      ],
+      "outputs": "Textured GLB and projection diagnostics",
+      "limits_and_fallback": "Mask visibility; direct projection first; keep source; no geometry edits",
+      "guide": "references/multi-view-texture.md",
+      "cli_example": "python scripts/stable/texture_multiview.py model.glb plan.json --out projected.glb",
+      "operation": "Project multiple registered references onto existing unique static UV charts with visibility/confidence handling.",
+      "transfer_ideas": "Multi-sided painted housing, garment, vehicle panel or face; do not use as geometry repair.",
+      "see_also": [
+        "lettering",
+        "preview_uv",
+        "textured",
+        "uv_local"
+      ]
+    },
+    {
+      "module": "photo_check",
+      "stage": "Inspection",
+      "role": "conditional required",
+      "use_when": "Match size, photo and exact markings on non-character object build",
+      "source": "scripts/stable/photo_check.py",
+      "entrypoints": [
+        "main()",
+        "run(model, photo, plan_path, out, final=False)"
+      ],
+      "outputs": "Plan, contact sheet, SIZE/PHOTO/TEXT checks",
+      "limits_and_fallback": "Before geometry, rough and final checks per skill; character diagnostic optional; inspect sheet",
+      "guide": "references/photo-check.md",
+      "cli_example": "python scripts/stable/photo_check.py --start photo.png --out check",
+      "operation": "Conditional photo-match plan, rough alignment and final marking verification across actual rendered model and supplied photo.",
+      "transfer_ideas": "Required for matching actual non-character object/vehicle/building/furniture picture per skill; loose inspiration/reference is a different task, state that distinction.",
+      "see_also": [
+        "fit_points",
+        "lettering",
+        "reference_fit"
+      ]
+    },
+    {
+      "module": "reference_fit",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Overlay actual GLB on locked drawing/photo camera",
+      "source": "scripts/stable/reference_fit.py",
+      "entrypoints": [
+        "solve_camera(model_points, pixels, size, center, extent, principal=None, focal_px=None, yaw=None, weights=None, tolerance=4.0)",
+        "fit_overlay(source, image, config, out, mask_path=None)",
+        "Perspective.record(self)"
+      ],
+      "outputs": "Overlay and camera record",
+      "limits_and_fallback": "No metric certification; lock camera and inspect image",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": "python scripts/stable/reference_fit.py model.glb master.png camera.json --out fit",
+      "operation": "Project into a locked orthographic or perspective camera and overlay reference observations on geometry.",
+      "transfer_ideas": "A diagram against a lamp profile, local mechanical contact alignment, or consistent character proportion views.",
+      "see_also": [
+        "fit_points",
+        "lettering",
+        "multi_camera",
+        "orientation",
+        "photo_check",
+        "preview",
+        "ring_fit"
+      ]
+    },
+    {
+      "module": "preview",
+      "stage": "Inspection",
+      "role": "core",
+      "use_when": "Render actual GLB stills and orbit with CPU raster",
+      "source": "scripts/stable/preview.py",
+      "entrypoints": [
+        "main()",
+        "read_glb(src)"
+      ],
+      "outputs": "Stills and video",
+      "limits_and_fallback": "Default vertex-color raster; NumPy fallback; not full PBR",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": "python scripts/stable/preview.py model.glb --out preview --frames 72",
+      "operation": "Draw actual GLB vertex colors via original cheap CPU orbit rasterizer.",
+      "transfer_ideas": "Fast visual passes for geometry and shape; sparse meshes can hide painted labels, never treat absence as geometry failure.",
+      "practical_note": "Default CLI outputs hero.png, side.png, rear.png, clay.png and turntable.mp4 (or fallback GIF), plus audit.json. Avoid looking for orbit.mp4: rename/copy the actual returned orbit_file when a delivery requires that filename. Use --frames 0 for stills-only; --yaw/--pitch set hero orientation. For matched view comparisons choose consistent scale and neutral lighting.",
+      "see_also": [
+        "construction_reuse",
+        "finish",
+        "multi_camera",
+        "parts",
+        "portable",
+        "reference_fit",
+        "textured"
+      ]
+    },
+    {
+      "module": "multi_camera",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect multiple orthographic views, clay and closeups from one load",
+      "source": "scripts/stable/multi_camera.py",
+      "entrypoints": [
+        "Camera.draw(self, yaw, pitch, scale, center=None, size=(960, 640), mode='shaded', pixel_origin=None)",
+        "Camera.stats(self)",
+        "contact_sheet(images, title='Studio CPU inspection', tile=(420, 280), cols=3)",
+        "Camera.fit_scale(self, size, views=VIEWS, center=None)",
+        "Camera.project(self, points, yaw, pitch, scale, center=None, size=(960, 640), pixel_origin=None)"
+      ],
+      "outputs": "Named views and contact sheet",
+      "limits_and_fallback": "For perspective/interiors, use inspect_views if available",
+      "guide": "references/hard-surface-and-inspection.md",
+      "cli_example": "python scripts/stable/multi_camera.py model.glb --out inspect",
+      "operation": "Single-loaded actual GLB orthographic named-angle and focus inspection; clay, unlit, shaded or mask modes, matched scale.",
+      "transfer_ideas": "Reverse and underside closeups, joint silhouette, repairs in fixed view; cannot truly put camera inside a room.",
+      "practical_note": "Run python scripts/stable/multi_camera.py model.glb --out inspect --camera underside 30 -65 to add a lower camera to default views; --only-custom omits defaults. Output sheet.png and report.json. Focus is in glTF world coordinates. Use preview for turntable only if needed.",
+      "see_also": [
+        "construction_reuse",
+        "finish",
+        "inspect_views",
+        "native",
+        "parts",
+        "portable",
+        "preview",
+        "preview_uv",
+        "reference_fit",
+        "textured",
+        "visibility_map"
+      ]
+    },
+    {
+      "module": "inspect_views",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect actual GLB from interior, perspective or arbitrary camera",
+      "source": "scripts/stable/inspect_views.py",
+      "entrypoints": [
+        "main()",
+        "whole_view(lo, hi, side, aspect, fov=35, fill=1.1)",
+        "rooms(parts, eye)",
+        "read_parts(path)",
+        "load_engine(path)"
+      ],
+      "outputs": "Views and visibility diagnostics",
+      "limits_and_fallback": "Optional separate CPU3D Python engine; use multi_camera/preview otherwise",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": "python scripts/stable/inspect_views.py model.glb --out inspect_free --checks character --engine /path/to/cpu3d-phyon",
+      "operation": "Read static GLB world meshes and use optional CPU3D perspective engine to frame named parts, inspect visibility and place arbitrary interior/low/rolled cameras.",
+      "transfer_ideas": "Camera under a roof, behind furniture or inside moving local set; first check free camera position; never delete a blocker just to pass a shot.",
+      "see_also": [
+        "multi_camera",
+        "native",
+        "orientation",
+        "scene_assembly",
+        "visibility_map"
+      ]
+    },
+    {
+      "module": "preview_uv",
+      "stage": "Inspection",
+      "role": "optional",
+      "use_when": "Inspect embedded texture detail per pixel",
+      "source": "scripts/stable/preview_uv.py",
+      "entrypoints": [
+        "main()",
+        "Scene.draw(s, yaw, pitch, w, h, mode='shaded', ss=2, zoom=1.0, focus=(0, 0, 0))",
+        "Scene(s, path)",
+        "RasterUV(s, images=())"
+      ],
+      "outputs": "Per-pixel previews",
+      "limits_and_fallback": "Label alternate renderer; NumPy fallback",
+      "guide": "references/uv-material-finishing.md",
+      "cli_example": "python scripts/stable/preview_uv.py model.glb --out preview --frames 72",
+      "operation": "Read actual embedded base-color textures per pixel; use matched projection where testing lettering or paint.",
+      "transfer_ideas": "12-triangle label invisible in vertex-sampled preview but clear per-pixel; don't subdivide unchanged geometry to repair a renderer limitation.",
+      "see_also": [
+        "finish",
+        "lettering",
+        "multi_camera",
+        "texture_multiview",
+        "textured",
+        "uv_local"
+      ]
+    },
+    {
+      "module": "scene_assembly",
+      "stage": "Scene planning",
+      "role": "optional",
+      "use_when": "Place named objects; plan flat routes and align contact/support",
+      "source": "scripts/stable/scene_assembly.py",
+      "entrypoints": [
+        "BoxIndex.place_near(self, name, local_box, preferred, domain, step=0.1, maxring=10, method='hash', exclude=())",
+        "FootprintRouter.plan(self, start, goal, radius=0.3, step=0.12, method='hash', sample=0.045, max_nodes=50000)",
+        "attached_translation(parent_R, parent_t, parent_anchor, child_R, child_anchor)",
+        "support_translation(vertices, R, xy, height)"
+      ],
+      "outputs": "Placement, static route and contact translation",
+      "limits_and_fallback": "Named proxies, broad phase/2D; no dynamic physics",
+      "guide": "references/scene-assembly.md",
+      "cli_example": null,
+      "operation": "Place named bounded objects, plan static footprint routes, solve translation for coincident child/parent anchors or lowest support.",
+      "transfer_ideas": "A belt pouch, contact switch from grip to tray, mechanical hinge, camera carried by cabin; supply rotation separately and check real contact.",
+      "see_also": [
+        "construction_plan",
+        "contact_steps",
+        "floor_map",
+        "inspect_views",
+        "motion_follow",
+        "motion_math",
+        "motion_rings",
+        "orientation",
+        "visibility_map"
+      ]
+    },
+    {
+      "module": "floor_map",
+      "stage": "Scene planning",
+      "role": "optional",
+      "use_when": "Plan repeated routes around complex static meshes",
+      "source": "scripts/stable/floor_map.py",
+      "entrypoints": [
+        "FloorMap(self, meshes, bounds, cell=0.05, low=0.1, high=1.75, fast=True)",
+        "FloorMap.route(self, start, goal, *, radius=0.29, step=0.14, sample=0.035, corner=0.08, snap_goal=False, max_nodes=16000)",
+        "FloorMap.save(self, path)",
+        "FloorMap.load(cls, path, expected_signature, fast=True)"
+      ],
+      "outputs": "Reusable flat floor map and route",
+      "limits_and_fallback": "One flat floor; stale signature rejection; simple router when sufficient",
+      "guide": "references/floor-maps.md",
+      "cli_example": null,
+      "operation": "Rasterize static 2D collision occupancy over an explicit vertical band; reuse signed map and route with conservative radius.",
+      "transfer_ideas": "Short cart passes under beam, tall cart detours, local crawl plane on moving vehicle if appropriate; full volume envelope and stale map checks.",
+      "see_also": [
+        "contact_steps",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "contact_steps",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Schedule finite human or quadruped foot/paw anchors",
+      "source": "scripts/stable/contact_steps.py",
+      "entrypoints": [
+        "Steps(self, arc, a, b, off, cycle, phases, swing, lift)",
+        "Steps.anchor(self, s, i)",
+        "Steps.state(self, s, i)"
+      ],
+      "outputs": "Contact targets and phase state",
+      "limits_and_fallback": "Prechecked flat route, rig-specific offset; no dynamic balance/gallop",
+      "guide": "references/directed-studio.md",
+      "cli_example": null,
+      "operation": "Create finite timed, local step/paw contact targets and phases along prechecked flat route; no full skeleton motion.",
+      "transfer_ideas": "Human feet, quadruped paws, mechanical crawler on rigidly transformed wall-local plane. No full-body balance or gallop physics.",
+      "see_also": [
+        "floor_map",
+        "motion_adaptive",
+        "motion_math",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "motion_adaptive",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Reuse exact components; bound reach or prepare routes",
+      "source": "scripts/stable/motion_adaptive.py",
+      "entrypoints": [
+        "ComponentCache.evaluate(self, name, dependencies, compute, counts=None, counter=None)",
+        "dependency_key(*values)",
+        "check_reach(root, target, l1, l2, flex_max=math.pi, reserve=0.0, tol=1e-09)",
+        "prepare_route(router, start, goal, stage=None, *, radius=0.57, clearance=None, step=0.1, sample=0.025, corner=0.24, start_heading=None, end_heading=None, max_nodes=50000)",
+        "sample_route(path, lengths, yaw, progress)",
+        "reach_interval(l1, l2, flex_max=math.pi, reserve=0.0)"
+      ],
+      "outputs": "Cache, reach diagnostics and route samples",
+      "limits_and_fallback": "Full exact keys; reevaluate planted limb if parent moves; no collision certificate",
+      "guide": "references/adaptive-motion.md",
+      "cli_example": null,
+      "operation": "Cache exact pure subproblems, preserve still components, gate simple reach, and sample prepared paths.",
+      "transfer_ideas": "Solve one identical local rig pose for many rigid placements; not across different local targets or stateful actor histories.",
+      "see_also": [
+        "construction_plan",
+        "construction_reuse",
+        "contact_steps",
+        "hard_surface_kit",
+        "motion_frames",
+        "motion_math",
+        "motion_primitives",
+        "motion_rig",
+        "orientation"
+      ]
+    },
+    {
+      "module": "motion_math",
+      "stage": "Motion",
+      "role": "operator helper",
+      "use_when": "Analytic two-bone IK and mesh normal calculation",
+      "source": "scripts/stable/motion_math.py",
+      "entrypoints": [
+        "solve2(o, t, l1, l2, pole, state=None, dt=1 / 30, flex_max=np.pi)",
+        "limb_pose(root, target, l1, l2, pole)",
+        "normals(p, f)",
+        "rot_axis(axis, theta)",
+        "smooth(x)",
+        "smoother(x)"
+      ],
+      "outputs": "Joint/end/bend state diagnostics and mesh arrays",
+      "limits_and_fallback": "Authored pole, appropriate joint limits and contacts; no arbitrary loops",
+      "guide": "references/motion.md",
+      "cli_example": null,
+      "operation": "Analytic two-bone IK with lengths, pole and limits; small math for interpolation, proper rotation and normals.",
+      "transfer_ideas": "Human limb, robotic manipulator, two-link mechanical legs or bird-inspired joint chain; not collision planner.",
+      "see_also": [
+        "contact_steps",
+        "motion_adaptive",
+        "motion_follow",
+        "motion_frames",
+        "motion_rig",
+        "motion_rings",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "motion_frames",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Evaluate authored weighted local frame deformation",
+      "source": "scripts/stable/motion_frames.py",
+      "entrypoints": [
+        "Kernel.frame(self, name)",
+        "Kernel.compile(self)",
+        "Kernel.set(self, name, R, t)",
+        "Kernel.pose(self, T=None)"
+      ],
+      "outputs": "Posed vertex buffers",
+      "limits_and_fallback": "Bind compensation; weights nonnegative sum to one; not imported-mesh auto-rig",
+      "guide": "references/motion.md",
+      "cli_example": null,
+      "operation": "Compile/evaluate explicit weighted local-frame deformation; preserve bind offsets and topology.",
+      "transfer_ideas": "Bend known limb/sleeve or flexible mechanical section with declared weights; no arbitrary imported rigging.",
+      "see_also": [
+        "motion_adaptive",
+        "motion_math",
+        "motion_rig"
+      ]
+    },
+    {
+      "module": "motion_rig",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Load/evaluate authored procedural rig for existing player",
+      "source": "scripts/stable/motion_rig.py",
+      "entrypoints": [
+        "Rig(self, d, L=DefaultMath)",
+        "Rig.pose(self, act, t)",
+        "load(path, L=DefaultMath)"
+      ],
+      "outputs": "Named posed geometry and diagnostics",
+      "limits_and_fallback": "Authored rig JSON; no generic imported GLB auto-rig",
+      "guide": "references/motion.md",
+      "cli_example": null,
+      "operation": "Evaluate explicit authored procedural rig records and pose named components via original player.",
+      "transfer_ideas": "Humanoid, custom articulated creature or mechanically authored chain if compatible; don't infer full rig from GLB.",
+      "see_also": [
+        "motion_adaptive",
+        "motion_frames",
+        "motion_math",
+        "motion_primitives",
+        "motion_puppeteer",
+        "motion_recipes"
+      ]
+    },
+    {
+      "module": "motion_rings",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Controlled ring pose, exact structured normals, rigid rolling",
+      "source": "scripts/stable/motion_rings.py",
+      "entrypoints": [
+        "ControlledLimb.pose(self, root, target, pole, adaptive=False)",
+        "RingNormals(self, nr, na, faces, loft=M.loft, slow=M.normals)",
+        "support_roll(points, angles)"
+      ],
+      "outputs": "Ring poses/normals or rolling transforms",
+      "limits_and_fallback": "Known topology; generic normals fallback; deep bend can intersect; no force simulation",
+      "guide": "references/motion.md",
+      "cli_example": null,
+      "operation": "Pose controlled ring grids, structured normals, and rigid rolling support; require topology and physical hypotheses.",
+      "transfer_ideas": "Bent sleeve, tentacle section, rolling barrel or wheel; no dynamics/collision guarantee.",
+      "see_also": [
+        "motion_follow",
+        "motion_math",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "motion_follow",
+      "stage": "Motion",
+      "role": "restricted helper",
+      "use_when": "Sparse cape/scarf secondary motion and replay",
+      "source": "scripts/stable/motion_follow.py",
+      "entrypoints": [
+        "ClothFollower.step(self, g)",
+        "compile_trace(trace, ranks=(2, 4, 6, 8, 10, 12, 16, 24, 32, 64, 120), rms_mm=1.0, max_mm=3.0)"
+      ],
+      "outputs": "Follower state or prepared trace",
+      "limits_and_fallback": "Authored 24fps protocol; not cloth dynamics",
+      "guide": "references/motion.md",
+      "cli_example": null,
+      "operation": "Cheap sparse secondary follower for authored cloth accessory and replayable trace.",
+      "transfer_ideas": "Cape, strap, flag, tassel; limited fixed authored protocol, not complete collision cloth sim.",
+      "see_also": [
+        "motion_math",
+        "motion_rings",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "motion_puppeteer",
+      "stage": "Acting",
+      "role": "optional",
+      "use_when": "Apply focus, breath, motivated stillness and bounded effort",
+      "source": "scripts/stable/motion_puppeteer.py",
+      "entrypoints": [
+        "target_angles(eye, target, torso_R, yaw_deg=55.0, up_deg=13.0, down_deg=30.0)",
+        "breath_cycle(t, period, phase=0.0)",
+        "posture_window(t, times)",
+        "effort_progress(u, power=1.0)"
+      ],
+      "outputs": "Local angle, breath, effort cues",
+      "limits_and_fallback": "B normal; C selective; preserve anchors and original player",
+      "guide": "references/digital-puppeteer.md",
+      "cli_example": null,
+      "operation": "Apply local acting cues to motivated focus, breath and stillness; selective bounded timing/posture.",
+      "transfer_ideas": "Person listening, mechanical mascot with expressive attention, character holding position; B normally, C when warranted, anchor checks.",
+      "see_also": [
+        "motion_primitives",
+        "motion_recipes",
+        "motion_rig"
+      ]
+    },
+    {
+      "module": "motion_recipes",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Use trusted compact regional recordings with original player",
+      "source": "scripts/stable/motion_recipes.py",
+      "entrypoints": [
+        "load(path=DATA / 'regional-recipes.bin')",
+        "names(lib)",
+        "sample(lib, clip, part, t)",
+        "play(lib, name, t)",
+        "recorded(lib, name, t)"
+      ],
+      "outputs": "Recorded regional features and player ingredients",
+      "limits_and_fallback": "Bundled trusted data; attribution; procedural fallback for bad region",
+      "guide": "references/directed-studio.md",
+      "cli_example": null,
+      "operation": "Load recorded compact regional moves in trusted library and existing player, blend body regions selectively with procedural fallback.",
+      "transfer_ideas": "Biped repertoire and transferable regional movement hints where compatible; preserve attribution, clip-specific limitations and contacts.",
+      "see_also": [
+        "motion_primitives",
+        "motion_puppeteer",
+        "motion_rig"
+      ]
+    },
+    {
+      "module": "motion_primitives",
+      "stage": "Motion",
+      "role": "optional",
+      "use_when": "Use shared phase features and selective residual guidance",
+      "source": "scripts/stable/motion_primitives.py",
+      "entrypoints": [
+        "load(mode='B')",
+        "sample(tracks, name, phase)",
+        "graph_path(a, b, flags, graph=GRAPH)"
+      ],
+      "outputs": "Normalized feature curves and graph path",
+      "limits_and_fallback": "Not full world poses; retain contacts and existing player",
+      "guide": "references/directed-studio.md",
+      "cli_example": null,
+      "operation": "Retrieve normalized scalar phase-feature motifs and search authored guarded transitions.",
+      "transfer_ideas": "A reach progress curve can guide a crane arm; a guarded event can mark crate release. No autonomous event sensing or complete world pose.",
+      "see_also": [
+        "construction_reuse",
+        "motion_adaptive",
+        "motion_puppeteer",
+        "motion_recipes",
+        "motion_rig"
+      ]
+    },
+    {
+      "module": "visibility_map",
+      "stage": "Rendering",
+      "role": "optional",
+      "use_when": "Conservatively filter geometry submission to camera and cache opaque depth",
+      "source": "scripts/stable/visibility_map.py",
+      "entrypoints": [
+        "Camera.may_see(self, b, R=_ID, t=_ZERO)",
+        "VisibilityMap.build(cls, camera, vertices, faces, *, visibility_state, raster=None)",
+        "VisibilityMap.valid_for(self, camera, current_key)",
+        "submission(camera, b, R=_ID, t=_ZERO, *, visibility=None, current_key=None, direct_opaque=False)",
+        "relative_frame(owner_R, owner_t, object_R, object_t)",
+        "geometry_key(vertices, faces, visibility_state)"
+      ],
+      "outputs": "Submission decisions and optional map",
+      "limits_and_fallback": "Fail open; matching rigid camera/geometry; preserve complete world and contacts",
+      "guide": "references/virtual-film-set.md",
+      "cli_example": null,
+      "operation": "Conservatively skip camera-frustum invisible submissions and exact reusable rigid-local opaque depth maps with validity checks.",
+      "transfer_ideas": "Train, cabin or repeated moving set; keep world state complete. Camera and geometry must match, fail open for dynamic/transparent/uncertain parts.",
+      "see_also": [
+        "inspect_views",
+        "multi_camera",
+        "native",
+        "orientation",
+        "scene_assembly"
+      ]
+    },
+    {
+      "module": "native",
+      "stage": "Rendering",
+      "role": "backend",
+      "use_when": "Original CPU raster wrapper",
+      "source": "scripts/stable/native.py",
+      "entrypoints": [
+        "Raster(self)"
+      ],
+      "outputs": "Raster image buffers",
+      "limits_and_fallback": "Not authoring tool; prefer preview or multi_camera",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": null,
+      "operation": "Internal original native raster interface; reuse loaded renderer as appropriate.",
+      "transfer_ideas": "Use via preview/multi_camera; not a subject-specific authoring tool.",
+      "see_also": [
+        "inspect_views",
+        "multi_camera",
+        "visibility_map"
+      ]
+    },
+    {
+      "module": "soft_raster",
+      "stage": "Rendering",
+      "role": "backend",
+      "use_when": "Drawing fallback without compiler",
+      "source": "scripts/stable/soft_raster.py",
+      "entrypoints": [
+        "draw(q, f, shape, colors=None)",
+        "Textures.draw(s, q, f, shape, tint, uv, tex, light, back)"
+      ],
+      "outputs": "Raster image buffers",
+      "limits_and_fallback": "Internal; prefer preview or preview_uv",
+      "guide": "references/camera-and-environment.md",
+      "cli_example": null,
+      "operation": "Software fallback for drawing/texture without compiled backend.",
+      "transfer_ideas": "Use documented previews rather than calling internal raster primitives unnecessarily.",
+      "see_also": []
+    },
+    {
+      "module": "construction_reuse",
+      "stage": "Planning / geometry reuse",
+      "role": "optional",
+      "use_when": "Separate immutable local geometry from named rigid placements, reuse a template across independent assets and regenerate only changed shape keys.",
+      "source": "scripts/stable/construction_reuse.py",
+      "entrypoints": [
+        "ReuseBank.template(self, signatures, component, build, counts=None)",
+        "ReuseBank.instance(self, plan, component, build, *, signatures=None, frames=None, scale=(1, 1, 1), color=(255, 255, 255), counts=None)",
+        "ReuseBank.bake(self, namespace, instance, counts=None)",
+        "ReuseBank.prune(self, namespace, active_names)",
+        "export_shared(path, instances, *, share=True)",
+        "Mesh (class; inspect constructor/fields)",
+        "Instance (class; inspect constructor/fields)",
+        "ReuseBank(self)"
+      ],
+      "outputs": "Immutable Mesh and independently named Instance records; shared static GLB; optional baked arrays.",
+      "limits_and_fallback": "Geometry key includes all constructor inputs, baked color, resolution, fit scopes. Uniform tint independent only when Mesh.c is None; no UV/skin/animation/transparency or arbitrary material features in shared exporter. Use parts/textured exporters where needed; do not confuse storage with render savings.",
+      "guide": "references/construction-planning.md",
+      "operation": "Cache immutable local meshes by complete geometry keys, independently vary proper transform and uniform material color, share buffer/accessor payloads in normal static GLB.",
+      "transfer_ideas": "One leg template for a beetle or chair, lantern globes at different positions/scales, repeated stall and NPC components. Reuse alone does not optimize rendering.",
+      "see_also": [
+        "construction_plan",
+        "finish",
+        "fit_points",
+        "hard_surface_kit",
+        "motion_adaptive",
+        "motion_primitives",
+        "multi_camera",
+        "orientation",
+        "parts",
+        "portable",
+        "preview",
+        "textured"
+      ]
+    }
+  ],
+  "optional_external_renderer": {
+    "project": "cpu3d-phyon",
+    "url": "https://github.com/steveonw/cpu3d-phyon",
+    "capabilities": "Perspective, static and dynamic snapshots, native fast Preview, Framer, named camera, shadows, visibility; separate optional engine.",
+    "examples": "StaticView(scene,W,H,shadows=True).frame(camera); Preview(scene,W,H).frame(camera,time=t); Framer(scene,W,H).inspect(camera,ids)",
+    "boundaries": "Distinct from original Studio preview. inspect_views bridge vertex-samples textures; not full GLB PBR. Availability/version check. StaticView preparation reused only while scene/light unchanged."
+  },
+  "smoke_tests": [
+    "scripts/stable/smoke.py",
+    "scripts/stable/smoke_adaptive_motion.py",
+    "scripts/stable/smoke_construction_plan.py",
+    "scripts/stable/smoke_construction_reuse.py",
+    "scripts/stable/smoke_cover_landmarks.py",
+    "scripts/stable/smoke_directed_studio.py",
+    "scripts/stable/smoke_finish.py",
+    "scripts/stable/smoke_floor_map.py",
+    "scripts/stable/smoke_four_methods.py",
+    "scripts/stable/smoke_hard_surface.py",
+    "scripts/stable/smoke_lettering.py",
+    "scripts/stable/smoke_motion.py",
+    "scripts/stable/smoke_photo_check.py",
+    "scripts/stable/smoke_puppeteer.py",
+    "scripts/stable/smoke_scene_assembly.py",
+    "scripts/stable/smoke_skin_join.py",
+    "scripts/stable/smoke_texture_multiview.py",
+    "scripts/stable/smoke_visibility_map.py"
+  ],
+  "cpp_backend_sources": [
+    "scripts/stable/raster.cpp",
+    "scripts/stable/raster_uv.cpp",
+    "scripts/stable/texture_atlas.cpp"
+  ]
+}
